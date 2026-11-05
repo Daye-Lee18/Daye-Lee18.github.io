@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      PPO: Actor-Critic, Clipping, and Parallel Training | Daye Lee
+    
+  
+</title>
+<meta name="author" content="Daye Lee">
+<meta name="description" content="PPO의 probability ratio, advantage, clipped objective, Actor-Critic 학습과 병렬 rollout을 예제로 이해한다.">
+
+  <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website">
+
+
+
+
+
+
+
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%92%83%F0%9F%8F%BB&lt;/text&gt;&lt;/svg&gt;">
+
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://daye-lee18.github.io/study/rl/ppo/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?a81d82887dd692e91686b43de4542f18"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            
+              <span class="font-weight-bold">Daye</span>
+            
+            
+            Lee
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">About
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/cv/">CV
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">Publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/projects/">Projects
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item active">
+                  <a class="nav-link" href="/study/">Study
+                    
+                      <span class="sr-only">(current)</span>
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/shadowing/">Shadowing
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">Blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/teaching/">Teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" title="Search" onclick="openSearchModal()">
+                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" title="Change theme">
+                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
+                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
+                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container-xl mt-5" role="main">
+      
+        
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">PPO: Actor-Critic, Clipping, and Parallel Training</h1>
+    <p class="post-description">PPO의 probability ratio, advantage, clipped objective, Actor-Critic 학습과 병렬 rollout을 예제로 이해한다.</p>
+  </header>
+
+  <article>
+    <blockquote>
+  <p><strong>Goal:</strong> PPO가 무엇을 최적화하는지 설명하고, probability ratio와 advantage의 부호에 따라
+clipping이 어느 방향에서 작동하는지 직접 계산할 수 있다. Actor와 Critic의 gradient 관계,
+병렬 환경에서 rollout을 모으고 mini-batch로 학습하는 과정까지 연결한다.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="1-ppo는-어디에-속하는가">1. PPO는 어디에 속하는가?</h2>
+
+<p>PPO(Proximal Policy Optimization)는 <strong>강화학습 알고리즘</strong>이다. 조금 더 정확히는
+policy gradient와 Actor-Critic 구조를 사용하는 on-policy 알고리즘이다.</p>
+
+<p>사족보행 연구에서 자주 함께 등장하지만 다음 개념은 서로 같은 것이 아니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">분야</th>
+      <th style="text-align: left">핵심 질문</th>
+      <th style="text-align: left">대표 출력</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">SLAM / State Estimation</td>
+      <td style="text-align: left">로봇이 어디에 있고 주변은 어떻게 생겼는가?</td>
+      <td style="text-align: left">pose, velocity, map</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Reinforcement Learning</td>
+      <td style="text-align: left">어떤 행동이 장기 reward를 크게 만드는가?</td>
+      <td style="text-align: left">learned policy</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Locomotion Control</td>
+      <td style="text-align: left">로봇의 몸과 다리를 어떻게 안정적으로 움직일 것인가?</td>
+      <td style="text-align: left">joint target, torque</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>강화학습은 문제를 푸는 <strong>학습 방법론</strong>이고, locomotion control은 해결하려는 <strong>제어 문제</strong>다.
+따라서 PPO로 locomotion policy를 학습할 수 있지만, 모든 locomotion controller가 PPO를 쓰는
+것은 아니다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>SLAM / State Estimation ── pose, velocity ──┐
+                                            ▼
+Navigation ── desired velocity ──&gt; Locomotion Policy ──&gt; Joint Targets
+                                            ▲
+                                  PPO로 policy를 학습
+</code></pre></div></div>
+
+<hr>
+
+<h2 id="2-강화학습의-기본-구성요소">2. 강화학습의 기본 구성요소</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">용어</th>
+      <th style="text-align: left">의미</th>
+      <th style="text-align: left">사족보행 예시</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">State (s_t)</td>
+      <td style="text-align: left">환경을 완전히 기술하는 상태</td>
+      <td style="text-align: left">base pose, joint state, terrain 전체 정보</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Observation (o_t)</td>
+      <td style="text-align: left">policy가 실제로 받는 관측</td>
+      <td style="text-align: left">IMU, joint angle/velocity, command</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Action (a_t)</td>
+      <td style="text-align: left">policy가 선택하는 행동</td>
+      <td style="text-align: left">joint position target 또는 torque</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Reward (r_t)</td>
+      <td style="text-align: left">행동을 평가하는 스칼라</td>
+      <td style="text-align: left">속도 추종, 자세 안정, 에너지 패널티</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Policy $\pi_\theta(a\mid s)$</td>
+      <td style="text-align: left">상태에서 행동을 고르는 규칙</td>
+      <td style="text-align: left">Actor neural network</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Return $R_t$</td>
+      <td style="text-align: left">미래 reward의 할인 누적합</td>
+      <td style="text-align: left">$\sum_{k=0}^{\infty}\gamma^k r_{t+k}$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Value $V_\phi(s_t)$</td>
+      <td style="text-align: left">현재 상태에서 기대되는 return</td>
+      <td style="text-align: left">Critic의 출력</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Advantage $A_t$</td>
+      <td style="text-align: left">그 상태의 평균보다 행동이 얼마나 좋았는가</td>
+      <td style="text-align: left">return과 value의 차이</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>기본 목표는 기대 return을 최대화하는 것이다.</p>
+
+\[J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}
+\left[\sum_{t=0}^{T-1}\gamma^t r_t\right]\]
+
+<p>PPO의 <code class="language-plaintext highlighter-rouge">Proximal</code>은 policy를 한 번에 너무 멀리 바꾸지 않고, 이전 policy 근처에서 안정적으로
+업데이트한다는 뜻이다. PPO는 neural network의 종류가 아니다. Actor는 MLP, CNN, RNN,
+Transformer 등으로 구현할 수 있고, Adam은 그 network parameter를 갱신하는 optimizer다.</p>
+
+<hr>
+
+<h2 id="3-actor-critic-구조">3. Actor-Critic 구조</h2>
+
+<h3 id="31-actor">3.1 Actor</h3>
+
+<p>Actor는 policy $\pi_\theta(a_t\mid s_t)$를 표현한다. 연속 제어에서는 흔히 action의 평균과
+표준편차를 출력하고 Gaussian distribution에서 action을 sampling한다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Observation ──&gt; Actor ──&gt; action distribution ──&gt; Action
+                          μ(s), σ(s)
+</code></pre></div></div>
+
+<p>Actor의 학습 목표는 좋은 행동의 확률은 높이고, 나쁜 행동의 확률은 낮추는 것이다. PPO에서는
+clipped surrogate objective를 사용하며, 구현에서는 최대화 문제를 최소화 문제로 바꾸기 위해
+음수를 붙인 Actor loss를 사용한다.</p>
+
+<h3 id="32-critic">3.2 Critic</h3>
+
+<p>Critic은 value function $V_\phi(s_t)$를 근사한다. 즉, 현재 상태에서 앞으로 얻을 누적 reward를
+예측한다.</p>
+
+\[L_{\text{critic}}(\phi)
+=\mathbb{E}_t\left[(V_\phi(s_t)-\hat R_t)^2\right]\]
+
+<p>일반적으로 RMSE가 아니라 <strong>MSE loss</strong>를 사용한다. 둘 다 오차를 측정하지만 MSE가 PPO 구현에서
+더 일반적이며, 제곱근이 없으므로 gradient도 다르다.</p>
+
+<h3 id="33-actor와-critic은-어떻게-연결되는가">3.3 Actor와 Critic은 어떻게 연결되는가?</h3>
+
+<p>가장 단순한 advantage estimate는 다음과 같다.</p>
+
+\[\hat A_t=\hat R_t-V_\phi(s_t)\]
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Simulation Rollout
+  observation, action, reward, next observation
+                    │
+                    ▼
+          Critic: Vφ(s_t)
+                    │
+                    ▼
+    Advantage: Â_t = R̂_t - Vφ(s_t)
+              │                 │
+              ▼                 ▼
+       Actor PPO loss      Critic MSE loss
+              │                 │
+        backprop θ          backprop φ
+</code></pre></div></div>
+
+<p>Actor가 Critic의 backpropagation을 간접적으로 받는 것은 아니다.</p>
+
+<ul>
+  <li>Critic의 value prediction이 advantage 계산에 들어가 Actor의 학습 방향에 영향을 준다.</li>
+  <li>Actor와 Critic은 각각 자신의 loss로 직접 backpropagation한다.</li>
+  <li>Actor loss를 계산할 때 advantage는 일반적으로 <code class="language-plaintext highlighter-rouge">detach()</code>하여 상수로 취급한다.</li>
+  <li>따라서 Actor loss의 gradient가 advantage를 거쳐 Critic으로 흘러가지는 않는다.</li>
+  <li>두 network가 일부 layer를 공유한다면 공유 parameter에는 두 loss의 gradient가 모두 영향을 줄 수 있다.</li>
+</ul>
+
+<hr>
+
+<h2 id="4-probability-ratio">4. Probability ratio</h2>
+
+<p>rollout은 update 전 policy인 $\pi_{\theta_{\text{old}}}$로 수집한다. 같은 state-action pair에 대해
+새 policy와 old policy가 부여하는 확률을 비교한다.</p>
+
+\[r_t(\theta)
+=\frac{\pi_\theta(a_t\mid s_t)}
+       {\pi_{\theta_{\text{old}}}(a_t\mid s_t)}\]
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">Ratio</th>
+      <th style="text-align: left">의미</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">$r_t=1$</td>
+      <td style="text-align: left">action의 확률이 그대로다.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$r_t&gt;1$</td>
+      <td style="text-align: left">새 policy가 그 action의 확률을 높였다.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$r_t&lt;1$</td>
+      <td style="text-align: left">새 policy가 그 action의 확률을 낮췄다.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>구현에서는 작은 확률을 직접 나누기보다 log probability 차이를 사용한다.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ratio</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="n">new_log_probs</span> <span class="o">-</span> <span class="n">old_log_probs</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>기본 policy-gradient surrogate는 $r_t\hat A_t$다. Advantage가 양수라면 ratio를 키우는 것이,
+음수라면 ratio를 줄이는 것이 목적함수를 개선한다. 하지만 제약이 없으면 한 update에서 policy가
+지나치게 크게 변해 학습이 불안정해질 수 있다.</p>
+
+<hr>
+
+<h2 id="5-ppo-clipped-surrogate-objective">5. PPO clipped surrogate objective</h2>
+
+<p>$\epsilon=0.2$라면 ratio의 clip 범위는 $[0.8,1.2]$다.</p>
+
+\[\operatorname{clip}(r_t,0.8,1.2)=
+\begin{cases}
+0.8 &amp; r_t&lt;0.8 \\
+r_t &amp; 0.8\le r_t\le1.2 \\
+1.2 &amp; r_t&gt;1.2
+\end{cases}\]
+
+<p>그러나 PPO는 clip 결과를 단독으로 쓰지 않는다.</p>
+
+\[L^{\text{CLIP}}(\theta)
+=\mathbb{E}_t\left[
+\min\left(
+r_t(\theta)\hat A_t,
+\operatorname{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t
+\right)
+\right]\]
+
+<p>핵심은 <code class="language-plaintext highlighter-rouge">clip()</code>뿐 아니라 바깥의 <code class="language-plaintext highlighter-rouge">min()</code>이다. 어느 쪽에서 평평해지는지는 advantage의 부호에
+따라 달라진다.</p>
+
+<h3 id="51-advantage가-양수일-때-hat-a_t1">5.1 Advantage가 양수일 때: $\hat A_t=+1$</h3>
+
+<p>평균보다 좋은 action이므로 Actor는 그 action의 확률을 높이고 싶다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">$r_t$</th>
+      <th style="text-align: center">$r_t\hat A_t$</th>
+      <th style="text-align: center">clipped term</th>
+      <th style="text-align: center">최종 <code class="language-plaintext highlighter-rouge">min</code>
+</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">0.5</td>
+      <td style="text-align: center">0.5</td>
+      <td style="text-align: center">0.8</td>
+      <td style="text-align: center"><strong>0.5</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">0.8</td>
+      <td style="text-align: center">0.8</td>
+      <td style="text-align: center">0.8</td>
+      <td style="text-align: center"><strong>0.8</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.0</td>
+      <td style="text-align: center">1.0</td>
+      <td style="text-align: center">1.0</td>
+      <td style="text-align: center"><strong>1.0</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.2</td>
+      <td style="text-align: center">1.2</td>
+      <td style="text-align: center">1.2</td>
+      <td style="text-align: center"><strong>1.2</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.5</td>
+      <td style="text-align: center">1.5</td>
+      <td style="text-align: center">1.2</td>
+      <td style="text-align: center"><strong>1.2</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>$r_t=0.5$에서 <code class="language-plaintext highlighter-rouge">clip()</code>은 0.8을 반환하지만, 최종 결과는
+$\min(0.5,0.8)=0.5$다. 따라서 아래쪽에서는 objective가 평평해지지 않는다.
+반면 $r_t&gt;1.2$에서는 좋은 action의 확률을 이미 많이 높였으므로 추가적인 증가에 대한
+보상이 제한된다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A &gt; 0
+
+objective
+   ^                 ───────── clipped plateau
+   |               /
+   |             /
+   |___________/________________&gt; probability ratio
+              0.8  1.0  1.2
+</code></pre></div></div>
+
+<h3 id="52-advantage가-음수일-때-hat-a_t-1">5.2 Advantage가 음수일 때: $\hat A_t=-1$</h3>
+
+<p>평균보다 나쁜 action이므로 Actor는 그 action의 확률을 낮추고 싶다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">$r_t$</th>
+      <th style="text-align: center">$r_t\hat A_t$</th>
+      <th style="text-align: center">clipped term</th>
+      <th style="text-align: center">최종 <code class="language-plaintext highlighter-rouge">min</code>
+</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">0.5</td>
+      <td style="text-align: center">-0.5</td>
+      <td style="text-align: center">-0.8</td>
+      <td style="text-align: center"><strong>-0.8</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">0.8</td>
+      <td style="text-align: center">-0.8</td>
+      <td style="text-align: center">-0.8</td>
+      <td style="text-align: center"><strong>-0.8</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.0</td>
+      <td style="text-align: center">-1.0</td>
+      <td style="text-align: center">-1.0</td>
+      <td style="text-align: center"><strong>-1.0</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.2</td>
+      <td style="text-align: center">-1.2</td>
+      <td style="text-align: center">-1.2</td>
+      <td style="text-align: center"><strong>-1.2</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.5</td>
+      <td style="text-align: center">-1.5</td>
+      <td style="text-align: center">-1.2</td>
+      <td style="text-align: center"><strong>-1.5</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>이번에는 $r_t=0.5$에서 $\min(-0.5,-0.8)=-0.8$이므로 아래쪽에서 clipping 효과가
+나타난다. 나쁜 action의 확률을 이미 많이 낮췄으므로 추가 감소에 대한 개선 효과를 제한한다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A &lt; 0
+
+objective
+   ^
+   |─────────
+   |         \
+   |           \
+   |_____________\______________&gt; probability ratio
+              0.8  1.0  1.2
+</code></pre></div></div>
+
+<h3 id="53-왜-양쪽을-항상-0812로-고정하지-않는가">5.3 왜 양쪽을 항상 0.8~1.2로 고정하지 않는가?</h3>
+
+<p>PPO의 목적은 ratio 자체를 항상 0.8과 1.2 사이에 가두는 것이 아니다. 현재 sample의 advantage가
+가리키는 <strong>개선 방향으로 너무 멀리 가서 얻는 추가 이득</strong>을 없애는 것이다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">Advantage</th>
+      <th style="text-align: left">개선 방향</th>
+      <th style="text-align: left">clipping이 개선 효과를 제한하는 영역</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">$\hat A_t&gt;0$</td>
+      <td style="text-align: left">좋은 action의 확률 증가</td>
+      <td style="text-align: left">$r_t&gt;1+\epsilon$</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$\hat A_t&lt;0$</td>
+      <td style="text-align: left">나쁜 action의 확률 감소</td>
+      <td style="text-align: left">$r_t&lt;1-\epsilon$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>반대 방향의 변화는 objective에서 계속 불리하게 평가된다. 한 sample이 plateau에 들어가 gradient가
+0이 되더라도, 실제 PPO는 많은 sample의 loss를 평균하므로 전체 neural network update가 반드시
+멈추는 것은 아니다.</p>
+
+<blockquote>
+  <p><strong>중요:</strong> clipping은 parameter update의 크기나 실제 KL divergence를 엄밀히 제한하는 hard
+constraint가 아니다. sampled action에 대한 surrogate objective의 개선 이득을 잘라내는 장치다.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="6-actor와-critic의-pytorch-예제">6. Actor와 Critic의 PyTorch 예제</h2>
+
+<p>다음 코드는 clipping, detach, 두 개의 loss와 독립적인 backpropagation을 보여주는 최소 예제다.
+GAE, entropy bonus, mini-batch, value clipping 등은 의도적으로 생략했다.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Critic: current states의 value 예측
+</span><span class="n">values</span> <span class="o">=</span> <span class="nf">critic</span><span class="p">(</span><span class="n">states</span><span class="p">)</span>
+
+<span class="c1"># 간단한 advantage 예시
+# Actor loss에서 Critic 쪽으로 gradient가 흐르지 않게 detach한다.
+</span><span class="n">advantages</span> <span class="o">=</span> <span class="p">(</span><span class="n">returns</span> <span class="o">-</span> <span class="n">values</span><span class="p">).</span><span class="nf">detach</span><span class="p">()</span>
+
+<span class="c1"># Actor: rollout 때 선택했던 action의 새 log probability
+</span><span class="n">new_log_probs</span> <span class="o">=</span> <span class="n">actor</span><span class="p">.</span><span class="nf">get_log_prob</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">actions</span><span class="p">)</span>
+<span class="n">ratio</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="n">new_log_probs</span> <span class="o">-</span> <span class="n">old_log_probs</span><span class="p">)</span>
+
+<span class="n">surrogate1</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">*</span> <span class="n">advantages</span>
+<span class="n">surrogate2</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">clamp</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">)</span> <span class="o">*</span> <span class="n">advantages</span>
+
+<span class="c1"># L^CLIP은 최대화 대상이므로 optimizer용 loss에는 음수를 붙인다.
+</span><span class="n">actor_loss</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="p">.</span><span class="nf">min</span><span class="p">(</span><span class="n">surrogate1</span><span class="p">,</span> <span class="n">surrogate2</span><span class="p">).</span><span class="nf">mean</span><span class="p">()</span>
+
+<span class="c1"># Critic은 return target에 대한 MSE로 학습한다.
+</span><span class="n">critic_loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">values</span> <span class="o">-</span> <span class="n">returns</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">).</span><span class="nf">mean</span><span class="p">()</span>
+
+<span class="c1"># 각각 자신의 loss로 backpropagation한다.
+</span><span class="n">actor_optimizer</span><span class="p">.</span><span class="nf">zero_grad</span><span class="p">()</span>
+<span class="n">actor_loss</span><span class="p">.</span><span class="nf">backward</span><span class="p">()</span>
+<span class="n">actor_optimizer</span><span class="p">.</span><span class="nf">step</span><span class="p">()</span>
+
+<span class="n">critic_optimizer</span><span class="p">.</span><span class="nf">zero_grad</span><span class="p">()</span>
+<span class="n">critic_loss</span><span class="p">.</span><span class="nf">backward</span><span class="p">()</span>
+<span class="n">critic_optimizer</span><span class="p">.</span><span class="nf">step</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p>이 예제에서 꼭 확인할 부분은 다음과 같다.</p>
+
+<ol>
+  <li>
+<code class="language-plaintext highlighter-rouge">old_log_probs</code>는 rollout을 만든 old policy에서 계산해 고정한 값이다.</li>
+  <li>
+<code class="language-plaintext highlighter-rouge">new_log_probs</code>에는 현재 Actor parameter에 대한 gradient가 있다.</li>
+  <li>
+<code class="language-plaintext highlighter-rouge">advantages.detach()</code> 때문에 Actor loss가 Critic을 update하지 않는다.</li>
+  <li>Actor와 Critic은 각자의 optimizer와 loss로 update된다.</li>
+  <li>shared backbone을 사용한다면 두 번의 backward와 optimizer 순서를 별도로 설계해야 한다.</li>
+</ol>
+
+<hr>
+
+<h2 id="7-실제-ppo-학습-순서">7. 실제 PPO 학습 순서</h2>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. old policy로 N개 환경에서 rollout 수집
+2. reward와 value로 return / advantage 계산
+3. rollout data를 shuffle하여 mini-batch 구성
+4. 같은 rollout을 여러 epoch 재사용
+5. Actor: clipped surrogate loss로 update
+6. Critic: value loss로 update
+7. entropy bonus로 exploration 유지
+8. update된 policy로 다음 rollout 수집
+</code></pre></div></div>
+
+<p>일반적인 전체 loss는 구현에 따라 다음 항들을 조합한다.</p>
+
+\[L_{\text{total}}
+=L_{\text{actor}}+c_vL_{\text{value}}-c_eH(\pi_\theta)\]
+
+<ul>
+  <li>$L_{\text{actor}}=-L^{\text{CLIP}}$: clipped objective를 최대화하기 위한 loss</li>
+  <li>$L_{\text{value}}$: Critic의 value prediction error</li>
+  <li>$H(\pi_\theta)$: exploration을 장려하는 policy entropy</li>
+  <li>$c_v,c_e$: value와 entropy 항의 가중치</li>
+</ul>
+
+<p>Advantage는 단순한 Monte Carlo return 차이 대신 GAE(Generalized Advantage Estimation)로 계산하는
+경우가 많다. GAE, value clipping, advantage normalization, early stopping 기준은 다음 단계에서
+별도로 다룬다.</p>
+
+<hr>
+
+<h2 id="8-병렬-환경-학습">8. 병렬 환경 학습</h2>
+
+<p>사족보행 simulation에서는 서로 독립적인 많은 robot environment가 <strong>하나의 shared policy</strong>로
+동시에 action을 계산하고 경험을 모은다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>env 1 ─┐
+env 2 ─┤
+env 3 ─┤ observations ─&gt; Shared Actor ─&gt; batched actions
+  ...  │                                    │
+env N ─┘&lt;──────── next state, reward ───────┘
+                    │
+                    ▼
+              Rollout Buffer
+                    │
+          return / GAE / mini-batch
+                    │
+                    ▼
+                 PPO Update
+</code></pre></div></div>
+
+<p>병렬 학습에서 environment마다 별도의 policy를 학습하는 것이 아니다. 모든 environment가 같은
+Actor와 Critic parameter를 공유하고, 서로 다른 초기 상태·terrain·randomization에서 다양한
+trajectory를 제공한다.</p>
+
+<p>환경 수가 $N$, environment마다 한 update 전에 모으는 step 수가 $T$라면 rollout batch에는
+보통 $N\times T$개의 transition이 들어간다.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># 개념적인 tensor shape
+</span><span class="n">observations</span><span class="p">.</span><span class="n">shape</span>  <span class="c1"># [num_envs, obs_dim]
+</span><span class="n">actions</span><span class="p">.</span><span class="n">shape</span>       <span class="c1"># [num_envs, action_dim]
+</span><span class="n">rewards</span><span class="p">.</span><span class="n">shape</span>       <span class="c1"># [num_envs]
+</span>
+<span class="c1"># T step 수집 후
+</span><span class="n">rollout_obs</span><span class="p">.</span><span class="n">shape</span>   <span class="c1"># [T, num_envs, obs_dim]
+</span>
+<span class="c1"># PPO mini-batch를 만들 때
+</span><span class="n">flat_obs</span> <span class="o">=</span> <span class="n">rollout_obs</span><span class="p">.</span><span class="nf">reshape</span><span class="p">(</span><span class="n">T</span> <span class="o">*</span> <span class="n">num_envs</span><span class="p">,</span> <span class="n">obs_dim</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>GPU 기반 simulator는 physics simulation과 policy inference를 batch로 수행하여 많은 경험을 빠르게
+모을 수 있다. 병렬화가 PPO의 objective를 바꾸는 것은 아니며, rollout을 생성하는 throughput과
+state distribution의 다양성을 키운다.</p>
+
+<h3 id="81-parallel-rollout과-mini-batch의-차이">8.1 Parallel rollout과 mini-batch의 차이</h3>
+
+<ul>
+  <li>
+<strong>Parallel environment:</strong> 서로 다른 simulation에서 같은 시간에 경험을 생성한다.</li>
+  <li>
+<strong>Rollout batch:</strong> policy update 전에 모은 전체 on-policy 경험이다.</li>
+  <li>
+<strong>Mini-batch:</strong> rollout batch를 섞어서 optimizer에 나누어 넣는 작은 묶음이다.</li>
+  <li>
+<strong>Epoch:</strong> 같은 rollout batch를 다시 섞어 여러 번 학습하는 한 순환이다.</li>
+</ul>
+
+<p>PPO는 on-policy이므로 update 후 너무 오래된 rollout을 계속 재사용하지 않는다. 일정 수의 epoch가
+끝나면 새 policy로 다시 경험을 수집한다.</p>
+
+<hr>
+
+<h2 id="9-사족보행-locomotion에-적용하기">9. 사족보행 locomotion에 적용하기</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">구성요소</th>
+      <th style="text-align: left">예시</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Observation</td>
+      <td style="text-align: left">base angular velocity, gravity projection, joint position/velocity, previous action, velocity command</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Action</td>
+      <td style="text-align: left">joint position offset 또는 target</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Positive reward</td>
+      <td style="text-align: left">commanded linear/angular velocity tracking, stable base height</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Penalty</td>
+      <td style="text-align: left">torque, energy, joint acceleration, slip, collision, action rate</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Randomization</td>
+      <td style="text-align: left">mass, friction, motor strength, sensor noise, latency, terrain</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Velocity Command + Proprioception
+                │
+                ▼
+       PPO-trained Actor
+                │
+        Joint Position Targets
+                │
+                ▼
+        Joint PD Controller
+                │
+                ▼
+         Motor / Robot Body
+                │
+                └── IMU and joint feedback ──&gt; next observation
+</code></pre></div></div>
+
+<p>학습 시 Actor가 바로 motor torque를 출력할 수도 있지만, 많은 구조에서는 policy가 joint target을
+출력하고 저수준 PD controller가 torque를 계산한다. 이 선택은 action space, control frequency,
+sim-to-real transfer와 직접 연결된다.</p>
+
+<p>SLAM은 이 locomotion policy를 대신하지 않는다. SLAM이나 state estimator가 제공한 pose와 velocity,
+navigation이 만든 desired velocity command가 locomotion 계층으로 들어가고, locomotion policy가
+이를 실제 joint motion으로 바꾼다.</p>
+
+<hr>
+
+<h2 id="10-자주-하는-오해">10. 자주 하는 오해</h2>
+
+<h3 id="ratio는-항상-0812-안에-있어야-한다">“Ratio는 항상 0.8~1.2 안에 있어야 한다”</h3>
+
+<p>아니다. ratio 자체가 범위 밖에 있을 수 있다. PPO는 unclipped term과 clipped term 중 작은 값을
+선택하여 개선 방향의 추가 이득을 제한한다.</p>
+
+<h3 id="actor는-critic-loss의-gradient로-간접-학습된다">“Actor는 Critic loss의 gradient로 간접 학습된다”</h3>
+
+<p>아니다. Actor는 Actor loss로 직접 학습된다. Critic은 advantage 값을 통해 Actor의 학습 방향에
+간접적으로 영향을 주지만, 일반적인 구현에서는 advantage를 detach한다.</p>
+
+<h3 id="critic은-rmse로-학습한다">“Critic은 RMSE로 학습한다”</h3>
+
+<p>보통 value target에 대한 MSE를 사용한다. 특정 구현이 다른 loss를 쓸 수 있으므로 실제 코드를
+확인해야 한다.</p>
+
+<h3 id="한-sample이-clipped되면-전체-update가-멈춘다">“한 sample이 clipped되면 전체 update가 멈춘다”</h3>
+
+<p>아니다. loss는 많은 sample에 대해 평균되며 다른 sample은 여전히 gradient를 제공할 수 있다.</p>
+
+<h3 id="병렬-환경마다-서로-다른-policy가-있다">“병렬 환경마다 서로 다른 policy가 있다”</h3>
+
+<p>아니다. 일반적인 massively parallel training에서는 하나의 shared policy가 batch observation을
+처리하고 모든 환경의 경험을 합쳐 학습한다.</p>
+
+<hr>
+
+<h2 id="11-직접-계산해-보는-예제">11. 직접 계산해 보는 예제</h2>
+
+<h3 id="예제-1-positive-advantage">예제 1: Positive advantage</h3>
+
+<p>$\hat A=2$, $r=1.5$, $\epsilon=0.2$일 때:</p>
+
+\[r\hat A=1.5\times2=3.0\]
+
+\[\operatorname{clip}(1.5,0.8,1.2)\hat A=1.2\times2=2.4\]
+
+\[\min(3.0,2.4)=2.4\]
+
+<p>좋은 action의 확률을 너무 많이 높여서 추가 이득이 잘린다.</p>
+
+<h3 id="예제-2-negative-advantage">예제 2: Negative advantage</h3>
+
+<p>$\hat A=-2$, $r=0.5$, $\epsilon=0.2$일 때:</p>
+
+\[r\hat A=0.5\times(-2)=-1.0\]
+
+\[\operatorname{clip}(0.5,0.8,1.2)\hat A=0.8\times(-2)=-1.6\]
+
+\[\min(-1.0,-1.6)=-1.6\]
+
+<p>나쁜 action의 확률을 너무 많이 낮춘 방향이므로 아래쪽에서 clipping 효과가 나타난다.</p>
+
+<h3 id="예제-3-확률에서-ratio-계산">예제 3: 확률에서 ratio 계산</h3>
+
+<p>old policy가 action에 0.20, new policy가 0.24의 probability density를 부여했다면:</p>
+
+\[r=\frac{0.24}{0.20}=1.2\]
+
+<p>같은 action에 대한 상대 확률이 20% 증가했다. 연속 action의 Gaussian policy에서는 이것이 전체
+분포의 확률이 아니라 <strong>rollout에서 실제 선택된 action의 probability density ratio</strong>라는 점에
+주의한다.</p>
+
+<hr>
+
+<h2 id="12-check-questions">12. Check questions</h2>
+
+<h3 id="q1-왜-hat-a0일-때-r08에서는-objective가-평평하지-않은가">Q1. 왜 $\hat A&gt;0$일 때 $r&lt;0.8$에서는 objective가 평평하지 않은가?</h3>
+
+<details class="study-answer">
+  <summary>Show answer and key points</summary>
+
+  <p>$\hat A&gt;0$이면 $r=0.5$에서 unclipped term은 0.5, clipped term은 0.8이다.
+PPO는 둘 중 작은 값인 0.5를 선택한다. 좋은 action의 확률을 낮춘 변화는 개선이 아니므로,
+그 불리함을 clipping으로 제거하지 않는다.</p>
+
+</details>
+
+<h3 id="q2-왜-hat-a0일-때-clipping-방향이-반대가-되는가">Q2. 왜 $\hat A&lt;0$일 때 clipping 방향이 반대가 되는가?</h3>
+
+<details class="study-answer">
+  <summary>Show answer and key points</summary>
+
+  <p>음수를 곱하면 대소관계가 뒤집힌다. $r=0.5,\hat A=-1$이면 두 term은 -0.5와 -0.8이고,
+<code class="language-plaintext highlighter-rouge">min</code>은 -0.8을 선택한다. 나쁜 action의 확률을 과도하게 낮춰 얻는 추가 개선을 제한하는 것이다.</p>
+
+</details>
+
+<h3 id="q3-actor와-critic은-독립적인가-연결되어-있는가">Q3. Actor와 Critic은 독립적인가, 연결되어 있는가?</h3>
+
+<details class="study-answer">
+  <summary>Show answer and key points</summary>
+
+  <p>각자의 loss와 backpropagation을 사용한다는 의미에서는 분리되어 있다. 하지만 Critic의 value가
+advantage 계산에 들어가므로 학습 신호는 연결된다. 일반적인 Actor update에서는 advantage를
+detach하여 Actor gradient가 Critic으로 역전파되지 않게 한다.</p>
+
+</details>
+
+<h3 id="q4-병렬-환경을-늘리면-무엇이-달라지는가">Q4. 병렬 환경을 늘리면 무엇이 달라지는가?</h3>
+
+<details class="study-answer">
+  <summary>Show answer and key points</summary>
+
+  <p>같은 wall-clock time에 더 많은 transition과 다양한 상태를 수집할 수 있다. shared Actor와 Critic의
+objective 자체가 바뀌는 것은 아니다. 환경 수를 늘리면 rollout batch size, memory 사용량,
+mini-batch 구성과 update-to-data 비율도 함께 점검해야 한다.</p>
+
+</details>
+
+<hr>
+
+<h2 id="13-다음-학습-항목">13. 다음 학습 항목</h2>
+
+<ol>
+  <li>GAE의 $\gamma$와 $\lambda$가 bias-variance trade-off에 미치는 영향</li>
+  <li>Value clipping과 explained variance</li>
+  <li>Entropy coefficient와 exploration collapse</li>
+  <li>PPO epoch 수, mini-batch 수, target KL의 관계</li>
+  <li>Reward design과 observation/action normalization</li>
+  <li>GPU parallel simulation, domain randomization, sim-to-real</li>
+  <li>Learned locomotion과 MPC/WBC 기반 locomotion의 비교</li>
+</ol>
+
+
+
+
+
+
+
+
+<nav class="study-chapter-nav" aria-label="챕터 이동">
+  
+    <a href="/study/rl/">← 목차로 돌아가기</a>
+  
+  
+</nav>
+
+  </article>
+
+  
+
+  
+</div>
+
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Daye
+  
+  Lee. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.
+
+  
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script>
+<script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script>
+<script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+  <!-- MathJax -->
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+  
+    <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script>
+    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+  
+
+
+
+
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script>
+
+
+
+
+
+
+
+  <!-- Back to Top -->
+  <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script>
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  <script type="module" src="/assets/js/search/ninja-keys.min.js?a3446f084dcaecc5f75aa1757d087dcf"></script>
+  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  <script src="/assets/js/search-setup.js?6c304f7b1992d4b60f7a07956e52f04a"></script>
+  <script src="/assets/js/search-data.js"></script>
+  <script src="/assets/js/shortcut-key.js?6f508d74becd347268a7f822bca7309d"></script>
+
+
+
+
+  </body>
+</html>

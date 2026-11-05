@@ -395,9 +395,14 @@ ninja.data = [{
               window.location.href = "/study/isaacsim_isaaclab/";
             },},{id: "study-reinforcement-learning",
           title: 'Reinforcement Learning',
-          description: "Reinforcement learning theory and implementation notes.",
+          description: "Reinforcement learning theory, PPO, and robot policy learning.",
           section: "Study",handler: () => {
               window.location.href = "/study/rl/";
+            },},{id: "study-ppo-actor-critic-clipping-and-parallel-training",
+          title: 'PPO: Actor-Critic, Clipping, and Parallel Training',
+          description: "PPO의 probability ratio, advantage, clipped objective, Actor-Critic 학습과 병렬 rollout을 예제로 이해한다.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/rl/ppo/";
             },},{id: "study-chapter-1-ros2-run과-ros2-launch",
           title: 'Chapter 1. ros2 run과 ros2 launch',
           description: "",
