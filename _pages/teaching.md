@@ -50,6 +50,20 @@ teaching:
 
   - university: Private Class
     courses:
+      - title: Supply Chain Data Analysis with Kaggle
+        role: Instructor
+        term: 2026
+        badge: Python/데이터분석
+        points:
+          - label: 내용
+            text: Kaggle 공개 공급망 데이터로 pandas·matplotlib·seaborn 데이터 분석을 미션 단위로 실습
+          - label: 구성
+            text: 치트시트, Mission 0–7 (데이터 받기 → 정제 → 운송비·공급사·재고 분석 → 보고), Windows/WSL·Claude Code·Orca 개발 도구 가이드
+          - label: 환경
+            text: Windows · WSL(Ubuntu) · VSCode · GitHub
+          - label: 링크
+            text: '<a href="https://daye-lee18.github.io/kaggle-scm-lesson/" target="_blank" rel="noopener">Course page</a>'
+
       - title: IB DP Tutoring (Mathematics & Computer Science)
         role: Private Tutor
         term: 2025 ~ 2026
