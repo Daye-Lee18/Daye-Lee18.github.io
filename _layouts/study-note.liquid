@@ -1,0 +1,90 @@
+---
+layout: default
+---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/study-notes.css' | relative_url }}">
+
+{% assign topic = site.study | where: "category", page.category | where: "topic_index", true | first %}
+{% assign total = topic.total_pages | default: 133 %}
+
+<div class="sn sn-wide">
+  <header class="sn-title">
+    {% if page.kind == "paper" %}
+      <div class="sn-kicker">Paper Review{% if page.venue %} · {{ page.venue }}{% endif %}</div>
+    {% else %}
+      <div class="sn-kicker">Isaac Lab 3.0{% if page.section %} · {{ page.section }}{% endif %}</div>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="sn-lede">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="sn-byline">
+    {% if page.kind == "paper" %}
+      <div><b>Authors</b>{{ page.authors }}</div>
+      <div><b>Published</b>{{ page.venue }} {{ page.year }}</div>
+      {% if page.source_url %}<div><b>Paper</b><a href="{{ page.source_url }}">{{ page.source_label | default: "Link" }}</a></div>{% endif %}
+      <div><b>Notes</b>{{ page.date | date: "%b %-d, %Y" }}</div>
+    {% else %}
+      <div><b>Page</b>{{ page.page_no }} / {{ total }}</div>
+      <div><b>Date</b>{{ page.date | date: "%b %-d, %Y" }}</div>
+      {% if page.source_url %}<div><b>Source</b><a href="{{ page.source_url }}">docs.nvidia.com</a></div>{% endif %}
+      {% if page.related %}<div><b>Related</b>{{ page.related | join: " · " }}</div>{% endif %}
+    {% endif %}
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
+      {{ content }}
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
+
+  {% if page.kind == "paper" %}
+    {% assign siblings = site.study | where: "category", page.category | where: "kind", "paper" | sort: "date" %}
+  {% else %}
+    {% assign siblings = site.study | where: "category", page.category | where: "kind", "doc" | sort: "page_no" %}
+  {% endif %}
+  {% assign prev_note = nil %}
+  {% assign next_note = nil %}
+  {% for s in siblings %}
+    {% if s.url == page.url %}
+      {% assign i_prev = forloop.index0 | minus: 1 %}
+      {% assign i_next = forloop.index0 | plus: 1 %}
+      {% if i_prev >= 0 %}{% assign prev_note = siblings[i_prev] %}{% endif %}
+      {% assign next_note = siblings[i_next] %}
+    {% endif %}
+  {% endfor %}
+  <nav class="sn-pager" aria-label="More notes">
+    {% if prev_note %}<a href="{{ prev_note.url | relative_url }}"><small>&larr; Previous</small>{{ prev_note.title }}</a>{% endif %}
+    {% if topic %}<a href="{{ topic.url | relative_url }}"><small>Index</small>{{ topic.title }}</a>{% endif %}
+    {% if next_note %}<a class="next" href="{{ next_note.url | relative_url }}"><small>Next &rarr;</small>{{ next_note.title }}</a>{% endif %}
+  </nav>
+</div>
+
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>

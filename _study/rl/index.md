@@ -18,8 +18,3 @@ Reinforcement Learning
                 └── Parallel simulation training
                       └── Learned locomotion policy
 ```
-
-## 강건 사족보행 논문
-
-주말마다 강건 사족보행의 영향력 큰 논문을 한 편씩 읽는다.
-토요일에 **문제 · 아이디어 · 방법**, 일요일에 **실험 · 한계 · Isaac Lab에서 재현하려면**을 같은 페이지에 이어서 쓴다.

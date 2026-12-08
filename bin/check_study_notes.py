@@ -15,6 +15,7 @@ Checks:
   - Liquid ({{ ... }} / {% ... %}) appears only as {{ '...' | relative_url }}
     or inside {% raw %} ... {% endraw %}, so the Jekyll build cannot break
   - no "~~" (kramdown would turn it into strikethrough)
+  - if a note sets `thumbnail`, that image file exists
 """
 import pathlib
 import re
@@ -85,6 +86,10 @@ def check(path, others):
         problems.append(f"{rel}: permalink {link} is already used by {others[link]}")
     if not is_index and not isinstance(data.get("importance"), (int, float)):
         problems.append(f"{rel}: importance must be a number")
+
+    thumb = data.get("thumbnail")
+    if thumb and not (ROOT / str(thumb).lstrip("/")).is_file():
+        problems.append(f"{rel}: thumbnail {thumb} does not exist")
 
     if len(re.findall(r"^\s*```", body, flags=re.M)) % 2:
         problems.append(f"{rel}: a ``` code fence is not closed")
