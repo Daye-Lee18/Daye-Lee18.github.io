@@ -818,7 +818,7 @@ base image를 바꿀 때
 <span class="c"># GUI(rviz2, rqt_graph)를 호스트 모니터에 띄우기 위한 권한</span>
 xhost +local: <span class="o">&gt;</span>/dev/null 2&gt;&amp;1 <span class="o">||</span> <span class="nb">true
 
-</span><span class="k">if</span> <span class="o">!</span> docker ps <span class="nt">-a</span> <span class="nt">--format</span> <span class="s1">''</span> | <span class="nb">grep</span> <span class="nt">-qx</span> <span class="s2">"</span><span class="nv">$NAME</span><span class="s2">"</span><span class="p">;</span> <span class="k">then</span>
+</span><span class="k">if</span> <span class="o">!</span> docker ps <span class="nt">-a</span> <span class="nt">--format</span> <span class="s1">'{{.Names}}'</span> | <span class="nb">grep</span> <span class="nt">-qx</span> <span class="s2">"</span><span class="nv">$NAME</span><span class="s2">"</span><span class="p">;</span> <span class="k">then</span>
   <span class="c"># ① 컨테이너가 없다 → 생성. -e 옵션들은 "이 순간" 컨테이너에 박힌다</span>
   docker run <span class="nt">-dit</span> <span class="se">\</span>
     <span class="nt">--name</span> <span class="s2">"</span><span class="nv">$NAME</span><span class="s2">"</span> <span class="se">\</span>

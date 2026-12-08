@@ -437,7 +437,7 @@ Single Point of Failure, Recovery, Redundant Sensor의 개념을
 <code class="language-plaintext highlighter-rouge">Exited (1)</code> 같은 종료 코드 확인</td>
     </tr>
     <tr>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">docker inspect &lt;c&gt; --format ''</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">docker inspect &lt;c&gt; --format '{{.RestartCount}}'</code></td>
       <td style="text-align: left">몇 번 재시작됐는지</td>
     </tr>
     <tr>
