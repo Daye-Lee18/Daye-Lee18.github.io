@@ -3,7 +3,7 @@
 1. 로컬에서 빠르게 확인하기
 
 ```bash
-bundle exec jekyll serve
+bundle exec jekyll serve --livereload --port 4001
 # 브라우저에서 확인
 http://localhost:4000
 ```
