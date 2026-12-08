@@ -1,0 +1,80 @@
+---
+layout: default
+---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/study-notes.css' | relative_url }}">
+
+{% assign all_notes = site.study | where: "category", page.category %}
+{% assign docs = all_notes | where: "kind", "doc" | sort: "page_no" | reverse %}
+{% assign papers = all_notes | where: "kind", "paper" | sort: "date" | reverse %}
+{% assign done = docs | size %}
+{% assign total = page.total_pages | default: 133 %}
+{% assign pct = done | times: 100.0 | divided_by: total %}
+
+<div class="sn sn-wide">
+  <header class="sn-hero">
+    <div class="sn-kicker">{{ page.kicker | default: "Study" }}</div>
+    <h1>{{ page.heading | default: page.title }}</h1>
+    <div class="sn-intro">{{ content }}</div>
+    <div class="sn-progress">
+      <div class="sn-bar"><i style="width: {{ pct }}%"></i></div>
+      <small>{{ done }} / {{ total }} pages</small>
+    </div>
+  </header>
+
+  <div class="sn-section-h">
+    <h2>{{ page.docs_heading | default: "Notes" }}</h2>
+    <span>{{ page.docs_subheading }}</span>
+  </div>
+  <div class="sn-grid">
+    {% for note in docs %}
+      <a class="sn-card" href="{{ note.url | relative_url }}">
+        <div class="sn-thumb">
+          {% if note.thumbnail %}
+            <img src="{{ note.thumbnail | prepend: '/' | relative_url }}" alt="" loading="lazy">
+          {% else %}
+            <span class="sn-thumb-ph">{{ note.page_no }}</span>
+          {% endif %}
+        </div>
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.description }}</p>
+        <div class="sn-meta">
+          <span class="sn-tag">{{ note.page_no }}/{{ total }}</span>
+          <span>{{ note.date | date: "%b %-d, %Y" }}</span>
+          {% if note.section %}<span>{{ note.section }}</span>{% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="sn-section-h">
+    <h2>{{ page.papers_heading | default: "Paper Review" }}</h2>
+    <span>{{ page.papers_subheading }}</span>
+  </div>
+  {% if papers.size > 0 %}
+    <div class="sn-grid">
+      {% for note in papers %}
+        <a class="sn-card" href="{{ note.url | relative_url }}">
+          <div class="sn-thumb">
+            {% if note.thumbnail %}
+              <img src="{{ note.thumbnail | prepend: '/' | relative_url }}" alt="" loading="lazy">
+            {% else %}
+              <span class="sn-thumb-ph">{{ note.year }}</span>
+            {% endif %}
+          </div>
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.description }}</p>
+          <div class="sn-meta">
+            <span class="sn-tag paper">{{ note.authors_short }} {{ note.year }}</span>
+            {% if note.venue %}<span>{{ note.venue }}</span>{% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="sn-empty">Coming soon.</p>
+  {% endif %}
+
+  <p class="sn-pager"><a href="{{ '/study/' | relative_url }}">&larr; All study topics</a></p>
+</div>
