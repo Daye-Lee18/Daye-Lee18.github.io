@@ -388,11 +388,41 @@ ninja.data = [{
           description: "On-device compute for robots — hardware, Jetson, deployment.",
           section: "Study",handler: () => {
               window.location.href = "/study/edge_computing/";
+            },},{id: "study-ecosystem",
+          title: 'Ecosystem',
+          description: "What Isaac Lab is (and is not), which physics backends and renderers it can sit on, and the two ways to write an environment.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/001-ecosystem/";
+            },},{id: "study-installation",
+          title: 'Installation',
+          description: "System requirements, the recommended uv setup, and how to switch physics backends with one argument.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/002-installation/";
+            },},{id: "study-quickstart",
+          title: 'Quickstart',
+          description: "From a fresh checkout to a trained and replayed Cartpole, and the five commands the isaaclab CLI is built around.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/003-quickstart/";
+            },},{id: "study-tutorial-1-set-up-the-project",
+          title: 'Tutorial 1. Set up the project',
+          description: "Installing the tutorial project and seeing how tasks from an external package get registered with the isaaclab CLI.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/004-tutorial-1-set-up-the-project/";
+            },},{id: "study-tutorial-2-tour-the-project",
+          title: 'Tutorial 2. Tour the project',
+          description: "How the tutorial repo separates reusable task logic from robot-specific config, and why isaaclab train works without a launcher script.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/005-tutorial-2-tour-the-project/";
             },},{id: "study-isaac-sim-amp-isaac-lab",
           title: 'Isaac Sim &amp;amp; Isaac Lab',
-          description: "NVIDIA robot simulation and RL training environments.",
+          description: "NVIDIA robot simulation and RL training, with notes on legged locomotion papers.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/";
+            },},{id: "study-learning-agile-and-dynamic-motor-skills-for-legged-robots",
+          title: 'Learning agile and dynamic motor skills for legged robots',
+          description: "Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/";
             },},{id: "study-reinforcement-learning",
           title: 'Reinforcement Learning',
           description: "Reinforcement learning theory, PPO, and robot policy learning.",

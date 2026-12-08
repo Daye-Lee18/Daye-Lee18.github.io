@@ -22,7 +22,7 @@
   
 </title>
 <meta name="author" content="Daye Lee">
-<meta name="description" content="NVIDIA robot simulation and RL training environments.">
+<meta name="description" content="NVIDIA robot simulation and RL training, with notes on legged locomotion papers.">
 
   <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website">
 
@@ -371,32 +371,138 @@
     <!-- Content -->
     <div class="container-xl mt-5" role="main">
       
-        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/study-notes.css">
 
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">Isaac Sim &amp; Isaac Lab</h1>
-    <p class="post-description">NVIDIA robot simulation and RL training environments.</p>
+
+
+
+
+
+
+
+<div class="sn sn-wide">
+  <header class="sn-hero">
+    <div class="sn-kicker">Study · Isaac Sim &amp; Isaac Lab</div>
+    <h1>Isaac Lab 3.0 Tutorial Notes &amp; Locomotion Paper Notes</h1>
+    <div class="sn-intro">
+<p>Notes from working through the Isaac Lab 3.0 documentation, with a focus on robust quadruped locomotion, plus reviews of legged locomotion papers.</p>
+</div>
+    <div class="sn-progress">
+      <div class="sn-bar"><i style="width: 3.7593984962406015%"></i></div>
+      <small>5 / 133 pages</small>
+    </div>
   </header>
 
-  <article>
+  <div class="sn-section-h">
+    <h2>Isaac Lab Notes</h2>
+    <span>Documentation</span>
+  </div>
+  <div class="sn-grid">
     
-
-
-
-<ol class="study-toc">
-  
+      <a class="sn-card" href="/study/isaacsim_isaaclab/005-tutorial-2-tour-the-project/">
+        <div class="sn-thumb">
+          
+            <img src="/assets/img/study/isaaclab/thumbs/005-tutorial-2-tour-the-project.svg" alt="" loading="lazy">
+          
+        </div>
+        <h3>Tutorial 2. Tour the project</h3>
+        <p>How the tutorial repo separates reusable task logic from robot-specific config, and why isaaclab train works without a launcher script.</p>
+        <div class="sn-meta">
+          <span class="sn-tag">5/133</span>
+          <span>Dec 7, 2026</span>
+          <span>Tutorial</span>
+        </div>
+      </a>
     
+      <a class="sn-card" href="/study/isaacsim_isaaclab/004-tutorial-1-set-up-the-project/">
+        <div class="sn-thumb">
+          
+            <img src="/assets/img/study/isaaclab/thumbs/004-tutorial-1-set-up-the-project.svg" alt="" loading="lazy">
+          
+        </div>
+        <h3>Tutorial 1. Set up the project</h3>
+        <p>Installing the tutorial project and seeing how tasks from an external package get registered with the isaaclab CLI.</p>
+        <div class="sn-meta">
+          <span class="sn-tag">4/133</span>
+          <span>Dec 6, 2026</span>
+          <span>Tutorial</span>
+        </div>
+      </a>
+    
+      <a class="sn-card" href="/study/isaacsim_isaaclab/003-quickstart/">
+        <div class="sn-thumb">
+          
+            <img src="/assets/img/study/isaaclab/thumbs/003-quickstart.svg" alt="" loading="lazy">
+          
+        </div>
+        <h3>Quickstart</h3>
+        <p>From a fresh checkout to a trained and replayed Cartpole, and the five commands the isaaclab CLI is built around.</p>
+        <div class="sn-meta">
+          <span class="sn-tag">3/133</span>
+          <span>Dec 5, 2026</span>
+          <span>Getting Started</span>
+        </div>
+      </a>
+    
+      <a class="sn-card" href="/study/isaacsim_isaaclab/002-installation/">
+        <div class="sn-thumb">
+          
+            <img src="/assets/img/study/isaaclab/thumbs/002-installation.svg" alt="" loading="lazy">
+          
+        </div>
+        <h3>Installation</h3>
+        <p>System requirements, the recommended uv setup, and how to switch physics backends with one argument.</p>
+        <div class="sn-meta">
+          <span class="sn-tag">2/133</span>
+          <span>Dec 4, 2026</span>
+          <span>Getting Started</span>
+        </div>
+      </a>
+    
+      <a class="sn-card" href="/study/isaacsim_isaaclab/001-ecosystem/">
+        <div class="sn-thumb">
+          
+            <img src="/assets/img/study/isaaclab/thumbs/001-ecosystem.svg" alt="" loading="lazy">
+          
+        </div>
+        <h3>Ecosystem</h3>
+        <p>What Isaac Lab is (and is not), which physics backends and renderers it can sit on, and the two ways to write an environment.</p>
+        <div class="sn-meta">
+          <span class="sn-tag">1/133</span>
+          <span>Dec 3, 2026</span>
+          <span>Getting Started</span>
+        </div>
+      </a>
+    
+  </div>
+
+  <div class="sn-section-h">
+    <h2>Paper Review</h2>
+    <span>Legged locomotion learning</span>
+  </div>
   
-</ol>
-
-<p class="study-back"><a href="/study/">← All study topics</a></p>
-
-  </article>
-
+    <div class="sn-grid">
+      
+        <a class="sn-card" href="/study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/">
+          <div class="sn-thumb">
+            
+              <img src="/assets/img/study/isaaclab/thumbs/hwangbo-2019-agile-dynamic-motor-skills.svg" alt="" loading="lazy">
+            
+          </div>
+          <h3>Learning agile and dynamic motor skills for legged robots</h3>
+          <p>Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.</p>
+          <div class="sn-meta">
+            <span class="sn-tag paper">Hwangbo et al. 2019</span>
+            <span>Science Robotics</span>
+          </div>
+        </a>
+      
+    </div>
   
 
-  
+  <p class="sn-pager"><a href="/study/">← All study topics</a></p>
 </div>
 
       
