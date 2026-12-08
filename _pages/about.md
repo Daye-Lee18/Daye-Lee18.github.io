@@ -6,7 +6,7 @@ subtitle: Machine Learning Engineer, Physical AI @ <a href='https://www.seouldyn
 
 profile:
   align: right
-  image: prof_pic.jpeg
+  image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
   # more_info: >
   #   <p>555 your office number</p>
