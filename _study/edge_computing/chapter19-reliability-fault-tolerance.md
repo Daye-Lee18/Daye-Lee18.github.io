@@ -26,7 +26,7 @@ importance: 20
 | `journalctl --since "1 hour ago"`                 | 죽기 직전 구간                   |
 | `docker run --restart unless-stopped`             | 컨테이너 자동 재시작             |
 | `docker ps -a`                                    | `Exited (1)` 같은 종료 코드 확인 |
-| `docker inspect <c> --format '{{.RestartCount}}'` | 몇 번 재시작됐는지               |
+| `docker inspect <c> --format '{% raw %}{{.RestartCount}}{% endraw %}'` | 몇 번 재시작됐는지               |
 | `ros2 topic hz /heartbeat`                        | heartbeat가 끊겼는지             |
 | `watch -n 1 'ros2 node list'`                     | node가 사라지는 순간 포착        |
 | `ros2 bag record -a`                              | 재현용 데이터 남기기             |

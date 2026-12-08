@@ -371,7 +371,7 @@ IMAGE=sd-slam:humble
 # GUI(rviz2, rqt_graph)를 호스트 모니터에 띄우기 위한 권한
 xhost +local: >/dev/null 2>&1 || true
 
-if ! docker ps -a --format '{{.Names}}' | grep -qx "$NAME"; then
+if ! docker ps -a --format '{% raw %}{{.Names}}{% endraw %}' | grep -qx "$NAME"; then
   # ① 컨테이너가 없다 → 생성. -e 옵션들은 "이 순간" 컨테이너에 박힌다
   docker run -dit \
     --name "$NAME" \
