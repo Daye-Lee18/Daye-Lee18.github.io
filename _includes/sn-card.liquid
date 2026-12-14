@@ -1,0 +1,17 @@
+{% assign note = include.note %}
+<a class="sn-card" href="{{ note.url | relative_url }}">
+  <div class="sn-thumb">
+    {% if note.thumbnail %}
+      <img src="{{ note.thumbnail | prepend: '/' | relative_url }}" alt="" loading="lazy">
+    {% else %}
+      <span class="sn-thumb-ph">{{ include.placeholder }}</span>
+    {% endif %}
+  </div>
+  <h3>{{ note.title }}</h3>
+  <p>{{ note.description }}</p>
+  <div class="sn-meta">
+    {% if include.tag %}<span class="sn-tag{% if include.tag_class %} {{ include.tag_class }}{% endif %}">{{ include.tag }}</span>{% endif %}
+    {% if include.meta %}<span>{{ include.meta }}</span>{% endif %}
+    {% if include.meta2 %}<span>{{ include.meta2 }}</span>{% endif %}
+  </div>
+</a>

@@ -1,10 +1,10 @@
 ---
-layout: study-note
+layout: blog-note
 kind: paper
 title: "Learning quadrupedal locomotion over challenging terrain"
 description: "A blind ANYmal controller that walks over mud, snow, rubble and streams: a privileged teacher trained with RL is distilled into a proprioceptive TCN student, with an adaptive terrain curriculum and a foot-trajectory prior."
-category: IsaacSim
-importance: 1002
+categories: [Paper Review]
+tags: [legged-locomotion, sim-to-real, teacher-student, ANYmal]
 date: 2026-12-12
 authors: "J. Lee, J. Hwangbo, L. Wellhausen, V. Koltun, M. Hutter"
 authors_short: "Lee et al."
@@ -12,8 +12,10 @@ year: 2020
 venue: "Science Robotics"
 source_url: https://arxiv.org/abs/2010.11251
 source_label: "arXiv:2010.11251"
-thumbnail: assets/img/study/isaaclab/thumbs/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain.svg
-permalink: /study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/
+thumbnail: assets/img/blog/papers/thumbs/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain.svg
+permalink: /blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/
+redirect_from:
+  - /study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/
 ---
 
 Science Robotics 5(47), 2020. Robots: ANYmal-B and ANYmal-C. Notes written over two sessions (method on Dec 12, experiments and reproduction on Dec 13).
@@ -35,7 +37,7 @@ On rough natural terrain (mud, snow, dense vegetation, rubble, running water) ha
 </aside>
 
 <figure>
-  <div class="sn-fig"><img src="{{ '/assets/img/study/isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/fig1.svg' | relative_url }}" alt="Privileged observation feeds the teacher, trained with TRPO; proprioceptive history feeds the TCN student, trained with DAgger to imitate action and latent; both output a 16-D action that drives a foot trajectory generator, IK and PD"></div>
+  <div class="sn-fig"><img src="{{ '/assets/img/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/fig1.svg' | relative_url }}" alt="Privileged observation feeds the teacher, trained with TRPO; proprioceptive history feeds the TCN student, trained with DAgger to imitate action and latent; both output a 16-D action that drives a foot trajectory generator, IK and PD"></div>
   <figcaption><strong>Figure 1.</strong> Teacher–student training. Only the student, with its 2 s proprioceptive history, is deployed.</figcaption>
 </figure>
 

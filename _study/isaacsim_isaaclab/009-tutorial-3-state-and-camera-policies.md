@@ -143,7 +143,7 @@ It has a label, the teacher's action, and learns to reduce the difference from i
 
 ## Related
 
-- [Paper review: Lee et al. 2020]({{ '/study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/' | relative_url }}) — the same teacher–student pattern for blind locomotion
+- [Paper review: Lee et al. 2020]({{ '/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/' | relative_url }}) — the same teacher–student pattern for blind locomotion
 
 ## References
 

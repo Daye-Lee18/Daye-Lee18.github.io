@@ -1,0 +1,25 @@
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>

@@ -4,7 +4,8 @@
 Usage:
     python3 bin/check_study_notes.py [FILE ...]
 
-With no FILE, checks every .md file under _study/ that differs from origin/main.
+With no FILE, checks every .md file under _study/ and every paper review
+(kind: paper) under _posts/ that differs from origin/main.
 Exits 1 and prints one line per problem if anything is wrong.
 
 Checks:
@@ -26,7 +27,10 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STUDY = ROOT / "_study"
+POSTS = ROOT / "_posts"
 REQUIRED = ["layout", "title", "description", "category", "importance", "permalink"]
+# Paper reviews live in _posts/ as blog posts, not in the study collection.
+REQUIRED_PAPER = ["layout", "title", "description", "date", "authors", "year", "permalink"]
 ALLOWED_LIQUID = re.compile(r"\{\{\s*'[^']*'\s*\|\s*relative_url\s*\}\}")
 
 
@@ -41,15 +45,16 @@ def split_front_matter(text):
 
 def changed_files():
     out = subprocess.run(
-        ["git", "diff", "--name-only", "--diff-filter=AM", "origin/main", "--", "_study"],
+        ["git", "diff", "--name-only", "--diff-filter=AM", "origin/main", "--", "_study", "_posts"],
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout.split()
-    return [ROOT / p for p in out if p.endswith(".md")]
+    files = [ROOT / p for p in out if p.endswith(".md")]
+    return [f for f in files if f.parent != POSTS or "\nkind: paper\n" in f.read_text(encoding="utf-8")]
 
 
 def all_permalinks(skip):
     seen = {}
-    for path in STUDY.rglob("*.md"):
+    for path in list(STUDY.rglob("*.md")) + list(POSTS.glob("*.md")):
         if path.resolve() in skip:
             continue
         fm, _ = split_front_matter(path.read_text(encoding="utf-8"))
@@ -76,15 +81,18 @@ def check(path, others):
     if not isinstance(data, dict):
         return [f"{rel}: front matter is not a mapping"]
     is_index = data.get("topic_index") or data.get("series_index")
-    for key in (["layout", "title", "permalink"] if is_index else REQUIRED):
+    is_paper = data.get("kind") == "paper"
+    required = ["layout", "title", "permalink"] if is_index else REQUIRED_PAPER if is_paper else REQUIRED
+    for key in required:
         if data.get(key) in (None, ""):
             problems.append(f"{rel}: front matter key '{key}' is missing")
     link = data.get("permalink", "")
-    if link and not (link.startswith("/study/") and link.endswith("/")):
-        problems.append(f"{rel}: permalink must start with /study/ and end with /")
+    prefix = "/blog/papers/" if is_paper else "/study/"
+    if link and not (link.startswith(prefix) and link.endswith("/")):
+        problems.append(f"{rel}: permalink must start with {prefix} and end with /")
     if link in others:
         problems.append(f"{rel}: permalink {link} is already used by {others[link]}")
-    if not is_index and not isinstance(data.get("importance"), (int, float)):
+    if not is_index and not is_paper and not isinstance(data.get("importance"), (int, float)):
         problems.append(f"{rel}: importance must be a number")
 
     thumb = data.get("thumbnail")

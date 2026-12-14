@@ -1,13 +1,10 @@
 ---
-layout: post
+layout: blog-note
 title: Git 팀 사용 가이드 - 팀원
 date: 2026-04-21
 description: 팀원이 매일 쓰는 Git 흐름
 tags: git team
 categories: guide
-toc:
-  beginning: true
-  sidebar: left
 mermaid:
   enabled: true
 ---

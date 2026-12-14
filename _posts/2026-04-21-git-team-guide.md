@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: blog-note
 title: Git 팀 가이드 허브
 date: 2026-04-21
 description: 팀원용과 팀장용 Git 가이드를 나눠서 바로 들어갈 수 있는 안내 페이지
 tags: git team
 featured: true
 categories: guide
-toc:
-  sidebar: left
 ---
 
 ## 어디를 보면 되나요

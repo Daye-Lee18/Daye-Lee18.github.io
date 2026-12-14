@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: blog-note
 title: Transformer
 date: 2026-05-11
 description: Tansformer study
 tags: [Attention, Transformer, FFN]
 featured: false
 categories: study
-toc:
-  sidebar: left
 ---
 
 # Transformer Dimension Guide (ACT-VQ 기준)

@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: blog-note
 title: V-A Terminology
 date: 2026-05-17
 description: V-A (Vision-Action) 모방학습 정책 연구에서 자주 쓰이는 용어 한 페이지 정리 — 모방학습, Policy, CVAE, ACT, ACT-VQ, Diffusion Policy, Temporal Aggregation 등.
 tags: [imitation-learning, ACT, ACT-VQ, "Diffusion Policy", CVAE, policy, robotics]
 featured: false
 categories: study
-toc:
-  sidebar: left
 ---
 
 > 발표 직전 빠르게 훑어보기 위한 V-A (Vision-Action) 연구 용어 사전.  
