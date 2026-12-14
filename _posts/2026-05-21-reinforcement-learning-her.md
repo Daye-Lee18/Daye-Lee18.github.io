@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: blog-note
 title: 강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off
 date: 2026-05-21
 category: [Machine Learning, Reinforcement Learning]

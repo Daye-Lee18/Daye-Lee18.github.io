@@ -1,12 +1,10 @@
 ---
-layout: post
+layout: blog-note
 title: Git 팀 사용 가이드 - 팀장
 date: 2026-04-21
 description: 팀장이 관리하는 Git 흐름
 tags: git team
 categories: guide
-toc:
-  sidebar: left
 ---
 
 ## 이 문서에서 보는 것

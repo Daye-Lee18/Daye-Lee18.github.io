@@ -1,0 +1,77 @@
+---
+layout: default
+---
+{% include sn-assets.liquid %}
+
+{% assign is_paper = false %}
+{% if page.kind == "paper" %}{% assign is_paper = true %}{% endif %}
+
+<div class="sn sn-wide">
+  <header class="sn-title">
+    {% if is_paper %}
+      <div class="sn-kicker">Paper Review{% if page.venue %} · {{ page.venue }}{% endif %}</div>
+    {% else %}
+      <div class="sn-kicker">Blog{% if page.categories.size > 0 %} · {{ page.categories | join: " · " }}{% endif %}</div>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="sn-lede">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="sn-byline">
+    {% if is_paper %}
+      <div><b>Authors</b>{{ page.authors }}</div>
+      <div><b>Published</b>{{ page.venue }} {{ page.year }}</div>
+      {% if page.source_url %}<div><b>Paper</b><a href="{{ page.source_url }}">{{ page.source_label | default: "Link" }}</a></div>{% endif %}
+      <div><b>Notes</b>{{ page.date | date: "%b %-d, %Y" }}</div>
+    {% else %}
+      <div><b>Date</b>{{ page.date | date: "%b %-d, %Y" }}</div>
+      {% if page.last_updated %}<div><b>Updated</b>{{ page.last_updated | date: "%b %-d, %Y" }}</div>{% endif %}
+      {% if page.tags.size > 0 %}
+        <div><b>Tags</b>{% for tag in page.tags %}<a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
+      {{ content }}
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
+
+  {% if page.related_publications %}
+    <h2>References</h2>
+    <div class="publications">
+      {% bibliography --group_by none --cited_in_order %}
+    </div>
+  {% endif %}
+
+  {% comment %} Previous / next stay inside the same group: paper reviews with paper reviews, posts with posts. {% endcomment %}
+  {% if is_paper %}
+    {% assign siblings = site.posts | where: "kind", "paper" | sort: "date" %}
+  {% else %}
+    {% assign siblings = site.posts | where_exp: "p", "p.kind != 'paper'" | sort: "date" %}
+  {% endif %}
+  {% assign prev_note = nil %}
+  {% assign next_note = nil %}
+  {% for s in siblings %}
+    {% if s.url == page.url %}
+      {% assign i_prev = forloop.index0 | minus: 1 %}
+      {% assign i_next = forloop.index0 | plus: 1 %}
+      {% if i_prev >= 0 %}{% assign prev_note = siblings[i_prev] %}{% endif %}
+      {% assign next_note = siblings[i_next] %}
+    {% endif %}
+  {% endfor %}
+  <nav class="sn-pager" aria-label="More posts">
+    {% if prev_note %}<a href="{{ prev_note.url | relative_url }}"><small>&larr; Previous</small>{{ prev_note.title }}</a>{% endif %}
+    <a href="{{ '/blog/' | relative_url }}"><small>Index</small>{% if is_paper %}Paper Review{% else %}Blog{% endif %}</a>
+    {% if next_note %}<a class="next" href="{{ next_note.url | relative_url }}"><small>Next &rarr;</small>{{ next_note.title }}</a>{% endif %}
+  </nav>
+
+  {% if site.giscus and page.giscus_comments %}
+    {% include giscus.liquid %}
+  {% endif %}
+</div>
+
+{% include sn-toc-script.liquid %}

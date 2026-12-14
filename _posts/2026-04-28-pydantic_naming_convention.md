@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: blog-note
 title: Pydantic naming convention guideline
 date: 2026-04-21
 description: Class naming protocols for collaborating on code
 tags: team pydantic pep8
 featured: true
 categories: guide
-toc:
-  sidebar: left
 mermaid:
   enabled: true
 ---

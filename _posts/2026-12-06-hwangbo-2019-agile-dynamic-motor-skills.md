@@ -1,10 +1,10 @@
 ---
-layout: study-note
+layout: blog-note
 kind: paper
 title: "Learning agile and dynamic motor skills for legged robots"
 description: "Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation."
-category: IsaacSim
-importance: 1001
+categories: [Paper Review]
+tags: [legged-locomotion, sim-to-real, actuator-network, ANYmal]
 date: 2026-12-06
 authors: "J. Hwangbo, J. Lee, A. Dosovitskiy, D. Bellicoso, V. Tsounis, V. Koltun, M. Hutter"
 authors_short: "Hwangbo et al."
@@ -12,8 +12,10 @@ year: 2019
 venue: "Science Robotics"
 source_url: https://arxiv.org/abs/1901.08652
 source_label: "arXiv:1901.08652"
-thumbnail: assets/img/study/isaaclab/thumbs/hwangbo-2019-agile-dynamic-motor-skills.svg
-permalink: /study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/
+thumbnail: assets/img/blog/papers/thumbs/hwangbo-2019-agile-dynamic-motor-skills.svg
+permalink: /blog/papers/hwangbo-2019-agile-dynamic-motor-skills/
+redirect_from:
+  - /study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/
 ---
 
 ## Problem
@@ -29,7 +31,7 @@ ANYmal is a 32 kg quadruped with 12 series elastic actuators (SEA, actuators tha
 Keep the parts that are easy to model analytically (the rigid-body system and contacts) and **learn** the part that is not (the actuator). The resulting hybrid simulator is fast enough for reinforcement learning and close enough to reality that policies transfer without any tuning on the robot.
 
 <figure>
-  <div class="sn-fig"><img src="{{ '/assets/img/study/isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/fig1.svg' | relative_url }}" alt="Training loop: policy outputs joint targets, actuator net converts to torque, rigid-body simulator steps, state history feeds back"></div>
+  <div class="sn-fig"><img src="{{ '/assets/img/blog/papers/hwangbo-2019-agile-dynamic-motor-skills/fig1.svg' | relative_url }}" alt="Training loop: policy outputs joint targets, actuator net converts to torque, rigid-body simulator steps, state history feeds back"></div>
   <figcaption><strong>Figure 1.</strong> The training loop. The policy outputs joint-position targets; the actuator network turns them into torques; the rigid-body simulator advances the state.</figcaption>
 </figure>
 

@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: blog-note
 title: U-Net
 date: 2026-05-10
 description: Lerobot의 diffusion policy에서 쓰인 U-Net 구조에 대해 공부.
 tags: [LeRobot, Diffusion, U-Net, ConvTranspose1d]
 featured: true
 categories: study
-toc:
-  sidebar: left
 ---
 
 # ConditionalUnet1D 구조 (Diffusion Policy)

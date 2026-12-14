@@ -1,13 +1,11 @@
 ---
-layout: post
+layout: blog-note
 title: Flow Matching (FM) 요약
 date: 2026-05-10
 description: Flow Matching의 핵심 개념과 수학적 구조, 그리고 로봇 제어(Pi Model)로의 응용을 정리합니다.
 tags: [FlowMatching, GenerativeModel, Robotics, "Pi Model"]
 featured: true
 categories: study
-toc:
-  sidebar: left
 ---
 
 ## 1. Flow Matching (FM) 핵심 개념
