@@ -250,6 +250,18 @@
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               
                 
                 <li class="nav-item ">
@@ -305,18 +317,16 @@
             
           
             
-          
-            
               
                 
                 <li class="nav-item active">
                   <a class="nav-link" href="/blog/">Blog
                     
+                      <span class="sr-only">(current)</span>
+                    
                   </a>
                 </li>
               
-            
-          
             
           
             
@@ -368,86 +378,39 @@
     <!-- Content -->
     <div class="container-xl mt-5" role="main">
       
-        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/study-notes.css">
 
 
 
 
 
-
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off</h1>
-    <p class="post-meta">
-      Created on May 21, 2026
-      by dayelee
-      
-      
-    </p>
-    <p class="post-tags">
-      
-        <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>
-      
-      
-          ·  
-        
-          
-            <a href="/blog/tag/%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5"> <i class="fa-solid fa-hashtag fa-sm"></i> 강화학습</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/her"> <i class="fa-solid fa-hashtag fa-sm"></i> HER</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/exploration"> <i class="fa-solid fa-hashtag fa-sm"></i> Exploration</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/exploitation"> <i class="fa-solid fa-hashtag fa-sm"></i> Exploitation</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/%EC%A0%95%EC%B1%85%ED%95%99%EC%8A%B5"> <i class="fa-solid fa-hashtag fa-sm"></i> 정책학습</a>
-          
-          
-        
-      
-
-      
-          ·  
-        
-          
-            <a href="/blog/category/machine-learning"> <i class="fa-solid fa-tag fa-sm"></i> Machine Learning</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/category/reinforcement-learning"> <i class="fa-solid fa-tag fa-sm"></i> Reinforcement Learning</a>
-          
-          
-        
-      
-    </p>
+<div class="sn sn-wide">
+  <header class="sn-title">
+    
+      <div class="sn-kicker">Blog · Machine Learning · Reinforcement Learning</div>
+    
+    <h1>강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off</h1>
+    
   </header>
 
-  <article class="post-content">
+  <div class="sn-byline">
     
-    <div id="markdown-content">
+      <div>
+<b>Date</b>May 21, 2026</div>
+      
+      
+        <div>
+<b>Tags</b><a href="/blog/tag/%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5">강화학습</a> · <a href="/blog/tag/her">HER</a> · <a href="/blog/tag/exploration">Exploration</a> · <a href="/blog/tag/exploitation">Exploitation</a> · <a href="/blog/tag/%EC%A0%95%EC%B1%85%ED%95%99%EC%8A%B5">정책학습</a>
+</div>
+      
+    
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
       <p>회사 프로젝트에서 접한 HER(Hindsight Experience Replay)과 exploration-exploitation의 균형을 깊이있게 정리한 학습 노트입니다.</p>
 
 <h2 id="1-강화학습의-기초">1. 강화학습의 기초</h2>
@@ -808,18 +771,52 @@ Success Rate 방식: "주어진 현재 상태에서 얼마나 자주 성공하�
 
 <p>이 개념들이 회사 프로젝트에서 어떻게 적용되었는지 이해하면, 더 깊이있는 모델 개선이 가능할 것입니다!</p>
 
-    </div>
-  </article>
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
 
   
 
   
-
   
-
   
+  
+  
+  <nav class="sn-pager" aria-label="More posts">
+    <a href="/blog/2026/VA-terminology/"><small>← Previous</small>V-A Terminology</a>
+    <a href="/blog/"><small>Index</small>Blog</a>
+    
+  </nav>
+
   
 </div>
+
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>
+
 
       
     </div>

@@ -50,9 +50,6 @@
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
 
 
-  <!-- Sidebar Table of Contents -->
-  <link defer href="/assets/css/bootstrap-toc.min.css?6f5af0bb9aab25d79b2448143cbeaa88" rel="stylesheet">
-
 
 <!-- Styles -->
 
@@ -252,6 +249,18 @@
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               
                 
                 <li class="nav-item ">
@@ -307,18 +316,16 @@
             
           
             
-          
-            
               
                 
                 <li class="nav-item active">
                   <a class="nav-link" href="/blog/">Blog
                     
+                      <span class="sr-only">(current)</span>
+                    
                   </a>
                 </li>
               
-            
-          
             
           
             
@@ -370,135 +377,39 @@
     <!-- Content -->
     <div class="container-xl mt-5" role="main">
       
-        
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/study-notes.css">
 
 
 
 
 
-
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">Git 팀 사용 가이드 - 팀원</h1>
-    <p class="post-meta">
-      Created on April 21, 2026
-      
-      
-      
-    </p>
-    <p class="post-tags">
-      
-        <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>
-      
-      
-          ·  
-        
-          
-            <a href="/blog/tag/git"> <i class="fa-solid fa-hashtag fa-sm"></i> git</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/team"> <i class="fa-solid fa-hashtag fa-sm"></i> team</a>
-          
-          
-        
-      
-
-      
-          ·  
-        
-          
-            <a href="/blog/category/guide"> <i class="fa-solid fa-tag fa-sm"></i> guide</a>
-          
-          
-        
-      
-    </p>
+<div class="sn sn-wide">
+  <header class="sn-title">
+    
+      <div class="sn-kicker">Blog · guide</div>
+    
+    <h1>Git 팀 사용 가이드 - 팀원</h1>
+    <p class="sn-lede">팀원이 매일 쓰는 Git 흐름</p>
   </header>
 
-  <article class="post-content">
+  <div class="sn-byline">
     
-      <div id="table-of-contents">
-        <ul id="toc" class="section-nav">
-<li class="toc-entry toc-h2"><a href="#%EC%9D%B4-%EB%AC%B8%EC%84%9C%EC%97%90%EC%84%9C-%EB%B3%B4%EB%8A%94-%EA%B2%83">이 문서에서 보는 것</a></li>
-<li class="toc-entry toc-h2"><a href="#%EC%A0%84%EC%B2%B4-%EA%B5%AC%EC%A1%B0">전체 구조</a></li>
-<li class="toc-entry toc-h2">
-<a href="#%EB%A7%A4%EC%9D%BC-%EB%B0%98%EB%B3%B5-%EC%9E%91%EC%97%85-%EC%82%AC%EC%9D%B4%ED%81%B4">매일 반복 작업 사이클</a>
-<ul>
-<li class="toc-entry toc-h3"><a href="#step-1-%EC%9E%91%EC%97%85-%EC%8B%9C%EC%9E%91-%EC%A0%84-%EC%B5%9C%EC%8B%A0%ED%99%94">Step 1. 작업 시작 전 최신화</a></li>
-<li class="toc-entry toc-h3"><a href="#step-2-%EC%9D%B4%EC%8A%88-%EB%93%B1%EB%A1%9D-%EC%84%A0%ED%83%9D">Step 2. 이슈 등록 (선택)</a></li>
-<li class="toc-entry toc-h3">
-<a href="#step-3-%EC%9E%91%EC%97%85-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%84%A0%ED%83%9D-%EB%98%90%EB%8A%94-%EC%83%9D%EC%84%B1">Step 3. 작업 브랜치 선택 또는 생성</a>
-<ul>
-<li class="toc-entry toc-h4"><a href="#%EC%83%88-%EA%B8%B0%EB%8A%A5-%EC%8B%9C%EC%9E%91%ED%95%A0-%EB%95%8C-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%83%88%EB%A1%9C-%EC%83%9D%EC%84%B1">새 기능 시작할 때 브랜치 새로 생성</a></li>
-<li class="toc-entry toc-h4"><a href="#%EA%B8%B0%EC%A1%B4-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%97%90%EC%84%9C-%EA%B3%84%EC%86%8D-%EC%9E%91%EC%97%85%ED%95%A0-%EB%95%8C">기존 브랜치에서 계속 작업할 때</a></li>
-<li class="toc-entry toc-h4"><a href="#%EB%8B%A4%EB%A5%B8-%EC%82%AC%EB%9E%8C%EC%9D%B4-push%EB%A7%8C-%ED%95%B4%EB%91%94-%EB%B8%8C%EB%9E%9C%EC%B9%98%EB%A5%BC-%EB%B0%9B%EC%95%84%EC%84%9C-%EC%83%88-%EB%B8%8C%EB%9E%9C%EC%B9%98%EB%A1%9C-%EC%9D%B4%EC%96%B4-%EC%9E%91%EC%97%85%ED%95%A0-%EB%95%8C">다른 사람이 push만 해둔 브랜치를 받아서 새 브랜치로 이어 작업할 때</a></li>
-</ul>
-</li>
-<li class="toc-entry toc-h3"><a href="#step-4-%EC%9E%91%EC%97%85-%ED%99%95%EC%9D%B8--%EC%BB%A4%EB%B0%8B">Step 4. 작업 확인 &amp; 커밋</a></li>
-<li class="toc-entry toc-h3"><a href="#step-5-%EB%82%B4-%EB%A1%9C%EC%BB%AC-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%9B%90%EA%B2%A9%EC%97%90-%EC%98%AC%EB%A6%AC%EA%B8%B0">Step 5. 내 로컬 브랜치 원격에 올리기</a></li>
-<li class="toc-entry toc-h3"><a href="#step-6-github%EC%97%90%EC%84%9C-pr-%EC%83%9D%EC%84%B1">Step 6. GitHub에서 PR 생성</a></li>
-<li class="toc-entry toc-h3"><a href="#step-7-%EB%A6%AC%EB%B7%B0-%EC%88%98%EC%A0%95%EC%82%AC%ED%95%AD-%EB%B0%98%EC%98%81">Step 7. 리뷰 수정사항 반영</a></li>
-<li class="toc-entry toc-h3"><a href="#step-8-main-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD%EC%9D%84-%EB%82%B4-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%97%90-%EB%B0%98%EC%98%81">Step 8. main 변경사항을 내 브랜치에 반영</a></li>
-<li class="toc-entry toc-h3"><a href="#step-9-pr-merge-%ED%9B%84-%EB%82%B4-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%95%EB%A6%AC">Step 9. PR merge 후 내 브랜치 정리</a></li>
-</ul>
-</li>
-<li class="toc-entry toc-h2">
-<a href="#conflict%EA%B0%80-%EB%82%9C-%EA%B2%BD%EC%9A%B0-%EB%8C%80%EC%B2%98%EB%B2%95">Conflict가 난 경우 대처법</a>
-<ul>
-<li class="toc-entry toc-h3"><a href="#%EC%9E%91%EC%97%85-%EC%A4%91-%EB%B3%80%EA%B2%BD%EC%82%AC%ED%95%AD-%EB%95%8C%EB%AC%B8%EC%97%90-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%9D%B4%EB%8F%99%EC%9D%B4-%EC%95%88-%EB%90%A0-%EB%95%8C">작업 중 변경사항 때문에 브랜치 이동이 안 될 때</a></li>
-</ul>
-</li>
-<li class="toc-entry toc-h2">
-<a href="#%EB%B8%8C%EB%9E%9C%EC%B9%98-%EA%B0%84-%EC%9D%B4%EB%8F%99%EC%9D%B4-%EC%9E%A6%EC%9D%84-%EB%95%8C-worktree-%EB%A7%8C%EB%93%A4%EA%B8%B0">브랜치 간 이동이 잦을 때 worktree 만들기</a>
-<ul>
-<li class="toc-entry toc-h3"><a href="#remote-branch%EB%A5%BC-%EA%B0%80%EC%A0%B8%EC%99%80%EC%84%9C-worktree%EB%A5%BC-%EB%A7%8C%EB%93%A4%EA%B3%A0-%EC%8B%B6%EC%9D%84-%EB%95%8C">remote branch를 가져와서 worktree를 만들고 싶을 때</a></li>
-</ul>
-</li>
-<li class="toc-entry toc-h2">
-<a href="#worktree%EC%99%80-branch-%EC%A0%95%EB%A6%AC">worktree와 branch 정리</a>
-<ul>
-<li class="toc-entry toc-h3"><a href="#-c%EB%8A%94-%EB%AD%90%EC%98%88%EC%9A%94">-C는 뭐예요?</a></li>
-<li class="toc-entry toc-h3"><a href="#%EC%82%AD%EC%A0%9C-%EB%B0%A9%EB%B2%95">삭제 방법</a></li>
-<li class="toc-entry toc-h3"><a href="#%EC%96%B8%EC%A0%9C-%EB%8B%A4%EB%A5%B4%EA%B2%8C-%EC%A7%80%EC%9A%B0%EB%82%98%EC%9A%94">언제 다르게 지우나요?</a></li>
-<li class="toc-entry toc-h3"><a href="#%EA%B0%99%EC%9D%B4-%EC%A7%80%EC%9B%8C%EC%A7%80%EB%82%98%EC%9A%94">같이 지워지나요?</a></li>
-</ul>
-</li>
-<li class="toc-entry toc-h2">
-<a href="#git-%ED%95%B5%EC%8B%AC-%EA%B0%9C%EB%85%90">Git 핵심 개념</a>
-<ul>
-<li class="toc-entry toc-h3"><a href="#%EC%84%B8-%EA%B3%B5%EA%B0%84%EC%9D%98-%ED%9D%90%EB%A6%84">세 공간의 흐름</a></li>
-<li class="toc-entry toc-h3"><a href="#%EB%B8%8C%EB%9E%9C%EC%B9%98%EA%B0%80-%EA%B0%88%EB%9D%BC%EC%A7%80%EA%B3%A0-%ED%95%A9%EC%B3%90%EC%A7%80%EB%8A%94-%ED%9D%90%EB%A6%84">브랜치가 갈라지고 합쳐지는 흐름</a></li>
-<li class="toc-entry toc-h3"><a href="#git-checkout%EC%9D%98-%EB%91%90-%EA%B0%80%EC%A7%80-%EC%97%AD%ED%95%A0">git checkout의 두 가지 역할</a></li>
-<li class="toc-entry toc-h3"><a href="#%EB%8F%99%EC%8B%9C-%EC%9E%91%EC%97%85">동시 작업</a></li>
-</ul>
-</li>
-<li class="toc-entry toc-h2">
-<a href="#%EC%9E%90%EC%A3%BC-%ED%97%B7%EA%B0%88%EB%A6%AC%EB%8A%94-%EC%83%81%ED%99%A9">자주 헷갈리는 상황</a>
-<ul>
-<li class="toc-entry toc-h3"><a href="#%ED%98%84%EC%9E%AC-%EB%B8%8C%EB%9E%9C%EC%B9%98%EA%B0%80-%EC%96%B4%EB%94%94%EC%84%9C-%EC%99%94%EB%8A%94%EC%A7%80-%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0-%EC%8B%B6%EC%9D%84-%EB%95%8C">현재 브랜치가 어디서 왔는지 확인하고 싶을 때</a></li>
-<li class="toc-entry toc-h3"><a href="#%EC%9D%B4-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%97%90%EC%84%9C-%EC%A7%80%EA%B8%88%EA%B9%8C%EC%A7%80-%EB%AD%98-%ED%96%88%EB%8A%94%EC%A7%80-%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0-%EC%8B%B6%EC%9D%84-%EB%95%8C">이 브랜치에서 지금까지 뭘 했는지 확인하고 싶을 때</a></li>
-<li class="toc-entry toc-h3"><a href="#%EB%82%B4%EA%B0%80-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%97%90%EC%84%9C-%EC%96%B4%EB%96%A4-%EC%9D%B4%EB%8F%99%EC%9D%84-%ED%96%88%EB%8A%94%EC%A7%80-%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0-%EC%8B%B6%EC%9D%84-%EB%95%8C">내가 브랜치에서 어떤 이동을 했는지 확인하고 싶을 때</a></li>
-<li class="toc-entry toc-h3"><a href="#%EC%9D%B4%EB%AF%B8-%EC%9B%90%EA%B2%A9%EC%97%90-%EC%9E%88%EB%8A%94-%EB%B8%8C%EB%9E%9C%EC%B9%98%EB%A1%9C-%EC%9D%B4%EB%8F%99%ED%95%98%EA%B3%A0-%EC%8B%B6%EC%9D%84-%EB%95%8C">이미 원격에 있는 브랜치로 이동하고 싶을 때</a></li>
-<li class="toc-entry toc-h3"><a href="#%EC%BB%A4%EB%B0%8B%ED%95%98%EA%B8%B0-%EC%A0%84-%EC%88%98%EC%A0%95-%EB%82%B4%EC%9A%A9%EC%9D%84-%EC%9E%A0%EA%B9%90-%EC%B9%98%EC%9B%8C%EC%95%BC-%ED%95%A0-%EB%95%8C">커밋하기 전 수정 내용을 잠깐 치워야 할 때</a></li>
-<li class="toc-entry toc-h3"><a href="#worktree%EB%A5%BC-%EC%A0%95%EB%A6%AC%ED%95%98%EA%B3%A0-%EC%8B%B6%EC%9D%84-%EB%95%8C">worktree를 정리하고 싶을 때</a></li>
-</ul>
-</li>
-</ul>
-      </div>
-      <hr>
+      <div>
+<b>Date</b>Apr 21, 2026</div>
+      
+      
+        <div>
+<b>Tags</b><a href="/blog/tag/git">git</a> · <a href="/blog/tag/team">team</a>
+</div>
+      
     
-    <div id="markdown-content">
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
       <h2 id="이-문서에서-보는-것">이 문서에서 보는 것</h2>
 
 <ul>
@@ -1201,21 +1112,53 @@ git stash apply <span class="s1">'stash@{0}'</span>
 git worktree remove ../<span class="o">{</span>worktree폴더명<span class="o">}</span>
 </code></pre></div></div>
 
-    </div>
-  </article>
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
 
   
 
   
-
   
-
   
+  
+  
+  <nav class="sn-pager" aria-label="More posts">
+    <a href="/blog/2026/pydantic_naming_convention/"><small>← Previous</small>Pydantic naming convention guideline</a>
+    <a href="/blog/"><small>Index</small>Blog</a>
+    <a class="next" href="/blog/2026/git-team-lead-guide/"><small>Next →</small>Git 팀 사용 가이드 - 팀장</a>
+  </nav>
+
   
 </div>
-</div>
-          </div>
-        
+
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>
+
+
       
     </div>
 
@@ -1285,9 +1228,6 @@ git worktree remove ../<span class="o">{</span>worktree폴더명<span class="o">
   <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
 
 
-
-  <!-- Sidebar Table of Contents -->
-  <script defer src="/assets/js/bootstrap-toc.min.js?c82ff4de8b0955d6ff14f5b05eed7eb6"></script>
 
 
 

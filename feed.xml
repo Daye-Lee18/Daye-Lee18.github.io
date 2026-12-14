@@ -1,5 +1,482 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://daye-lee18.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://daye-lee18.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-14T12:21:29+00:00</updated><id>https://daye-lee18.github.io/feed.xml</id><title type="html">blank</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
-</subtitle><entry><title type="html">강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off</title><link href="https://daye-lee18.github.io/blog/2026/reinforcement-learning-her/" rel="alternate" type="text/html" title="강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off" /><published>2026-05-21T00:00:00+00:00</published><updated>2026-05-21T00:00:00+00:00</updated><id>https://daye-lee18.github.io/blog/2026/reinforcement-learning-her</id><content type="html" xml:base="https://daye-lee18.github.io/blog/2026/reinforcement-learning-her/"><![CDATA[<p>회사 프로젝트에서 접한 HER(Hindsight Experience Replay)과 exploration-exploitation의 균형을 깊이있게 정리한 학습 노트입니다.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://daye-lee18.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://daye-lee18.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-14T13:12:00+00:00</updated><id>https://daye-lee18.github.io/feed.xml</id><title type="html">blank</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+</subtitle><entry><title type="html">Learning quadrupedal locomotion over challenging terrain</title><link href="https://daye-lee18.github.io/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/" rel="alternate" type="text/html" title="Learning quadrupedal locomotion over challenging terrain" /><published>2026-12-12T00:00:00+00:00</published><updated>2026-12-12T00:00:00+00:00</updated><id>https://daye-lee18.github.io/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain</id><content type="html" xml:base="https://daye-lee18.github.io/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/"><![CDATA[<p>Science Robotics 5(47), 2020. Robots: ANYmal-B and ANYmal-C. Notes written over two sessions (method on Dec 12, experiments and reproduction on Dec 13).</p>
+
+<h2 id="problem">Problem</h2>
+
+<p>On rough natural terrain (mud, snow, dense vegetation, rubble, running water) hand-designed state machines, reflexes and contact estimators break easily, and cameras and LiDAR are unreliable too. The goal is a <strong>blind</strong> controller (no exteroceptive sensors) that walks over such terrain using only joint encoders and an IMU.</p>
+
+<h2 id="key-idea">Key idea</h2>
+
+<ul>
+  <li><strong>Privileged learning (teacher–student).</strong> A teacher that sees ground truth available only in simulation (terrain, contacts, friction) is trained with RL. A student that sees only a history of body sensing then learns to imitate the teacher’s action and latent (compressed internal representation) with DAgger (imitation learning where the student drives and the teacher labels the states it visits).</li>
+  <li><strong>TCN student.</strong> A temporal convolutional network (1-D convolutions stacked along time) infers contact and slip <strong>implicitly</strong> from the last 2 s of history.</li>
+  <li><strong>Adaptive terrain curriculum.</strong> A particle filter (many candidates, resampled by score) keeps the terrain-parameter distribution at a <strong>medium</strong> traversability: neither too easy nor too hard.</li>
+  <li><strong>Motion prior.</strong> The policy does not output joints directly; it modulates a foot-trajectory generator (PMTG style).</li>
+  <li>A <strong>foot-trapping reflex</strong> (lifting the foot higher when it gets caught) emerged without being programmed.</li>
+</ul>
+
+<aside class="sn-note">
+  <p><strong>Privileged information</strong> — quantities the simulator knows exactly but the real robot cannot measure (terrain shape around each foot, contact forces, friction). A policy may use them during training as long as the deployed policy does not depend on them.</p>
+</aside>
+
+<figure>
+  <div class="sn-fig"><img src="/assets/img/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/fig1.svg" alt="Privileged observation feeds the teacher, trained with TRPO; proprioceptive history feeds the TCN student, trained with DAgger to imitate action and latent; both output a 16-D action that drives a foot trajectory generator, IK and PD" /></div>
+  <figcaption><strong>Figure 1.</strong> Teacher–student training. Only the student, with its 2 s proprioceptive history, is deployed.</figcaption>
+</figure>
+
+<h2 id="method">Method</h2>
+
+<h3 id="teacher-observation">Teacher observation</h3>
+<p>The privileged input $x_t$ has 71 dimensions (Table S4):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Term</th>
+      <th style="text-align: left">Dim</th>
+      <th style="text-align: left">Unit</th>
+      <th style="text-align: left">Frame</th>
+      <th style="text-align: left">Available on hardware?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">terrain normal at each foot</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">unit vector</td>
+      <td style="text-align: left">not stated in the paper summary</td>
+      <td style="text-align: left">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">height scan around each foot (9 points on a 10 cm-radius circle)</td>
+      <td style="text-align: left">36</td>
+      <td style="text-align: left">m</td>
+      <td style="text-align: left">not stated (probably height relative to the foot)</td>
+      <td style="text-align: left">no (blind)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">foot contact force</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">N</td>
+      <td style="text-align: left">—</td>
+      <td style="text-align: left">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">foot contact state</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">bool</td>
+      <td style="text-align: left">—</td>
+      <td style="text-align: left">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">thigh contact state</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">bool</td>
+      <td style="text-align: left">—</td>
+      <td style="text-align: left">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">shank contact state</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">bool</td>
+      <td style="text-align: left">—</td>
+      <td style="text-align: left">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">foot–ground friction coefficient</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">—</td>
+      <td style="text-align: left">—</td>
+      <td style="text-align: left">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">external force on the base</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">N</td>
+      <td style="text-align: left">base (presumably)</td>
+      <td style="text-align: left">no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The teacher compresses $x_t$ into a latent $l_t$ with an MLP (tanh, 72 → 64), concatenates the proprioceptive observation $o_t$, and outputs the action through an MLP of 256-128-64.</p>
+
+<h3 id="student-observation">Student observation</h3>
+<p>The student input $H$ has 60 channels per time step × N = 100 steps (0.02 s apart, i.e. 2 s of history): <code class="language-plaintext highlighter-rouge">H: (100, 60)</code>.</p>
+
+<ul>
+  <li>Proprioceptive terms in Table S4: command direction 2, turning command 1, gravity direction 3, base angular velocity 3, base linear velocity 3, joint positions and velocities 24, foot phase sin/cos 8, leg frequencies 4 = <strong>48</strong>. The table does not account for all 60 channels; the rest are presumably previous foot targets and similar (not named in the source).</li>
+  <li>Linear and angular velocity frames are not stated; they are usually expressed in base_link axes (the twist of [frame_id=odom → child=base_link]).</li>
+  <li>The student receives <strong>no</strong> terrain, contact or friction information.</li>
+</ul>
+
+<h3 id="action">Action</h3>
+<ul>
+  <li>Action <code class="language-plaintext highlighter-rouge">(16,)</code> = 4 legs × (1 frequency + 3 foot-position residual).</li>
+  <li>Foot target $r = F(\phi) + \Delta r$, where $F$ is a trajectory generator with base frequency $f_0 = 1.25$ Hz and swing height $h = 0.2$ m. Initial phases are random.</li>
+  <li>Foot targets are expressed in the <strong>horizontal hip frame</strong> [frame_id=hip_horizontal_i → child=foot_i], converted to joint targets by analytic IK (inverse kinematics), then tracked by joint PD.</li>
+  <li>Example for one leg (generic): <code class="language-plaintext highlighter-rouge">[Δf=0.10 Hz, Δx=0.02, Δy=-0.01, Δz=0.03 m]</code> → a slightly faster step, 2 cm further forward and 3 cm higher than the base trajectory.</li>
+  <li>Policy at 50 Hz (0.02 s), PD at 400 Hz. Actuators use the learned actuator network from Hwangbo 2019.</li>
+</ul>
+
+<h3 id="teacher-reward">Teacher reward</h3>
+
+\[r = 0.05\,r_{lv} + 0.05\,r_{av} + 0.04\,r_{b} + 0.01\,r_{fc} + 0.02\,r_{bc} + 0.025\,r_{s} + 2\times10^{-5}\,r_{\tau}\]
+
+<ul>
+  <li>$r_{lv}$: linear velocity along the command direction (saturates at 0.6 m/s); $r_{av}$: turning rate; $r_b$: base stability (penalizes vertical velocity and roll/pitch rate); $r_{fc}$: foot clearance during swing; $r_{bc}$: base collision; $r_s$: smoothness (second difference of the foot targets); $r_\tau$: torque.</li>
+</ul>
+
+<h3 id="terrain-and-curriculum">Terrain and curriculum</h3>
+<ul>
+  <li>Procedural terrains: hills (Perlin noise, roughness 0–0.05 m, amplitude 0.2–3.0 m, friction N(0.7, 0.2)), slippery hills (friction N(0.3, 0.1)), steps (width 0.1–0.5 m, height 0.05–0.3 m), stairs (height 0.02–0.2 m). Friction lower bound 0.1.</li>
+  <li>A terrain counts as traversed when forward speed &gt; 0.2 m/s. Target traversability is [0.5, 0.9]. Ten particles per terrain type, six trajectories per particle, updated every ten iterations.</li>
+</ul>
+
+<h3 id="training">Training</h3>
+<ul>
+  <li><strong>Teacher:</strong> TRPO, γ = 0.995, batch 80,000, 10,000 iterations, episodes of at most 400 steps. About 12 hours.</li>
+  <li><strong>Student:</strong> DAgger with loss = squared action error + squared latent error. Adam, lr 5e-4, batch 20,000, 4,000 iterations. About 4 hours for TCN-100.</li>
+</ul>
+
+\[\mathcal{L} = \lVert a^{T}_t - a^{S}_t \rVert^2 + \lVert l^{T}_t - l^{S}_t \rVert^2\]
+
+<aside class="sn-note">
+  <p>Simulator: RaiSim, on a desktop with an i7-8700K and an RTX 2080.</p>
+</aside>
+
+<h2 id="experiments">Experiments</h2>
+
+<ul>
+  <li><strong>Robots:</strong> ANYmal-B and ANYmal-C, which differ in kinematics, inertia and actuators. The <strong>same controller was used on both generations without tuning</strong>.</li>
+  <li><strong>Outdoors:</strong> mud, moss, sand, snow-covered slopes, rubble, dense vegetation, running water (a stream), wet forest, steep mountain trails. <strong>Indoors:</strong> wobbling boards and rubble.</li>
+  <li><strong>DARPA SubT Urban Circuit:</strong> two ANYmal-B robots on four 60-minute missions.</li>
+  <li><strong>Baseline:</strong> the existing model-based controller.</li>
+</ul>
+
+<h2 id="results">Results</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Terrain</th>
+      <th style="text-align: left">Mean speed (learned)</th>
+      <th style="text-align: left">Mean speed (baseline)</th>
+      <th style="text-align: left">Mechanical COT (learned)</th>
+      <th style="text-align: left">COT (baseline)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Moss</td>
+      <td style="text-align: left">0.452 m/s</td>
+      <td style="text-align: left">0.199 m/s</td>
+      <td style="text-align: left">0.423</td>
+      <td style="text-align: left">0.625</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mud</td>
+      <td style="text-align: left">0.338 m/s</td>
+      <td style="text-align: left">0.197 m/s</td>
+      <td style="text-align: left">0.692</td>
+      <td style="text-align: left">0.931</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vegetation</td>
+      <td style="text-align: left">0.248 m/s</td>
+      <td style="text-align: left">— (failed often)</td>
+      <td style="text-align: left">1.23</td>
+      <td style="text-align: left">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<aside class="sn-note">
+  <p><strong>COT (cost of transport)</strong> — energy used per distance travelled and per unit weight. Lower is more efficient.</p>
+</aside>
+
+<ul>
+  <li>Climbed a 16.8 cm step. With a 10 kg payload (22.7% of body weight, a <strong>condition never seen in training</strong>) it still climbed a 13.4 cm step; the baseline could not climb any step with the payload.</li>
+  <li>Heading error stayed within about 10° with or without payload (the baseline drifted up to about 30°).</li>
+  <li><strong>Foot-trapping reflex:</strong> maximum front-foot height on flat ground was 12.9 / 13.6 cm; when a foot was trapped it rose to 22.5 / 18.5 cm.</li>
+  <li><strong>SubT:</strong> zero failures in four missions; to the authors’ knowledge the first use of an RL locomotion controller in a competitive field deployment.</li>
+</ul>
+
+<h3 id="ablations">Ablations</h3>
+<ul>
+  <li><strong>History length:</strong> under a 50 N lateral push, TCN-100 was displaced 35.5% less than TCN-1. Steps need a long history.</li>
+  <li><strong>No privileged learning:</strong> training a TCN-20 directly with RL failed on slopes and steps.</li>
+  <li><strong>No adaptive curriculum:</strong> lower teacher reward and success rate.</li>
+  <li><strong>GRU</strong> (a recurrent network) performed between TCN-20 and TCN-100 and trained more slowly.</li>
+</ul>
+
+<h2 id="limitations">Limitations</h2>
+
+<ul>
+  <li>Only a trot gait was shown.</li>
+  <li>Being blind, the controller cannot avoid hazards it cannot feel (a cliff edge, for example), and its gait is conservative.</li>
+  <li>Future work stated by the authors: combine proprioception with exteroception (cameras, LiDAR). That is Miki et al. 2022.</li>
+</ul>
+
+<h2 id="reproducing-in-isaac-lab">Reproducing in Isaac Lab</h2>
+
+<ul>
+  <li><strong>Teacher–student structure:</strong> the same pattern as Isaac Lab note 9 (State and camera policies).
+    <ul>
+      <li>Add a <code class="language-plaintext highlighter-rouge">teacher_state</code> observation group to the locomotion state config: <code class="language-plaintext highlighter-rouge">height_scan</code> (a RayCaster with a circular pattern around each foot, 9 points per foot), <code class="language-plaintext highlighter-rouge">contact_forces</code> (ContactSensor on feet, thighs and shanks), the friction coefficient (the value randomized by an event, exposed as an observation term) and the external force (the push-event value).</li>
+      <li><code class="language-plaintext highlighter-rouge">policy</code> group: joint positions and velocities, IMU (gravity direction, angular velocity), command and previous action only.</li>
+      <li>Train the student with RSL-RL’s distillation configuration (see the distillation cfg in the Isaac Lab tutorial’s <code class="language-plaintext highlighter-rouge">agents/</code>).</li>
+    </ul>
+  </li>
+  <li><strong>History input (TCN):</strong> stack 100 steps with the observation term’s history setting (<code class="language-plaintext highlighter-rouge">history_length</code>; the name is from 2.x, check it in 3.0) or plug a TCN/GRU policy module into RSL-RL. 50 Hz × 100 = 2 s.</li>
+  <li><strong>Curriculum:</strong> Isaac Lab’s default <code class="language-plaintext highlighter-rouge">terrain_levels</code> curriculum (Rudin 2021, which we already use) means “walk well, move up a level”. Lee 2020’s particle-filter version keeps traversability within 0.5–0.9 and is finer-grained. It can be implemented as a new term in the curriculum manager.</li>
+  <li><strong>Action space:</strong> Isaac Lab’s default locomotion action is a joint-position offset. A foot-trajectory generator + IK as in Lee 2020 needs a new action term with phase state. Keeping joint offsets is also an option.</li>
+  <li><strong>Vision60 hardware:</strong> a blind policy can be deployed without LiDAR. With only encoders and an IMU, the hardware interface stays simple; base linear velocity, however, needs a state estimator (leg odometry).</li>
+  <li><strong>SLAM:</strong> the linear-velocity observation depends on state estimation (leg odometry + IMU). Replacing it with the velocity from SLAM’s LIO (LiDAR-inertial odometry) could be more accurate, but its noise characteristics then have to be included in training (inferred).</li>
+  <li><strong>Digital Twin:</strong> converting the point cloud (PCD) of a real site into a terrain mesh and loading it as Isaac Lab terrain allows evaluation on the “real site” instead of procedural terrain. The height scan then comes from that mesh via RayCaster.</li>
+</ul>
+
+<h2 id="self-check">Self-check</h2>
+
+<details class="study-answer">
+  <summary>1. What is the total dimension of the teacher's privileged input, and its largest term?</summary>
+
+  <p>71; the height scan around the feet (36).</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>2. What is the shape of the student input and how long is its history?</summary>
+
+  <p><code class="language-plaintext highlighter-rouge">(100, 60)</code>, 2 seconds.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>3. How are the 16 action dimensions made up?</summary>
+
+  <p>4 legs × (1 frequency + 3 foot-position residual).</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>4. The student loss is the difference between what and what?</summary>
+
+  <p>The student’s and teacher’s actions, and their latent vectors.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>5. What traversability range does the adaptive curriculum try to keep?</summary>
+
+  <p>0.5 to 0.9.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>6. In which frame are foot targets given, and how do they become joint targets?</summary>
+
+  <p>The horizontal hip frame; analytic IK gives joint targets, which joint PD tracks.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>7. What were the mean speeds of the learned and baseline controllers on moss?</summary>
+
+  <p>0.452 m/s vs 0.199 m/s.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>8. What step height was climbed with a 10 kg payload, and was a payload used in training?</summary>
+
+  <p>13.4 cm. No payload was used in training.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>9. Which experiment showed the difference between TCN-100 and TCN-1?</summary>
+
+  <p>Under a 50 N lateral push, TCN-100 was displaced 35.5% less.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>10. What happens if the student architecture is trained directly with RL, without privileged learning?</summary>
+
+  <p>It fails on slopes and steps.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>11. What is the paper's main limitation, and which paper follows it up?</summary>
+
+  <p>Being blind, it cannot avoid hazards it cannot feel and its gait is conservative; Miki et al. 2022 adds exteroception.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>12. Which two sensor configs would go into the teacher observation in Isaac Lab?</summary>
+
+  <p>RayCaster (height scan) and ContactSensor (contact forces and states).</p>
+
+</details>]]></content><author><name></name></author><category term="Paper Review" /><category term="legged-locomotion" /><category term="sim-to-real" /><category term="teacher-student" /><category term="ANYmal" /><summary type="html"><![CDATA[A blind ANYmal controller that walks over mud, snow, rubble and streams: a privileged teacher trained with RL is distilled into a proprioceptive TCN student, with an adaptive terrain curriculum and a foot-trajectory prior.]]></summary></entry><entry><title type="html">Learning agile and dynamic motor skills for legged robots</title><link href="https://daye-lee18.github.io/blog/papers/hwangbo-2019-agile-dynamic-motor-skills/" rel="alternate" type="text/html" title="Learning agile and dynamic motor skills for legged robots" /><published>2026-12-06T00:00:00+00:00</published><updated>2026-12-06T00:00:00+00:00</updated><id>https://daye-lee18.github.io/blog/papers/hwangbo-2019-agile-dynamic-motor-skills</id><content type="html" xml:base="https://daye-lee18.github.io/blog/papers/hwangbo-2019-agile-dynamic-motor-skills/"><![CDATA[<h2 id="problem">Problem</h2>
+
+<p>ANYmal is a 32 kg quadruped with 12 series elastic actuators (SEA, actuators that pass torque through a spring). Its rigid-body dynamics are well understood, but the path from a commanded joint position to the torque that actually appears at the joint is not: motor control loops, communication delays and the spring all sit in between. Analytical actuator models of this chain have around a hundred parameters and were not accurate enough to train a controller that transfers.</p>
+
+<aside class="sn-note">
+  <p><strong>Reality gap</strong> — the difference between how the simulator and the real robot respond to the same command. A policy trained in simulation fails on hardware when this gap is large.</p>
+</aside>
+
+<h2 id="key-idea">Key idea</h2>
+
+<p>Keep the parts that are easy to model analytically (the rigid-body system and contacts) and <strong>learn</strong> the part that is not (the actuator). The resulting hybrid simulator is fast enough for reinforcement learning and close enough to reality that policies transfer without any tuning on the robot.</p>
+
+<figure>
+  <div class="sn-fig"><img src="/assets/img/blog/papers/hwangbo-2019-agile-dynamic-motor-skills/fig1.svg" alt="Training loop: policy outputs joint targets, actuator net converts to torque, rigid-body simulator steps, state history feeds back" /></div>
+  <figcaption><strong>Figure 1.</strong> The training loop. The policy outputs joint-position targets; the actuator network turns them into torques; the rigid-body simulator advances the state.</figcaption>
+</figure>
+
+<h2 id="method">Method</h2>
+
+<h3 id="actuator-network">Actuator network</h3>
+<p>An MLP with three hidden layers of 32 units (softsign activation) maps a short history of joint-position errors and joint velocities (at t, t − 0.01 s and t − 0.02 s) to joint torque. It was trained on less than four minutes of data collected at 400 Hz from all 12 joints while the robot tracked sine-wave foot trajectories and was pushed by hand. Validation error was 0.74 Nm, against 3.55 Nm for an ideal actuator model.</p>
+
+<h3 id="policy">Policy</h3>
+<ul>
+  <li><strong>Network:</strong> MLP with hidden layers of 256 and 128 units, <code class="language-plaintext highlighter-rouge">tanh</code> activation.</li>
+  <li><strong>Observation:</strong> gravity direction in the body frame, base height, base linear and angular velocity, joint positions and velocities, a sparse joint-state history, the previous action, and the velocity command.</li>
+  <li><strong>Action:</strong> joint-position targets, converted to torque by a low-gain PD controller ($k_p = 50$ Nm/rad, $k_d = 0.1$ Nm·s/rad).</li>
+</ul>
+
+\[\tau = k_p\,(q^{*} - q) - k_d\,\dot q\]
+
+<ul>
+  <li><strong>Algorithm:</strong> TRPO, with γ = 0.9988 for locomotion and 0.993 for recovery.</li>
+</ul>
+
+<h3 id="robustness">Robustness</h3>
+<ul>
+  <li>30 robot models with randomized link masses (±15%), centre-of-mass positions and joint positions (±2 cm).</li>
+  <li>Strong noise on observed joint velocity (±0.5 rad/s), base linear velocity (±0.08 m/s) and angular velocity (±0.16 rad/s).</li>
+  <li>Initial states are sampled half from previous trajectories and half from a random distribution.</li>
+</ul>
+
+<h3 id="curriculum-on-the-cost">Curriculum on the cost</h3>
+<p>All cost terms except the objective are multiplied by a factor $k_c$ that starts at 0.3 and grows towards 1:</p>
+
+\[k_{c,\,j+1} = \left(k_{c,\,j}\right)^{k_d}, \qquad k_{c,0} = 0.3,\; k_d = 0.997\]
+
+<p>The robot first learns <em>to move</em>, then learns to move <em>nicely</em>. Without it, heavy torque and velocity penalties make standing still the easiest solution.</p>
+
+<aside class="sn-note">
+  <p>Each training run used one desktop (one CPU, one GPU): about 4 hours for locomotion, 11 hours for fall recovery.</p>
+</aside>
+
+<h2 id="results">Results</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Metric</th>
+      <th style="text-align: left">Learned policy</th>
+      <th style="text-align: left">Model-based controller</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Mean linear-velocity error</td>
+      <td style="text-align: left">0.143 m/s</td>
+      <td style="text-align: left">0.231 m/s</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mean yaw-rate error</td>
+      <td style="text-align: left">0.174 rad/s</td>
+      <td style="text-align: left">0.278 rad/s</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mean torque</td>
+      <td style="text-align: left">8.23 Nm</td>
+      <td style="text-align: left">11.7 Nm</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mean mechanical power</td>
+      <td style="text-align: left">78.1 W</td>
+      <td style="text-align: left">97.3 W</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>High speed:</strong> 1.5 m/s on hardware (1.58 m/s in simulation), 25% above the previous ANYmal record of 1.2 m/s, using the full 40 Nm torque and 12 rad/s joint speed.</li>
+  <li><strong>Fall recovery:</strong> stood up from nine random poses, including nearly upside down, each in under 3 seconds.</li>
+  <li><strong>Ablation:</strong> policies trained with an ideal or an analytical actuator model could not take a single step on the real robot.</li>
+  <li><strong>Durability:</strong> the same policies kept working for three months through hardware changes (about 2 kg of extra mass, a drive with a 3× stiffer spring).</li>
+</ul>
+
+<h2 id="limitations">Limitations</h2>
+
+<ul>
+  <li>Reward and initial-state design still needed expert tuning: about two days for locomotion and a week for recovery.</li>
+  <li>Each new robot needs its own rigid-body model and actuator data. Actuators are assumed independent, which may not hold for coupled hydraulics.</li>
+  <li>One network learns one skill; generalizing across skills is left to future work.</li>
+  <li>Flat ground and proprioception only. Rough terrain and perception come in later work (Lee et al. 2020, Miki et al. 2022).</li>
+</ul>
+
+<h2 id="reproducing-in-isaac-lab">Reproducing in Isaac Lab</h2>
+
+<ul>
+  <li><strong>Actuator network:</strong> use <code class="language-plaintext highlighter-rouge">ActuatorNetMLPCfg</code> (or <code class="language-plaintext highlighter-rouge">ActuatorNetLSTMCfg</code>) in the robot’s <code class="language-plaintext highlighter-rouge">ArticulationCfg.actuators</code>. <code class="language-plaintext highlighter-rouge">input_idx</code> selects the history steps; <code class="language-plaintext highlighter-rouge">network_file</code> points to the trained TorchScript model. The ANYmal-C asset config already uses an LSTM actuator network.</li>
+  <li><strong>Action:</strong> <code class="language-plaintext highlighter-rouge">JointPositionActionCfg</code> with <code class="language-plaintext highlighter-rouge">use_default_offset=True</code>. The paper’s $k_p$/$k_d$ correspond to the actuator config’s <code class="language-plaintext highlighter-rouge">stiffness</code> and <code class="language-plaintext highlighter-rouge">damping</code>.</li>
+  <li><strong>Observation noise:</strong> <code class="language-plaintext highlighter-rouge">noise=Unoise(n_min, n_max)</code> on each <code class="language-plaintext highlighter-rouge">ObservationTermCfg</code>; history via <code class="language-plaintext highlighter-rouge">history_length</code>. Terms: <code class="language-plaintext highlighter-rouge">projected_gravity</code>, <code class="language-plaintext highlighter-rouge">base_lin_vel</code>, <code class="language-plaintext highlighter-rouge">base_ang_vel</code>, <code class="language-plaintext highlighter-rouge">joint_pos_rel</code>, <code class="language-plaintext highlighter-rouge">joint_vel_rel</code>, <code class="language-plaintext highlighter-rouge">last_action</code>, <code class="language-plaintext highlighter-rouge">generated_commands</code>.</li>
+  <li><strong>Randomization:</strong> EventTerms such as <code class="language-plaintext highlighter-rouge">randomize_rigid_body_mass</code> and <code class="language-plaintext highlighter-rouge">push_robot</code>. (The exact name of the centre-of-mass randomization event in 3.0 still needs checking.)</li>
+  <li><strong>Cost curriculum:</strong> <code class="language-plaintext highlighter-rouge">CurriculumTermCfg</code> with <code class="language-plaintext highlighter-rouge">mdp.modify_reward_weight</code> to ramp penalties like <code class="language-plaintext highlighter-rouge">action_rate_l2</code> and <code class="language-plaintext highlighter-rouge">dof_torques_l2</code>.</li>
+  <li><strong>Network:</strong> in the <code class="language-plaintext highlighter-rouge">rsl_rl</code> runner config, <code class="language-plaintext highlighter-rouge">actor_hidden_dims=[256, 128]</code> and <code class="language-plaintext highlighter-rouge">activation="tanh"</code> (the default is usually ELU).</li>
+</ul>
+
+<h2 id="self-check">Self-check</h2>
+
+<details class="study-answer">
+  <summary>1. Why did policies trained with the analytical actuator model fail on hardware?</summary>
+
+  <p>The SEA’s amplitude-dependent response time and many delay sources could not be modelled or hand-tuned accurately, so the delays were wrong.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>2. Which cost terms were <em>not</em> scaled by the curriculum factor?</summary>
+
+  <p>The objective terms: base-velocity error for locomotion, base-orientation cost for recovery.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>3. Why <code>tanh</code> instead of ReLU in the policy?</summary>
+
+  <p>Bounded activations keep actions from blowing up in states never seen in training, which made behaviour on hardware less aggressive.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>4. What posture let the learned controller use 23–36% less torque?</summary>
+
+  <p>A nominal knee posture 10–15° straighter than the model-based controller.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>5. Why include joint-state history in the observation?</summary>
+
+  <p>The authors’ hypothesis: it lets the policy infer foot contact without force sensors.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>6. How was the actuator-network data collected?</summary>
+
+  <p>Sine-wave foot trajectories (5–10 cm, 1–25 Hz) plus manual pushes, logged at 400 Hz from all 12 joints in under four minutes; over a million samples.</p>
+
+</details>]]></content><author><name></name></author><category term="Paper Review" /><category term="legged-locomotion" /><category term="sim-to-real" /><category term="actuator-network" /><category term="ANYmal" /><summary type="html"><![CDATA[Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.]]></summary></entry><entry><title type="html">강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off</title><link href="https://daye-lee18.github.io/blog/2026/reinforcement-learning-her/" rel="alternate" type="text/html" title="강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off" /><published>2026-05-21T00:00:00+00:00</published><updated>2026-05-21T00:00:00+00:00</updated><id>https://daye-lee18.github.io/blog/2026/reinforcement-learning-her</id><content type="html" xml:base="https://daye-lee18.github.io/blog/2026/reinforcement-learning-her/"><![CDATA[<p>회사 프로젝트에서 접한 HER(Hindsight Experience Replay)과 exploration-exploitation의 균형을 깊이있게 정리한 학습 노트입니다.</p>
 
 <h2 id="1-강화학습의-기초">1. 강화학습의 기초</h2>
 
@@ -1920,1049 +2397,4 @@ A
 <ul>
   <li><a href="/blog/2026/git-team-member-guide/">팀원 문서</a>에서 팀원 작업 흐름을 읽습니다.</li>
   <li><a href="/blog/2026/git-team-lead-guide/">팀장 문서</a>에서 팀장 흐름을 읽습니다.</li>
-</ul>]]></content><author><name></name></author><category term="guide" /><category term="git" /><category term="team" /><summary type="html"><![CDATA[팀원용과 팀장용 Git 가이드를 나눠서 바로 들어갈 수 있는 안내 페이지]]></summary></entry><entry><title type="html">Git 팀 사용 가이드 - 팀장</title><link href="https://daye-lee18.github.io/blog/2026/git-team-lead-guide/" rel="alternate" type="text/html" title="Git 팀 사용 가이드 - 팀장" /><published>2026-04-21T00:00:00+00:00</published><updated>2026-04-21T00:00:00+00:00</updated><id>https://daye-lee18.github.io/blog/2026/git-team-lead-guide</id><content type="html" xml:base="https://daye-lee18.github.io/blog/2026/git-team-lead-guide/"><![CDATA[<h2 id="이-문서에서-보는-것">이 문서에서 보는 것</h2>
-
-<ul>
-  <li>프로젝트 시작 설정</li>
-  <li>PR 리뷰</li>
-  <li>squash merge</li>
-  <li>버전 태깅과 제출</li>
-</ul>
-
-<blockquote>
-  <p class="block-tip">팀원용 기본 흐름은 <a href="/blog/2026/git-team-member-guide/">팀원 문서</a>에서 먼저 보고 오면 좋습니다.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="phase-1---프로젝트-시작-팀장-1회만">PHASE 1 - 프로젝트 시작 (팀장, 1회만)</h2>
-
-<h3 id="step-1-두-remote-연결">Step 1. 두 remote 연결</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git remote add origin <span class="o">[</span>우리팀 레포 URL]
-git remote add submit <span class="o">[</span>학원 레포 URL]
-git remote <span class="nt">-v</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">origin</code>은 우리팀 레포, <code class="language-plaintext highlighter-rouge">submit</code>은 학원 제출용 레포입니다.
-<code class="language-plaintext highlighter-rouge">git remote -v</code>로 두 주소가 제대로 연결됐는지 확인합니다.</p>
-</blockquote>
-
-<h3 id="step-2-branch-protection-설정">Step 2. Branch Protection 설정</h3>
-
-<p>GitHub 레포 → <strong>Settings</strong> → <strong>Rules → Rulesets</strong> → <strong>New branch ruleset</strong></p>
-
-<h4 id="ruleset-name">Ruleset Name</h4>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>main-protection
-</code></pre></div></div>
-
-<h4 id="enforcement-status">Enforcement status</h4>
-
-<p><code class="language-plaintext highlighter-rouge">Active</code> 유지</p>
-
-<h4 id="bypass-list">Bypass list</h4>
-
-<p>상황에 따라 선택합니다.</p>
-
-<ul>
-  <li>admin 권한을 회수하는 경우: 비워두기</li>
-  <li>admin 권한을 유지하는 경우: 본인 계정 또는 Repository admin 추가</li>
-</ul>
-
-<h4 id="target-branches">Target branches</h4>
-
-<p><strong>Add target</strong> 클릭 → <strong>Include by pattern</strong> 선택 → <code class="language-plaintext highlighter-rouge">main</code> 입력 후 Add</p>
-
-<h4 id="branch-rules">Branch rules</h4>
-
-<table>
-  <thead>
-    <tr>
-      <th>항목</th>
-      <th>설정</th>
-      <th>이유</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Restrict deletions</td>
-      <td>✅ 체크</td>
-      <td>main 브랜치 실수로 삭제 방지</td>
-    </tr>
-    <tr>
-      <td>Require a pull request before merging</td>
-      <td>✅ 체크</td>
-      <td>main 직접 push 금지, PR 강제</td>
-    </tr>
-    <tr>
-      <td>Required approvals</td>
-      <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td>팀장 1명 승인 필수</td>
-    </tr>
-    <tr>
-      <td>Dismiss stale pull request approvals</td>
-      <td>✅ 권장</td>
-      <td>코드 수정 시 재승인 요구</td>
-    </tr>
-    <tr>
-      <td>Block force pushes</td>
-      <td>✅ 체크</td>
-      <td><code class="language-plaintext highlighter-rouge">git push --force</code> 방지</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 class="table table-sm table-striped" id="step-3-pr-템플릿-추가">Step 3. PR 템플릿 추가</h3>
-
-<p><code class="language-plaintext highlighter-rouge">.github/PULL_REQUEST_TEMPLATE.md</code> 파일을 만들어 main에 push합니다.</p>
-
-<blockquote>
-  <p class="block-tip">이 파일이 레포에 있으면 팀원이 GitHub에서 PR을 만들 때 템플릿이 자동으로 들어갑니다.
-보통 <code class="language-plaintext highlighter-rouge">.github/PULL_REQUEST_TEMPLATE.md</code> 위치를 사용합니다.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="phase-3---리뷰--병합-팀장">PHASE 3 - 리뷰 &amp; 병합 (팀장)</h2>
-
-<h3 id="step-1-코드-리뷰">Step 1. 코드 리뷰</h3>
-
-<ul>
-  <li>PR → Files changed 탭 → 라인별 코멘트</li>
-  <li>수정 요청 시: <code class="language-plaintext highlighter-rouge">Request changes</code></li>
-  <li>승인 시: <code class="language-plaintext highlighter-rouge">Approve</code></li>
-</ul>
-
-<h4 id="pr-변경사항이-너무-많을-때">PR 변경사항이 너무 많을 때</h4>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git branch <span class="nt">-a</span>
-</code></pre></div></div>
-
-<p>원격 브랜치가 보이면 로컬에서 확인용 브랜치를 만들어 볼 수 있습니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="nt">-b</span> review/casting-factory-from-kim origin/import/casting-factory-from-kim
-git checkout main
-</code></pre></div></div>
-
-<p>특정 파일만 확인할 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff main...review/casting-factory-from-kim <span class="nt">--</span> path/to/file.py
-</code></pre></div></div>
-
-<h4 id="머지된-pr의-변경사항을-로컬에서-확인할-때">머지된 PR의 변경사항을 로컬에서 확인할 때</h4>
-
-<p>GitHub PR 화면에는 브랜치 이름이 이렇게 보일 수 있습니다.</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>refactor/folder-structure &lt;- refactor/db-v23-migration
-</code></pre></div></div>
-
-<p>여기서 <code class="language-plaintext highlighter-rouge">refactor/db-v23-migration</code>은 폴더가 아니라 브랜치 이름입니다.
-PR이 이미 머지되었거나 Git Graph에 브랜치가 안 보이면 먼저 원격 히스토리를 최신으로 가져옵니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch <span class="nt">--all</span> <span class="nt">--prune</span>
-</code></pre></div></div>
-
-<p>fetch 결과가 아래처럼 나오면,</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>b4f2db5..beb9f15  refactor/folder-structure -&gt; origin/refactor/folder-structure
-</code></pre></div></div>
-
-<p>뜻은 원격의 <code class="language-plaintext highlighter-rouge">refactor/folder-structure</code> 브랜치가 <code class="language-plaintext highlighter-rouge">b4f2db5</code>에서 <code class="language-plaintext highlighter-rouge">beb9f15</code>까지 업데이트됐다는 것입니다.</p>
-
-<p>변경 파일 목록만 볼 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff <span class="nt">--name-status</span> b4f2db5..beb9f15
-</code></pre></div></div>
-
-<p>파일별 변경량까지 볼 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff <span class="nt">--stat</span> b4f2db5..beb9f15
-</code></pre></div></div>
-
-<p>실제 코드 변경 내용까지 볼 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff b4f2db5..beb9f15
-</code></pre></div></div>
-
-<p>PR 브랜치 이름으로 비교해도 됩니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff <span class="nt">--name-status</span> b4f2db5..origin/refactor/db-v23-migration
-</code></pre></div></div>
-
-<p>특정 파일만 확인할 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff b4f2db5..origin/refactor/db-v23-migration <span class="nt">--</span> server/smart_cast_db/schema/create_tables.sql
-</code></pre></div></div>
-
-<p>명령어 구조는 다음과 같습니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff <span class="nt">--name-status</span> 시작커밋..끝커밋
-</code></pre></div></div>
-
-<table>
-  <thead>
-    <tr>
-      <th>예시</th>
-      <th>의미</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">b4f2db5</code></td>
-      <td>PR 변경이 들어가기 전 기준 커밋</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">beb9f15</code></td>
-      <td>PR이 머지된 뒤의 머지 커밋</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">origin/refactor/db-v23-migration</code></td>
-      <td>PR을 올린 원격 브랜치</td>
-    </tr>
-  </tbody>
-</table>
-
-<blockquote class="table table-sm table-striped">
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">--name-status</code>는 파일 목록과 상태만 보여줍니다. <code class="language-plaintext highlighter-rouge">A</code>는 추가, <code class="language-plaintext highlighter-rouge">M</code>은 수정, <code class="language-plaintext highlighter-rouge">D</code>는 삭제, <code class="language-plaintext highlighter-rouge">R</code>은 이름 변경입니다.</p>
-</blockquote>
-
-<h3 id="step-2-squash-merge">Step 2. Squash merge</h3>
-
-<p>여러 커밋을 하나로 압축해서 main에 넣는 방식입니다.</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>feat/login 브랜치: A -&gt; B -&gt; C -&gt; D -&gt; E
-main:               ... -&gt; F
-</code></pre></div></div>
-
-<table>
-  <thead>
-    <tr>
-      <th>방식</th>
-      <th>main 히스토리</th>
-      <th>언제 쓰나</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Create a merge commit</td>
-      <td>브랜치 커밋 전부 + merge 커밋 추가</td>
-      <td>히스토리 전부 보존할 때</td>
-    </tr>
-    <tr>
-      <td>Squash and merge</td>
-      <td>커밋 1개로 압축</td>
-      <td>팀 작업, main 히스토리 깔끔하게</td>
-    </tr>
-    <tr>
-      <td>Rebase and merge</td>
-      <td>브랜치 커밋 전부</td>
-      <td>선형 히스토리 유지할 때</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 class="table table-sm table-striped" id="step-3-브랜치-삭제">Step 3. 브랜치 삭제</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git push origin <span class="nt">--delete</span> feat/기능명
-git branch <span class="nt">-d</span> feat/기능명
-git branch <span class="nt">-D</span> feat/기능명
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning">squash merge 후에는 feat 브랜치 역할이 끝납니다.</p>
-</blockquote>
-
-<blockquote>
-  <p class="block-tip">팀장은 PR merge가 끝나면 원격 브랜치까지 삭제해서 브랜치 목록을 정리합니다.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="phase-4---버전-태깅-팀장-마일스톤마다">PHASE 4 - 버전 태깅 (팀장, 마일스톤마다)</h2>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout main
-git pull origin main
-git tag <span class="nt">-a</span> v0.1 <span class="nt">-m</span> <span class="s2">"v0.1"</span>
-git push origin v0.1
-</code></pre></div></div>
-
-<table>
-  <thead>
-    <tr>
-      <th>태그</th>
-      <th>기준</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>v0.1</td>
-      <td>핵심 기능 첫 동작</td>
-    </tr>
-    <tr>
-      <td>v0.2</td>
-      <td>기능 추가 완료</td>
-    </tr>
-    <tr>
-      <td>v1.0</td>
-      <td>최종 제출</td>
-    </tr>
-  </tbody>
-</table>
-
-<hr class="table table-sm table-striped" />
-
-<h2 id="phase-5---학원-레포-최종-제출-팀장만-제출-시-1회">PHASE 5 - 학원 레포 최종 제출 (팀장만, 제출 시 1회)</h2>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout main
-git pull origin main
-git push submit main
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning"><code class="language-plaintext highlighter-rouge">submit</code> remote는 제출 목적 전용입니다.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="핵심-원칙-요약">핵심 원칙 요약</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>원칙</th>
-      <th>이유</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>main 직접 push 금지</td>
-      <td>branch protection으로 강제됨</td>
-    </tr>
-    <tr>
-      <td>작업 시작 전 항상 <code class="language-plaintext highlighter-rouge">git fetch</code></td>
-      <td>충돌 방지</td>
-    </tr>
-    <tr>
-      <td>PR 단위를 작게 유지</td>
-      <td>리뷰 부담 감소</td>
-    </tr>
-    <tr>
-      <td>Squash merge 사용</td>
-      <td>main 히스토리 가독성 유지</td>
-    </tr>
-    <tr>
-      <td>submit은 제출용만</td>
-      <td>origin과 용도 분리</td>
-    </tr>
-  </tbody>
-</table>
-
-<hr class="table table-sm table-striped" />
-
-<h2 id="github-actions-탭-용어">GitHub Actions 탭 용어</h2>
-
-<p><strong>Workflow</strong> - 자동화 작업 정의 파일</p>
-
-<p><strong>Event</strong> - workflow를 트리거한 원인</p>
-
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">on</span><span class="pi">:</span>
-  <span class="na">push</span><span class="pi">:</span>
-    <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">main</span><span class="pi">]</span>
-  <span class="na">pull_request</span><span class="pi">:</span>
-  <span class="na">workflow_dispatch</span><span class="pi">:</span>
-</code></pre></div></div>
-
-<p><strong>Status</strong> - 실행 결과</p>
-
-<p><strong>Branch</strong> - 어느 브랜치에서 트리거됐는지</p>
-
-<p><strong>Actor</strong> - 누가 트리거했는지</p>]]></content><author><name></name></author><category term="guide" /><category term="git" /><category term="team" /><summary type="html"><![CDATA[팀장이 관리하는 Git 흐름]]></summary></entry><entry><title type="html">Git 팀 사용 가이드 - 팀원</title><link href="https://daye-lee18.github.io/blog/2026/git-team-member-guide/" rel="alternate" type="text/html" title="Git 팀 사용 가이드 - 팀원" /><published>2026-04-21T00:00:00+00:00</published><updated>2026-04-21T00:00:00+00:00</updated><id>https://daye-lee18.github.io/blog/2026/git-team-member-guide</id><content type="html" xml:base="https://daye-lee18.github.io/blog/2026/git-team-member-guide/"><![CDATA[<h2 id="이-문서에서-보는-것">이 문서에서 보는 것</h2>
-
-<ul>
-  <li>작업 시작 전 최신화</li>
-  <li>브랜치 생성 또는 이어 작업</li>
-  <li>커밋, push, PR</li>
-</ul>
-
-<h2 id="전체-구조">전체 구조</h2>
-
-<ul>
-  <li>우리팀 레포 (<code class="language-plaintext highlighter-rouge">origin</code>): 일상 작업, feat 브랜치, PR, 리뷰</li>
-  <li>학원 레포 (<code class="language-plaintext highlighter-rouge">submit</code>): 최종 제출할 때만 push</li>
-</ul>
-
-<hr />
-
-<h2 id="매일-반복-작업-사이클">매일 반복 작업 사이클</h2>
-
-<h3 id="step-1-작업-시작-전-최신화">Step 1. 작업 시작 전 최신화</h3>
-
-<p>작업을 시작하기 전에는 항상 원격의 최신 상태를 받아옵니다.
-<code class="language-plaintext highlighter-rouge">main</code>을 최신으로 맞춘 뒤 새 브랜치를 만들거나 기존 브랜치로 이동합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git checkout main
-git merge origin/main
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip">여기서 <code class="language-plaintext highlighter-rouge">git merge origin/main</code>은 내 로컬 <code class="language-plaintext highlighter-rouge">main</code>을 최신 상태로 맞추는 작업입니다.
-<code class="language-plaintext highlighter-rouge">main</code>에 직접 commit해서 push하는 것과는 다릅니다.</p>
-</blockquote>
-
-<p>브랜치 상태를 확인할 때 자주 쓰는 명령어입니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git branch
-git branch <span class="nt">-r</span>
-git branch <span class="nt">-a</span>
-git log main..origin/main <span class="nt">--oneline</span>
-</code></pre></div></div>
-
-<h3 id="step-2-이슈-등록-선택">Step 2. 이슈 등록 (선택)</h3>
-
-<p>이슈는 할 일 목록 / 버그 신고 게시판 역할입니다.</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>레포 → Issues 탭 → New issue → 제목 + 내용 작성 → Submit new issue
-</code></pre></div></div>
-
-<p>PR 작성 시 <code class="language-plaintext highlighter-rouge">closes #번호</code>를 쓰면 merge될 때 이슈가 자동으로 닫힙니다.</p>
-
-<blockquote>
-  <p class="block-tip">이슈를 쓰지 않는 팀이라면 이 단계는 생략해도 됩니다.</p>
-</blockquote>
-
-<h3 id="step-3-작업-브랜치-선택-또는-생성">Step 3. 작업 브랜치 선택 또는 생성</h3>
-
-<h4 id="새-기능-시작할-때-브랜치-새로-생성">새 기능 시작할 때 브랜치 새로 생성</h4>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="nt">-b</span> <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>작업명<span class="o">}</span>
-<span class="c"># 예: git checkout -b feat/login-page</span>
-</code></pre></div></div>
-
-<h4 id="기존-브랜치에서-계속-작업할-때">기존 브랜치에서 계속 작업할 때</h4>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git checkout <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>작업명<span class="o">}</span>
-git merge origin/main
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip">feature branch에서 최신 main을 받아 충돌을 미리 확인하는 과정입니다.</p>
-</blockquote>
-
-<h4 id="다른-사람이-push만-해둔-브랜치를-받아서-새-브랜치로-이어-작업할-때">다른 사람이 push만 해둔 브랜치를 받아서 새 브랜치로 이어 작업할 때</h4>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git branch <span class="nt">-r</span>
-git checkout <span class="nt">-b</span> <span class="o">{</span>내새브랜치명<span class="o">}</span> origin/<span class="o">{</span>다른사람브랜치명<span class="o">}</span>
-</code></pre></div></div>
-
-<p>예시:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="nt">-b</span> feat/my-fix origin/feat/casting-factory-from-kim
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">origin/{다른사람브랜치명}</code>을 시작점으로 삼고, 내 브랜치를 따로 만듭니다.
-그 다음부터는 내 브랜치에서 커밋을 쌓고 <code class="language-plaintext highlighter-rouge">git push -u origin {내새브랜치명}</code>으로 올리면 됩니다.</p>
-</blockquote>
-
-<p>브랜치 이름만 봐도 무슨 작업인지 알 수 있게 적습니다.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>prefix</th>
-      <th>용도</th>
-      <th>예시</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">feat/</code></td>
-      <td>새 기능 개발</td>
-      <td><code class="language-plaintext highlighter-rouge">feat/login-page</code>, <code class="language-plaintext highlighter-rouge">feat/data-upload</code></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">fix/</code></td>
-      <td>버그 수정</td>
-      <td><code class="language-plaintext highlighter-rouge">fix/login-null-error</code>, <code class="language-plaintext highlighter-rouge">fix/map-render</code></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">hotfix/</code></td>
-      <td>배포 후 긴급 수정</td>
-      <td><code class="language-plaintext highlighter-rouge">hotfix/payment-crash</code></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">chore/</code></td>
-      <td>설정·문서·패키지 등 기타</td>
-      <td><code class="language-plaintext highlighter-rouge">chore/update-readme</code>, <code class="language-plaintext highlighter-rouge">chore/env-setup</code></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">refactor/</code></td>
-      <td>기능 변경 없이 코드 구조 개선</td>
-      <td><code class="language-plaintext highlighter-rouge">refactor/auth-module</code></td>
-    </tr>
-  </tbody>
-</table>
-
-<ul class="table table-sm table-striped">
-  <li>소문자 + 하이픈(<code class="language-plaintext highlighter-rouge">-</code>) 사용, 언더스코어·대문자 금지</li>
-  <li>영어로 작성, 의미를 알 수 있도록 구체적으로</li>
-  <li>너무 길면 안 됨: <code class="language-plaintext highlighter-rouge">feat/user-auth</code> ✅ / <code class="language-plaintext highlighter-rouge">feat/사용자-로그인-기능-구현</code> ❌</li>
-</ul>
-
-<h3 id="step-4-작업-확인--커밋">Step 4. 작업 확인 &amp; 커밋</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git branch
-git status
-git diff
-git diff <span class="nt">--staged</span>
-git diff <span class="nt">--name-only</span> <span class="nt">--diff-filter</span><span class="o">=</span>U
-
-git add <span class="o">{</span>파일명<span class="o">}</span>
-git add <span class="nb">.</span>
-
-git commit <span class="nt">-m</span> <span class="s2">"feat: 설명"</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning">작업 단위를 작게 유지하고 commit을 자주 남길 것
-<code class="language-plaintext highlighter-rouge">git add .</code>를 쓰기 전에는 의도하지 않은 파일이 같이 들어가지 않았는지 <code class="language-plaintext highlighter-rouge">git status</code>로 확인할 것</p>
-</blockquote>
-
-<p>실수로 staging에 올린 파일을 내릴 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git restore <span class="nt">--staged</span> 파일명
-git restore <span class="nt">--staged</span> <span class="nb">.</span>
-</code></pre></div></div>
-
-<p>커밋을 되돌릴 때 자주 보는 명령어입니다.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>명령어</th>
-      <th>커밋 히스토리</th>
-      <th>스테이징</th>
-      <th>파일 내용</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">git reset --soft HEAD~1</code></td>
-      <td>취소</td>
-      <td>유지</td>
-      <td>유지</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">git reset HEAD~1</code></td>
-      <td>취소</td>
-      <td>취소</td>
-      <td>유지</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">git reset --hard HEAD~1</code></td>
-      <td>취소</td>
-      <td>취소</td>
-      <td><strong>삭제</strong> ⚠️</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 class="table table-sm table-striped" id="step-5-내-로컬-브랜치-원격에-올리기">Step 5. 내 로컬 브랜치 원격에 올리기</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 처음 push할 때</span>
-git push <span class="nt">-u</span> origin <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>작업명<span class="o">}</span>
-
-<span class="c"># 그 다음부터 같은 브랜치에 추가 push할 때</span>
-git push
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">origin/main</code>에는 영향 없음. 내 작업 브랜치만 올라갑니다.</p>
-</blockquote>
-
-<h3 id="step-6-github에서-pr-생성">Step 6. GitHub에서 PR 생성</h3>
-
-<p>해당 기능에 대한 모든 작업이 끝난 후 PR을 보냅니다.</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GitHub → Pull requests → New pull request
-base: main
-compare: 내가 작업한 브랜치
-Create pull request
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip">PR 제목과 설명에는 “무엇을 왜 바꿨는지”를 적습니다.
-리뷰어가 코드를 보기 전에 의도를 이해할 수 있어야 합니다.</p>
-</blockquote>
-
-<h3 id="step-7-리뷰-수정사항-반영">Step 7. 리뷰 수정사항 반영</h3>
-
-<p>PR에서 수정 요청을 받으면 같은 브랜치에서 고친 뒤 다시 commit/push합니다.
-새 PR을 만들 필요는 없습니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>기능명<span class="o">}</span>
-
-<span class="c"># 수정 작업 후</span>
-git status
-git add <span class="o">{</span>수정한파일<span class="o">}</span>
-git commit <span class="nt">-m</span> <span class="s2">"fix: 리뷰 반영"</span>
-git push
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip">이미 PR이 열려 있는 브랜치에 push하면 GitHub PR 내용이 자동으로 업데이트됩니다.</p>
-</blockquote>
-
-<h3 id="step-8-main-변경사항을-내-브랜치에-반영">Step 8. main 변경사항을 내 브랜치에 반영</h3>
-
-<p>작업 중에 다른 PR이 먼저 merge되면 내 브랜치가 예전 main을 기준으로 남아 있을 수 있습니다.
-그럴 때는 최신 main을 받아와서 내 브랜치에 합칩니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git checkout <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>기능명<span class="o">}</span>
-git merge origin/main
-</code></pre></div></div>
-
-<p>충돌이 없으면 그대로 작업을 계속하면 됩니다.
-충돌이 나면 충돌 파일을 직접 고친 뒤 merge commit을 마무리합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git status
-git diff <span class="nt">--name-only</span> <span class="nt">--diff-filter</span><span class="o">=</span>U
-
-<span class="c"># 충돌 파일 수정 후</span>
-git add <span class="o">{</span>충돌해결한파일<span class="o">}</span>
-git commit
-git push
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">git commit</code>을 실행하면 Git이 merge commit 메시지를 자동으로 준비해 줍니다.
-특별히 바꿀 내용이 없으면 저장하고 종료하면 됩니다.</p>
-</blockquote>
-
-<h3 id="step-9-pr-merge-후-내-브랜치-정리">Step 9. PR merge 후 내 브랜치 정리</h3>
-
-<p>PR이 merge되면 작업 브랜치의 역할은 끝납니다.
-GitHub에서 <code class="language-plaintext highlighter-rouge">Delete branch</code> 버튼이 보이면 원격 브랜치를 먼저 삭제할 수 있습니다.</p>
-
-<p>로컬에서는 최신 main으로 이동한 뒤 작업 브랜치를 삭제합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout main
-git fetch origin
-git merge origin/main
-
-git branch <span class="nt">-d</span> <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>기능명<span class="o">}</span>
-</code></pre></div></div>
-
-<p>원격 브랜치까지 터미널에서 삭제하고 싶으면 아래처럼 합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git push origin <span class="nt">--delete</span> <span class="o">{</span>prefix<span class="o">}</span>/<span class="o">{</span>기능명<span class="o">}</span>
-</code></pre></div></div>
-
-<p>로컬에 남아 있는 원격 브랜치 목록을 정리하려면:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch <span class="nt">--prune</span> origin
-git branch <span class="nt">-a</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning"><code class="language-plaintext highlighter-rouge">git branch -d</code>는 merge된 브랜치만 안전하게 삭제합니다.
-아직 merge되지 않은 브랜치를 강제로 지우려면 <code class="language-plaintext highlighter-rouge">git branch -D {브랜치명}</code>을 쓰지만, 커밋을 잃을 수 있으니 PR merge 여부를 먼저 확인합니다.</p>
-</blockquote>
-
-<h2 id="conflict가-난-경우-대처법">Conflict가 난 경우 대처법</h2>
-
-<p>충돌은 Git이 “두 사람이 같은 부분을 바꿔서 자동으로 합칠 수 없다”고 알려주는 상태입니다.
-먼저 어떤 파일에서 충돌이 났는지 확인합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git status
-git diff <span class="nt">--name-only</span> <span class="nt">--diff-filter</span><span class="o">=</span>U
-</code></pre></div></div>
-
-<p>충돌 파일에는 보통 아래 표시가 생깁니다.</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-내 현재 브랜치의 내용
-=======
-합치려는 브랜치의 내용
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main
-</code></pre></div></div>
-
-<p>해결 순서:</p>
-
-<ol>
-  <li>충돌난 파일을 열어서 필요한 코드만 남깁니다.</li>
-  <li><code class="language-plaintext highlighter-rouge">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code class="language-plaintext highlighter-rouge">=======</code>, <code class="language-plaintext highlighter-rouge">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 표시를 전부 삭제합니다.</li>
-  <li>팀원 작업과 겹치는 부분이면 혼자 판단하지 말고 같이 확인합니다.</li>
-  <li>해결한 파일을 다시 <code class="language-plaintext highlighter-rouge">git add</code>합니다.</li>
-  <li>merge 중이었다면 <code class="language-plaintext highlighter-rouge">git commit</code>으로 merge를 마무리합니다.</li>
-</ol>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git add <span class="o">{</span>충돌해결한파일<span class="o">}</span>
-git commit
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning">VS Code에서 충돌을 해결할 때 <code class="language-plaintext highlighter-rouge">Accept Current</code>, <code class="language-plaintext highlighter-rouge">Accept Incoming</code>, <code class="language-plaintext highlighter-rouge">Accept Both</code>, <code class="language-plaintext highlighter-rouge">Complete Merge</code> 버튼이 보일 수 있습니다.
-버튼을 누른 뒤에도 반드시 파일 내용을 직접 확인하고 <code class="language-plaintext highlighter-rouge">git status</code>로 충돌이 끝났는지 확인합니다.</p>
-</blockquote>
-
-<h3 id="작업-중-변경사항-때문에-브랜치-이동이-안-될-때">작업 중 변경사항 때문에 브랜치 이동이 안 될 때</h3>
-
-<p>아직 커밋하기 애매한 수정이 있는데 다른 브랜치로 이동해야 하면 <code class="language-plaintext highlighter-rouge">stash</code>를 사용합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git status
-git stash push <span class="nt">-m</span> <span class="s2">"login 작업 중 임시 저장"</span>
-git stash list
-
-git checkout <span class="o">{</span>이동할브랜치<span class="o">}</span>
-git stash apply <span class="s1">'stash@{0}'</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">git stash apply</code>는 stash 목록을 남겨둔 채 적용합니다.
-적용 후 문제가 없으면 <code class="language-plaintext highlighter-rouge">git stash drop 'stash@{0}'</code>으로 지워도 됩니다.</p>
-</blockquote>
-
-<h2 id="브랜치-간-이동이-잦을-때-worktree-만들기">브랜치 간 이동이 잦을 때 worktree 만들기</h2>
-
-<p><code class="language-plaintext highlighter-rouge">git worktree</code>는 같은 레포의 다른 브랜치를 별도 폴더에 꺼내두는 기능입니다.
-브랜치를 자주 왔다 갔다 해야 할 때 유용합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git worktree add ../<span class="o">{</span>생성할폴더이름<span class="o">}</span> <span class="o">{</span>브랜치이름<span class="o">}</span>
-git worktree list
-</code></pre></div></div>
-
-<p>예시:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git worktree add ../project-login feat/login-page
-git worktree add ../project-main main
-</code></pre></div></div>
-
-<h3 id="remote-branch를-가져와서-worktree를-만들고-싶을-때">remote branch를 가져와서 worktree를 만들고 싶을 때</h3>
-
-<p>원격 브랜치를 기준으로 새 로컬 브랜치를 만들면서 worktree를 추가합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git worktree add <span class="nt">-b</span> <span class="o">{</span>새로만들로컬브랜치명<span class="o">}</span> ../<span class="o">{</span>생성할폴더이름<span class="o">}</span> origin/<span class="o">{</span>원격브랜치명<span class="o">}</span>
-</code></pre></div></div>
-
-<p>예시:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git worktree add <span class="nt">-b</span> study/gitguideline-copy ../dayelee-git-guide origin/study/gitguideline
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">-b {새로만들로컬브랜치명}</code>은 새 worktree에서 사용할 로컬 브랜치 이름입니다.
-<code class="language-plaintext highlighter-rouge">../{생성할폴더이름}</code>은 worktree 폴더가 만들어질 위치이고, <code class="language-plaintext highlighter-rouge">origin/{원격브랜치명}</code>은 시작점으로 삼을 remote branch입니다.</p>
-</blockquote>
-
-<blockquote>
-  <p class="block-warning">worktree는 같은 브랜치를 두 폴더에서 동시에 checkout할 수 없습니다.
-이미 사용 중인 브랜치라면 새 브랜치를 만들거나 기존 worktree를 정리해야 합니다.</p>
-</blockquote>
-
-<h2 id="worktree와-branch-정리">worktree와 branch 정리</h2>
-
-<p><code class="language-plaintext highlighter-rouge">worktree</code>와 <code class="language-plaintext highlighter-rouge">branch</code>는 역할이 다릅니다.</p>
-
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">worktree</code>: 로컬 작업 폴더</li>
-  <li><code class="language-plaintext highlighter-rouge">branch</code>: Git 안의 작업 기록</li>
-</ul>
-
-<h3 id="-c는-뭐예요"><code class="language-plaintext highlighter-rouge">-C</code>는 뭐예요?</h3>
-
-<p><code class="language-plaintext highlighter-rouge">git -C &lt;경로&gt; ...</code>는 해당 경로에서 git 명령을 실행하라는 뜻입니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-C</span> /home/addinedu/dev_ws/SmartCastRobotics_team2 worktree list
-</code></pre></div></div>
-
-<p>위 명령은 아래와 같습니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /home/addinedu/dev_ws/SmartCastRobotics_team2
-git worktree list
-</code></pre></div></div>
-
-<h3 id="삭제-방법">삭제 방법</h3>
-
-<p>worktree만 지울 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-C</span> /home/addinedu/dev_ws/SmartCastRobotics_team2 worktree remove /home/addinedu/dev_ws/SmartCastRobotics_team2-ui_db
-</code></pre></div></div>
-
-<p>branch까지 같이 지울 때:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-C</span> /home/addinedu/dev_ws/SmartCastRobotics_team2 branch <span class="nt">-d</span> <span class="nb">test</span>/ui_db_integration
-</code></pre></div></div>
-
-<p>merge되지 않은 브랜치를 강제로 지워야 하면 <code class="language-plaintext highlighter-rouge">-D</code>를 씁니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git <span class="nt">-C</span> /home/addinedu/dev_ws/SmartCastRobotics_team2 branch <span class="nt">-D</span> <span class="nb">test</span>/ui_db_integration
-</code></pre></div></div>
-
-<h3 id="언제-다르게-지우나요">언제 다르게 지우나요?</h3>
-
-<ul>
-  <li>다시 열어볼 가능성이 있으면 <code class="language-plaintext highlighter-rouge">worktree</code>만 지웁니다.</li>
-  <li>merge가 끝났고 브랜치도 더 안 쓰면 <code class="language-plaintext highlighter-rouge">branch</code>까지 지웁니다.</li>
-  <li>확실하지 않으면 <code class="language-plaintext highlighter-rouge">worktree</code>만 지우고 <code class="language-plaintext highlighter-rouge">branch</code>는 남깁니다.</li>
-</ul>
-
-<h3 id="같이-지워지나요">같이 지워지나요?</h3>
-
-<p>아니요. <code class="language-plaintext highlighter-rouge">branch</code>를 삭제해도 <code class="language-plaintext highlighter-rouge">worktree</code>는 자동으로 안 없어집니다.
-보통은 <code class="language-plaintext highlighter-rouge">worktree remove</code>로 폴더를 지운 뒤, 필요하면 <code class="language-plaintext highlighter-rouge">branch -d</code> 또는 <code class="language-plaintext highlighter-rouge">branch -D</code>를 따로 실행합니다.</p>
-
-<h2 id="git-핵심-개념">Git 핵심 개념</h2>
-
-<h3 id="세-공간의-흐름">세 공간의 흐름</h3>
-
-<style>
-.mermaid { overflow: auto; }
-</style>
-
-<pre><code class="language-mermaid">flowchart TD
-    subgraph remote["☁️ 원격 (Remote / origin)"]
-        E["GitHub에 저장된 공유 커밋 히스토리"]
-    end
-    subgraph local["💻 로컬 (Local)"]
-        direction LR
-        D["🗄️ stash&lt;br/&gt;임시 저장소"]
-        A["📁 작업 디렉토리&lt;br/&gt;(Working Directory)"]
-        B["📋 스테이징 영역&lt;br/&gt;(Staging Area)"]
-        C["📜 커밋 히스토리&lt;br/&gt;(Commit History)"]
-    end
-
-    A --&gt;|"git add"| B
-    B --&gt;|"git commit"| C
-    B --&gt;|"git restore --staged"| A
-    A --&gt;|"git stash"| D
-    D --&gt;|"git stash pop"| A
-    C --&gt;|"git reset --soft HEAD~1"| B
-    C --&gt;|"git reset HEAD~1"| A
-    C --&gt;|"git merge"| A
-    C --&gt;|"git push"| E
-    E --&gt;|"git fetch"| C
-    E --&gt;|"git pull&lt;br/&gt;(fetch+merge)"| A
-</code></pre>
-
-<blockquote>
-  <p class="block-tip">스테이징 영역은 브랜치가 여럿이어도 레포 전체에서 <strong>하나</strong>입니다.
-브랜치를 전환할 때 현재 변경사항이 대상 브랜치 파일과 충돌하면 <code class="language-plaintext highlighter-rouge">checkout</code>이 거부될 수 있습니다.</p>
-</blockquote>
-
-<h3 id="브랜치가-갈라지고-합쳐지는-흐름">브랜치가 갈라지고 합쳐지는 흐름</h3>
-
-<p>새 작업 브랜치는 <code class="language-plaintext highlighter-rouge">main</code>의 특정 시점에서 갈라져 나옵니다.
-작업 브랜치에 commit을 쌓고 push한 뒤 PR이 merge되면, 그 결과가 다시 <code class="language-plaintext highlighter-rouge">main</code>에 들어갑니다.</p>
-
-<pre><code class="language-mermaid">flowchart LR
-    M1["main&lt;br/&gt;A"] --&gt; M2["main&lt;br/&gt;B"]
-    M2 --&gt; M3["main&lt;br/&gt;C"]
-    M3 --&gt; M4["main&lt;br/&gt;D"]
-
-    M2 --&gt; F1["study/gitguideline&lt;br/&gt;작업 시작"]
-    F1 --&gt; F2["study/gitguideline&lt;br/&gt;commit 1"]
-    F2 --&gt; F3["study/gitguideline&lt;br/&gt;commit 2"]
-    F3 --&gt; PR["PR&lt;br/&gt;base: main&lt;br/&gt;compare: study/gitguideline"]
-    PR --&gt; M4
-
-    M3 --&gt; G1["feat/login-page&lt;br/&gt;다른 팀원 작업"]
-    G1 --&gt; G2["feat/login-page&lt;br/&gt;commit"]
-    G2 --&gt; M4
-</code></pre>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">git push -u origin study/gitguideline</code>은 <code class="language-plaintext highlighter-rouge">origin/study/gitguideline</code>에만 올라갑니다.
-<code class="language-plaintext highlighter-rouge">origin/main</code>에 반영하려면 PR로 merge하거나, 권한이 있을 때 <code class="language-plaintext highlighter-rouge">main</code>에서 merge 후 <code class="language-plaintext highlighter-rouge">git push origin main</code>을 해야 합니다.</p>
-</blockquote>
-
-<h3 id="git-checkout의-두-가지-역할"><code class="language-plaintext highlighter-rouge">git checkout</code>의 두 가지 역할</h3>
-
-<p><code class="language-plaintext highlighter-rouge">git checkout</code>은 크게 두 가지 용도로 쓰입니다.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>용도</th>
-      <th>명령어 예시</th>
-      <th>의미</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>브랜치/커밋 전환</td>
-      <td><code class="language-plaintext highlighter-rouge">git checkout feat/login</code></td>
-      <td>다른 브랜치나 특정 커밋으로 이동</td>
-    </tr>
-    <tr>
-      <td>작업 내용 되돌리기</td>
-      <td><code class="language-plaintext highlighter-rouge">git checkout -- app.py</code> 또는 <code class="language-plaintext highlighter-rouge">git checkout .</code></td>
-      <td>Working Directory의 수정 내용을 마지막 커밋 상태로 복원</td>
-    </tr>
-  </tbody>
-</table>
-
-<div class="language-bash table table-sm table-striped highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 브랜치 전환</span>
-git checkout feat/login
-
-<span class="c"># 새 브랜치 생성 + 전환</span>
-git checkout <span class="nt">-b</span> feat/login
-
-<span class="c"># 특정 파일의 수정 내용 삭제</span>
-git checkout <span class="nt">--</span> app.py
-
-<span class="c"># 현재 폴더 아래의 tracked file 수정 내용 전체 삭제</span>
-git checkout <span class="nb">.</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning"><code class="language-plaintext highlighter-rouge">git checkout -- 파일명</code> 또는 <code class="language-plaintext highlighter-rouge">git checkout .</code>은 commit하지 않은 수정 내용을 되돌립니다.
-실행 전에는 반드시 <code class="language-plaintext highlighter-rouge">git status</code>와 <code class="language-plaintext highlighter-rouge">git diff</code>로 없어져도 되는 변경인지 확인합니다.</p>
-</blockquote>
-
-<h3 id="동시-작업">동시 작업</h3>
-
-<p><strong>한 사람이 여러 기능을 작업할 때</strong></p>
-
-<p>커밋하기엔 애매한데 브랜치를 바꿔야 할 때 <code class="language-plaintext highlighter-rouge">git stash</code>를 사용합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git stash
-git checkout feat/B-기능
-<span class="c"># B 기능 작업 후 커밋 ...</span>
-git checkout feat/A-기능
-git stash pop
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">git stash pop</code>은 stash를 복원하면서 목록에서 제거합니다.
-충돌이 나면 자동으로 사라지지 않을 수 있으니 <code class="language-plaintext highlighter-rouge">git status</code>로 확인합니다.</p>
-</blockquote>
-
-<p><strong>여러 사람이 동시에 작업할 때</strong></p>
-
-<p>각자 다른 브랜치에서 작업하고, 주기적으로 <code class="language-plaintext highlighter-rouge">git merge origin/main</code>으로 최신 main을 받아옵니다.</p>
-
-<hr />
-
-<h2 id="자주-헷갈리는-상황">자주 헷갈리는 상황</h2>
-
-<h3 id="현재-브랜치가-어디서-왔는지-확인하고-싶을-때">현재 브랜치가 어디서 왔는지 확인하고 싶을 때</h3>
-
-<p>현재 내가 어느 브랜치에 있고, 어떤 원격 브랜치를 추적하는지 확인합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git branch <span class="nt">-vv</span>
-</code></pre></div></div>
-
-<p>예시 출력:</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>* feat/login-page  a1b2c3d [origin/feat/login-page] feat: 로그인 페이지 추가
-  main             e4f5g6h [origin/main] Merge pull request #12
-</code></pre></div></div>
-
-<p>여기서 <code class="language-plaintext highlighter-rouge">[origin/feat/login-page]</code>가 현재 로컬 브랜치가 추적하는 원격 브랜치입니다.
-upstream이 안 보이면 아직 <code class="language-plaintext highlighter-rouge">git push -u origin {브랜치명}</code>을 하지 않았거나 추적 브랜치가 설정되지 않은 상태입니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git status <span class="nt">-sb</span>
-git remote <span class="nt">-v</span>
-git config <span class="nt">--get</span> branch.<span class="si">$(</span>git branch <span class="nt">--show-current</span><span class="si">)</span>.remote
-git config <span class="nt">--get</span> branch.<span class="si">$(</span>git branch <span class="nt">--show-current</span><span class="si">)</span>.merge
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">git status -sb</code>는 현재 브랜치와 원격 추적 상태를 짧게 보여줍니다.
-<code class="language-plaintext highlighter-rouge">ahead</code>는 내 로컬에만 있는 커밋, <code class="language-plaintext highlighter-rouge">behind</code>는 원격에만 있는 커밋입니다.</p>
-</blockquote>
-
-<h3 id="이-브랜치에서-지금까지-뭘-했는지-확인하고-싶을-때">이 브랜치에서 지금까지 뭘 했는지 확인하고 싶을 때</h3>
-
-<p>내 브랜치가 <code class="language-plaintext highlighter-rouge">main</code>과 비교해서 어떤 커밋을 추가했는지 봅니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git log <span class="nt">--oneline</span> origin/main..HEAD
-</code></pre></div></div>
-
-<p>파일 변경 목록만 보고 싶으면:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff <span class="nt">--name-status</span> origin/main...HEAD
-</code></pre></div></div>
-
-<p>실제 코드 변경 내용을 보고 싶으면:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git diff origin/main...HEAD
-</code></pre></div></div>
-
-<p>커밋 그래프를 한눈에 보고 싶으면:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git log <span class="nt">--oneline</span> <span class="nt">--graph</span> <span class="nt">--decorate</span> <span class="nt">--all</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">origin/main..HEAD</code>는 “main에는 없고 내 브랜치에만 있는 커밋”을 봅니다.
-<code class="language-plaintext highlighter-rouge">origin/main...HEAD</code>는 브랜치가 갈라진 지점부터 현재까지의 변경사항을 비교할 때 자주 씁니다.</p>
-</blockquote>
-
-<h3 id="내가-브랜치에서-어떤-이동을-했는지-확인하고-싶을-때">내가 브랜치에서 어떤 이동을 했는지 확인하고 싶을 때</h3>
-
-<p><code class="language-plaintext highlighter-rouge">reflog</code>는 내 로컬에서 HEAD가 어디를 지나왔는지 보여줍니다.
-브랜치를 언제 만들었는지, checkout을 어디로 했는지, reset을 했는지 추적할 때 유용합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git reflog
-git reflog <span class="nt">--date</span><span class="o">=</span><span class="nb">local</span>
-</code></pre></div></div>
-
-<p>예시:</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>a1b2c3d HEAD@{0}: commit: feat: 로그인 페이지 추가
-e4f5g6h HEAD@{1}: checkout: moving from main to feat/login-page
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-warning"><code class="language-plaintext highlighter-rouge">reflog</code>는 GitHub 기록이 아니라 내 컴퓨터 안의 이동 기록입니다.
-다른 팀원의 컴퓨터에서는 다르게 보일 수 있습니다.</p>
-</blockquote>
-
-<h3 id="이미-원격에-있는-브랜치로-이동하고-싶을-때">이미 원격에 있는 브랜치로 이동하고 싶을 때</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git fetch origin
-git checkout <span class="o">{</span>브랜치명<span class="o">}</span>
-</code></pre></div></div>
-
-<p>예시:</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout study/gitguideline
-</code></pre></div></div>
-
-<p>Git이 자동으로 <code class="language-plaintext highlighter-rouge">origin/study/gitguideline</code>을 추적하는 로컬 브랜치를 만들어줄 수 있습니다.
-명시적으로 쓰고 싶으면 아래처럼 작성합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git checkout <span class="nt">-b</span> study/gitguideline origin/study/gitguideline
-</code></pre></div></div>
-
-<h3 id="커밋하기-전-수정-내용을-잠깐-치워야-할-때">커밋하기 전 수정 내용을 잠깐 치워야 할 때</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git status
-git stash push <span class="nt">-m</span> <span class="s2">"작업 중 임시 저장"</span>
-git stash list
-git stash apply <span class="s1">'stash@{0}'</span>
-</code></pre></div></div>
-
-<blockquote>
-  <p class="block-tip"><code class="language-plaintext highlighter-rouge">apply</code>는 stash 목록을 남겨두고, <code class="language-plaintext highlighter-rouge">pop</code>은 적용하면서 목록에서 제거합니다.
-처음에는 <code class="language-plaintext highlighter-rouge">apply</code>가 더 안전합니다.</p>
-</blockquote>
-
-<h3 id="worktree를-정리하고-싶을-때">worktree를 정리하고 싶을 때</h3>
-
-<p>worktree 폴더를 더 이상 쓰지 않으면 아래처럼 제거합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git worktree list
-git worktree remove ../<span class="o">{</span>worktree폴더명<span class="o">}</span>
-</code></pre></div></div>]]></content><author><name></name></author><category term="guide" /><category term="git" /><category term="team" /><summary type="html"><![CDATA[팀원이 매일 쓰는 Git 흐름]]></summary></entry></feed>
+</ul>]]></content><author><name></name></author><category term="guide" /><category term="git" /><category term="team" /><summary type="html"><![CDATA[팀원용과 팀장용 Git 가이드를 나눠서 바로 들어갈 수 있는 안내 페이지]]></summary></entry></feed>

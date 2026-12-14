@@ -22,7 +22,7 @@
   
 </title>
 <meta name="author" content="Daye Lee">
-<meta name="description" content="NVIDIA robot simulation and RL training, with notes on legged locomotion papers.">
+<meta name="description" content="NVIDIA robot simulation and RL training.">
 
   <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website">
 
@@ -249,6 +249,18 @@
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               
                 
                 <li class="nav-item ">
@@ -306,8 +318,6 @@
             
           
             
-          
-            
               
                 
                 <li class="nav-item ">
@@ -316,8 +326,6 @@
                   </a>
                 </li>
               
-            
-          
             
           
             
@@ -383,9 +391,9 @@
 <div class="sn sn-wide">
   <header class="sn-hero">
     <div class="sn-kicker">Study · Isaac Sim &amp; Isaac Lab</div>
-    <h1>Isaac Lab 3.0 Tutorial Notes &amp; Locomotion Paper Notes</h1>
+    <h1>Isaac Lab 3.0 Tutorial Notes</h1>
     <div class="sn-intro">
-<p>Notes from working through the Isaac Lab 3.0 documentation, with a focus on robust quadruped locomotion, plus reviews of legged locomotion papers.</p>
+<p>Notes from working through the Isaac Lab 3.0 documentation, with a focus on robust quadruped locomotion. Paper reviews are on the <a href="/blog/">blog</a>.</p>
 </div>
     <div class="sn-progress">
       <div class="sn-bar"><i style="width: 6.7669172932330826%"></i></div>
@@ -399,183 +407,178 @@
   </div>
   <div class="sn-grid">
     
-      <a class="sn-card" href="/study/isaacsim_isaaclab/009-tutorial-3-state-and-camera-policies/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/009-tutorial-3-state-and-camera-policies.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Tutorial 3. State and camera policies</h3>
-        <p>The camera config inherits the state config, adds a wrist camera and exports the state observations as a teacher_state group, so a state teacher can be distilled into a camera student.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">9/133</span>
-          <span>Dec 13, 2026</span>
-          <span>Tutorial</span>
-        </div>
-      </a>
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/009-tutorial-3-state-and-camera-policies/">
+  <div class="sn-thumb">
     
-      <a class="sn-card" href="/study/isaacsim_isaaclab/008-tutorial-3-physical-progress-and-resets/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/008-tutorial-3-physical-progress-and-resets.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Tutorial 3. Physical progress and resets</h3>
-        <p>A reset curriculum over eight physically validated phases lets the policy practise every stage of a long-horizon task, while progress flags rise only on physical evidence and play always starts from home.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">8/133</span>
-          <span>Dec 12, 2026</span>
-          <span>Tutorial</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/007-tutorial-3-mdp-at-a-glance/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/007-tutorial-3-mdp-at-a-glance.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Tutorial 3. MDP at a glance</h3>
-        <p>The vial task's MDP in six boxes: action, state and camera actor observations, critic observations, events, rewards and terminations.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">7/133</span>
-          <span>Dec 9, 2026</span>
-          <span>Tutorial</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/006-tutorial-3-understand-the-task-scene-and-control/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/006-tutorial-3-understand-the-task-scene-and-control.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Tutorial 3. Understand the task + Scene and control</h3>
-        <p>How the vial-placing task is assembled: one env config, a 4096-copy scene, 120 Hz physics stepped four times per 30 Hz policy action, and relative joint-position control with no scripted grasp.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">6/133</span>
-          <span>Dec 8, 2026</span>
-          <span>Tutorial</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/005-tutorial-2-tour-the-project/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/005-tutorial-2-tour-the-project.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Tutorial 2. Tour the project</h3>
-        <p>How the tutorial repo separates reusable task logic from robot-specific config, and why isaaclab train works without a launcher script.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">5/133</span>
-          <span>Dec 7, 2026</span>
-          <span>Tutorial</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/004-tutorial-1-set-up-the-project/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/004-tutorial-1-set-up-the-project.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Tutorial 1. Set up the project</h3>
-        <p>Installing the tutorial project and seeing how tasks from an external package get registered with the isaaclab CLI.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">4/133</span>
-          <span>Dec 6, 2026</span>
-          <span>Tutorial</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/003-quickstart/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/003-quickstart.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Quickstart</h3>
-        <p>From a fresh checkout to a trained and replayed Cartpole, and the five commands the isaaclab CLI is built around.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">3/133</span>
-          <span>Dec 5, 2026</span>
-          <span>Getting Started</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/002-installation/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/002-installation.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Installation</h3>
-        <p>System requirements, the recommended uv setup, and how to switch physics backends with one argument.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">2/133</span>
-          <span>Dec 4, 2026</span>
-          <span>Getting Started</span>
-        </div>
-      </a>
-    
-      <a class="sn-card" href="/study/isaacsim_isaaclab/001-ecosystem/">
-        <div class="sn-thumb">
-          
-            <img src="/assets/img/study/isaaclab/thumbs/001-ecosystem.svg" alt="" loading="lazy">
-          
-        </div>
-        <h3>Ecosystem</h3>
-        <p>What Isaac Lab is (and is not), which physics backends and renderers it can sit on, and the two ways to write an environment.</p>
-        <div class="sn-meta">
-          <span class="sn-tag">1/133</span>
-          <span>Dec 3, 2026</span>
-          <span>Getting Started</span>
-        </div>
-      </a>
+      <img src="/assets/img/study/isaaclab/thumbs/009-tutorial-3-state-and-camera-policies.svg" alt="" loading="lazy">
     
   </div>
-
-  
-  <div class="sn-section-h">
-    <h2>Paper Review</h2>
-    <span>Legged locomotion learning</span>
+  <h3>Tutorial 3. State and camera policies</h3>
+  <p>The camera config inherits the state config, adds a wrist camera and exports the state observations as a teacher_state group, so a state teacher can be distilled into a camera student.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">9/133</span>
+    <span>Dec 13, 2026</span>
+    <span>Tutorial</span>
   </div>
-  
-    <div class="sn-grid">
-      
-        <a class="sn-card" href="/study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/">
-          <div class="sn-thumb">
-            
-              <img src="/assets/img/study/isaaclab/thumbs/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain.svg" alt="" loading="lazy">
-            
-          </div>
-          <h3>Learning quadrupedal locomotion over challenging terrain</h3>
-          <p>A blind ANYmal controller that walks over mud, snow, rubble and streams: a privileged teacher trained with RL is distilled into a proprioceptive TCN student, with an adaptive terrain curriculum and a foot-trajectory prior.</p>
-          <div class="sn-meta">
-            <span class="sn-tag paper">Lee et al. 2020</span>
-            <span>Science Robotics</span>
-          </div>
-        </a>
-      
-        <a class="sn-card" href="/study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/">
-          <div class="sn-thumb">
-            
-              <img src="/assets/img/study/isaaclab/thumbs/hwangbo-2019-agile-dynamic-motor-skills.svg" alt="" loading="lazy">
-            
-          </div>
-          <h3>Learning agile and dynamic motor skills for legged robots</h3>
-          <p>Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.</p>
-          <div class="sn-meta">
-            <span class="sn-tag paper">Hwangbo et al. 2019</span>
-            <span>Science Robotics</span>
-          </div>
-        </a>
-      
-    </div>
-  
+</a>
 
-  
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/008-tutorial-3-physical-progress-and-resets/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/008-tutorial-3-physical-progress-and-resets.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Tutorial 3. Physical progress and resets</h3>
+  <p>A reset curriculum over eight physically validated phases lets the policy practise every stage of a long-horizon task, while progress flags rise only on physical evidence and play always starts from home.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">8/133</span>
+    <span>Dec 12, 2026</span>
+    <span>Tutorial</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/007-tutorial-3-mdp-at-a-glance/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/007-tutorial-3-mdp-at-a-glance.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Tutorial 3. MDP at a glance</h3>
+  <p>The vial task's MDP in six boxes: action, state and camera actor observations, critic observations, events, rewards and terminations.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">7/133</span>
+    <span>Dec 9, 2026</span>
+    <span>Tutorial</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/006-tutorial-3-understand-the-task-scene-and-control/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/006-tutorial-3-understand-the-task-scene-and-control.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Tutorial 3. Understand the task + Scene and control</h3>
+  <p>How the vial-placing task is assembled: one env config, a 4096-copy scene, 120 Hz physics stepped four times per 30 Hz policy action, and relative joint-position control with no scripted grasp.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">6/133</span>
+    <span>Dec 8, 2026</span>
+    <span>Tutorial</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/005-tutorial-2-tour-the-project/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/005-tutorial-2-tour-the-project.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Tutorial 2. Tour the project</h3>
+  <p>How the tutorial repo separates reusable task logic from robot-specific config, and why isaaclab train works without a launcher script.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">5/133</span>
+    <span>Dec 7, 2026</span>
+    <span>Tutorial</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/004-tutorial-1-set-up-the-project/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/004-tutorial-1-set-up-the-project.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Tutorial 1. Set up the project</h3>
+  <p>Installing the tutorial project and seeing how tasks from an external package get registered with the isaaclab CLI.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">4/133</span>
+    <span>Dec 6, 2026</span>
+    <span>Tutorial</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/003-quickstart/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/003-quickstart.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Quickstart</h3>
+  <p>From a fresh checkout to a trained and replayed Cartpole, and the five commands the isaaclab CLI is built around.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">3/133</span>
+    <span>Dec 5, 2026</span>
+    <span>Getting Started</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/002-installation/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/002-installation.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Installation</h3>
+  <p>System requirements, the recommended uv setup, and how to switch physics backends with one argument.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">2/133</span>
+    <span>Dec 4, 2026</span>
+    <span>Getting Started</span>
+  </div>
+</a>
+
+    
+      
+      
+      
+<a class="sn-card" href="/study/isaacsim_isaaclab/001-ecosystem/">
+  <div class="sn-thumb">
+    
+      <img src="/assets/img/study/isaaclab/thumbs/001-ecosystem.svg" alt="" loading="lazy">
+    
+  </div>
+  <h3>Ecosystem</h3>
+  <p>What Isaac Lab is (and is not), which physics backends and renderers it can sit on, and the two ways to write an environment.</p>
+  <div class="sn-meta">
+    <span class="sn-tag">1/133</span>
+    <span>Dec 3, 2026</span>
+    <span>Getting Started</span>
+  </div>
+</a>
+
+    
+  </div>
 
   <p class="sn-pager"><a href="/study/">← All study topics</a></p>
 </div>

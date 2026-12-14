@@ -50,9 +50,6 @@
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
 
 
-  <!-- Sidebar Table of Contents -->
-  <link defer href="/assets/css/bootstrap-toc.min.css?6f5af0bb9aab25d79b2448143cbeaa88" rel="stylesheet">
-
 
 <!-- Styles -->
 
@@ -252,6 +249,18 @@
             
           
             
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
               
                 
                 <li class="nav-item ">
@@ -307,18 +316,16 @@
             
           
             
-          
-            
               
                 
                 <li class="nav-item active">
                   <a class="nav-link" href="/blog/">Blog
                     
+                      <span class="sr-only">(current)</span>
+                    
                   </a>
                 </li>
               
-            
-          
             
           
             
@@ -370,100 +377,39 @@
     <!-- Content -->
     <div class="container-xl mt-5" role="main">
       
-        
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/study-notes.css">
 
 
 
 
 
-
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">V-A Terminology</h1>
-    <p class="post-meta">
-      Created on May 17, 2026
-      
-      
-      
-    </p>
-    <p class="post-tags">
-      
-        <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>
-      
-      
-          ·  
-        
-          
-            <a href="/blog/tag/imitation-learning"> <i class="fa-solid fa-hashtag fa-sm"></i> imitation-learning</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/act"> <i class="fa-solid fa-hashtag fa-sm"></i> ACT</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/act-vq"> <i class="fa-solid fa-hashtag fa-sm"></i> ACT-VQ</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/diffusion-policy"> <i class="fa-solid fa-hashtag fa-sm"></i> Diffusion Policy</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/cvae"> <i class="fa-solid fa-hashtag fa-sm"></i> CVAE</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/policy"> <i class="fa-solid fa-hashtag fa-sm"></i> policy</a>
-          
-          
-             
-          
-        
-          
-            <a href="/blog/tag/robotics"> <i class="fa-solid fa-hashtag fa-sm"></i> robotics</a>
-          
-          
-        
-      
-
-      
-          ·  
-        
-          
-            <a href="/blog/category/study"> <i class="fa-solid fa-tag fa-sm"></i> study</a>
-          
-          
-        
-      
-    </p>
+<div class="sn sn-wide">
+  <header class="sn-title">
+    
+      <div class="sn-kicker">Blog · study</div>
+    
+    <h1>V-A Terminology</h1>
+    <p class="sn-lede">V-A (Vision-Action) 모방학습 정책 연구에서 자주 쓰이는 용어 한 페이지 정리 — 모방학습, Policy, CVAE, ACT, ACT-VQ, Diffusion Policy, Temporal Aggregation 등.</p>
   </header>
 
-  <article class="post-content">
+  <div class="sn-byline">
     
-    <div id="markdown-content">
+      <div>
+<b>Date</b>May 17, 2026</div>
+      
+      
+        <div>
+<b>Tags</b><a href="/blog/tag/imitation-learning">imitation-learning</a> · <a href="/blog/tag/act">ACT</a> · <a href="/blog/tag/act-vq">ACT-VQ</a> · <a href="/blog/tag/diffusion-policy">Diffusion Policy</a> · <a href="/blog/tag/cvae">CVAE</a> · <a href="/blog/tag/policy">policy</a> · <a href="/blog/tag/robotics">robotics</a>
+</div>
+      
+    
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
       <blockquote>
   <p>발표 직전 빠르게 훑어보기 위한 V-A (Vision-Action) 연구 용어 사전.<br>
 정의 → 본 연구에서의 의미 → 자주 헷갈리는 점 순으로 정리.</p>
@@ -873,21 +819,53 @@ t=k  → 예측 a[k..2k-1] 전부 실행     t=1  → 새로 예측 a'[1..k]
   <li>Kim, M. J. et al. <em>OpenVLA: An Open-Source Vision-Language-Action Model</em>. CoRL 2024.</li>
 </ul>
 
-    </div>
-  </article>
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
 
   
 
   
-
   
-
   
+  
+  
+  <nav class="sn-pager" aria-label="More posts">
+    <a href="/blog/2026/Transformer/"><small>← Previous</small>Transformer</a>
+    <a href="/blog/"><small>Index</small>Blog</a>
+    <a class="next" href="/blog/2026/reinforcement-learning-her/"><small>Next →</small>강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off</a>
+  </nav>
+
   
 </div>
-</div>
-          </div>
-        
+
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>
+
+
       
     </div>
 
@@ -952,9 +930,6 @@ t=k  → 예측 a[k..2k-1] 전부 실행     t=1  → 새로 예측 a'[1..k]
   <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
 
 
-
-  <!-- Sidebar Table of Contents -->
-  <script defer src="/assets/js/bootstrap-toc.min.js?c82ff4de8b0955d6ff14f5b05eed7eb6"></script>
 
 
 

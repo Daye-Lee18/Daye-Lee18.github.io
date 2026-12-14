@@ -58,7 +58,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "post-강화학습-깊이있게-이해하기-her과-exploration-exploitation-trade-off",
+        },{id: "post-learning-quadrupedal-locomotion-over-challenging-terrain",
+        
+          title: "Learning quadrupedal locomotion over challenging terrain",
+        
+        description: "A blind ANYmal controller that walks over mud, snow, rubble and streams: a privileged teacher trained with RL is distilled into a proprioceptive TCN student, with an adaptive terrain curriculum and a foot-trajectory prior.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/";
+          
+        },
+      },{id: "post-learning-agile-and-dynamic-motor-skills-for-legged-robots",
+        
+          title: "Learning agile and dynamic motor skills for legged robots",
+        
+        description: "Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/papers/hwangbo-2019-agile-dynamic-motor-skills/";
+          
+        },
+      },{id: "post-강화학습-깊이있게-이해하기-her과-exploration-exploitation-trade-off",
         
           title: "강화학습 깊이있게 이해하기 - HER과 Exploration-Exploitation Trade-off",
         
@@ -190,28 +212,6 @@ ninja.data = [{
             window.location.href = "/blog/2025/Qwen3-VL/";
           
         },
-      },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
-        
-          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-        
-        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
-        section: "Posts",
-        handler: () => {
-          
-            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
-          
-        },
-      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
-        
-          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-        
-        description: "",
-        section: "Posts",
-        handler: () => {
-          
-            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
-          
-        },
       },{id: "books-the-godfather",
           title: 'The Godfather',
           description: "",
@@ -293,11 +293,6 @@ ninja.data = [{
           description: "Installing the tutorial project and seeing how tasks from an external package get registered with the isaaclab CLI.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/004-tutorial-1-set-up-the-project/";
-            },},{id: "study-learning-agile-and-dynamic-motor-skills-for-legged-robots",
-          title: 'Learning agile and dynamic motor skills for legged robots',
-          description: "Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.",
-          section: "Study",handler: () => {
-              window.location.href = "/study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/";
             },},{id: "study-tutorial-2-tour-the-project",
           title: 'Tutorial 2. Tour the project',
           description: "How the tutorial repo separates reusable task logic from robot-specific config, and why isaaclab train works without a launcher script.",
@@ -313,21 +308,16 @@ ninja.data = [{
           description: "The vial task&#39;s MDP in six boxes: action, state and camera actor observations, critic observations, events, rewards and terminations.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/007-tutorial-3-mdp-at-a-glance/";
-            },},{id: "study-configuring-environment",
-          title: 'Configuring environment',
-          description: "setup.bash를 source해 underlay 위에 overlay를 쌓고, ROS_DOMAIN_ID와 ROS_LOCALHOST_ONLY로 통신 범위를 정한다.",
+            },},{id: "study-1-1-installation",
+          title: '1.1 Installation',
+          description: "rustup으로 stable Rust를 설치하고, linker가 왜 필요한지와 설치 확인·업데이트·삭제·오프라인 대비 방법을 정리한다.",
           section: "Study",handler: () => {
-              window.location.href = "/study/ros2/tutorials/001-configuring-environment/";
+              window.location.href = "/study/rust/book/001-installation/";
             },},{id: "study-tutorial-3-physical-progress-and-resets",
           title: 'Tutorial 3. Physical progress and resets',
           description: "A reset curriculum over eight physically validated phases lets the policy practise every stage of a long-horizon task, while progress flags rise only on physical evidence and play always starts from home.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/008-tutorial-3-physical-progress-and-resets/";
-            },},{id: "study-learning-quadrupedal-locomotion-over-challenging-terrain",
-          title: 'Learning quadrupedal locomotion over challenging terrain',
-          description: "A blind ANYmal controller that walks over mud, snow, rubble and streams: a privileged teacher trained with RL is distilled into a proprioceptive TCN student, with an adaptive terrain curriculum and a foot-trajectory prior.",
-          section: "Study",handler: () => {
-              window.location.href = "/study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/";
             },},{id: "study-tutorial-3-state-and-camera-policies",
           title: 'Tutorial 3. State and camera policies',
           description: "The camera config inherits the state config, adds a wrist camera and exports the state observations as a teacher_state group, so a state teacher can be distilled into a camera student.",
@@ -335,9 +325,14 @@ ninja.data = [{
               window.location.href = "/study/isaacsim_isaaclab/009-tutorial-3-state-and-camera-policies/";
             },},{id: "study-isaac-sim-amp-isaac-lab",
           title: 'Isaac Sim &amp;amp; Isaac Lab',
-          description: "NVIDIA robot simulation and RL training, with notes on legged locomotion papers.",
+          description: "NVIDIA robot simulation and RL training.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/";
+            },},{id: "study-configuring-environment",
+          title: 'Configuring environment',
+          description: "setup.bash를 source해 underlay 위에 overlay를 쌓고, ROS_DOMAIN_ID와 ROS_LOCALHOST_ONLY로 통신 범위를 정한다.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/ros2/tutorials/001-configuring-environment/";
             },},{id: "study-using-turtlesim-ros2-and-rqt",
           title: 'Using turtlesim, ros2, and rqt',
           description: "turtlesim과 teleop을 띄워 node·topic·service·action을 맛보고, rqt로 service를 호출하고, remapping으로 같은 프로그램이 다른 거북이를 조종하게 한다.",
@@ -348,11 +343,6 @@ ninja.data = [{
           description: "ROS 2 Humble 공식 튜토리얼을 한 페이지씩 따라가며 정리한 노트.",
           section: "Study",handler: () => {
               window.location.href = "/study/ros2/tutorials/";
-            },},{id: "study-1-1-installation",
-          title: '1.1 Installation',
-          description: "rustup으로 stable Rust를 설치하고, linker가 왜 필요한지와 설치 확인·업데이트·삭제·오프라인 대비 방법을 정리한다.",
-          section: "Study",handler: () => {
-              window.location.href = "/study/rust/book/001-installation/";
             },},{id: "study-the-rust-book",
           title: 'The Rust Book',
           description: "The Rust Programming Language(공식 Rust 책)를 절 단위로 따라가며 정리한 노트.",
