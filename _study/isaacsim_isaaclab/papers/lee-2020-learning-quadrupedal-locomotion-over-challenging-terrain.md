@@ -16,7 +16,7 @@ thumbnail: assets/img/study/isaaclab/thumbs/lee-2020-learning-quadrupedal-locomo
 permalink: /study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/
 ---
 
-Science Robotics 5(47), 2020. Robots: ANYmal-B and ANYmal-C.
+Science Robotics 5(47), 2020. Robots: ANYmal-B and ANYmal-C. Notes written over two sessions (method on Dec 12, experiments and reproduction on Dec 13).
 
 ## Problem
 
@@ -95,6 +95,55 @@ $$
 Simulator: RaiSim, on a desktop with an i7-8700K and an RTX 2080.
 </aside>
 
+## Experiments
+
+- **Robots:** ANYmal-B and ANYmal-C, which differ in kinematics, inertia and actuators. The **same controller was used on both generations without tuning**.
+- **Outdoors:** mud, moss, sand, snow-covered slopes, rubble, dense vegetation, running water (a stream), wet forest, steep mountain trails. **Indoors:** wobbling boards and rubble.
+- **DARPA SubT Urban Circuit:** two ANYmal-B robots on four 60-minute missions.
+- **Baseline:** the existing model-based controller.
+
+## Results
+
+| Terrain | Mean speed (learned) | Mean speed (baseline) | Mechanical COT (learned) | COT (baseline) |
+| :--- | :--- | :--- | :--- | :--- |
+| Moss | 0.452 m/s | 0.199 m/s | 0.423 | 0.625 |
+| Mud | 0.338 m/s | 0.197 m/s | 0.692 | 0.931 |
+| Vegetation | 0.248 m/s | — (failed often) | 1.23 | — |
+
+<aside class="sn-note" markdown="1">
+**COT (cost of transport)** — energy used per distance travelled and per unit weight. Lower is more efficient.
+</aside>
+
+- Climbed a 16.8 cm step. With a 10 kg payload (22.7% of body weight, a **condition never seen in training**) it still climbed a 13.4 cm step; the baseline could not climb any step with the payload.
+- Heading error stayed within about 10° with or without payload (the baseline drifted up to about 30°).
+- **Foot-trapping reflex:** maximum front-foot height on flat ground was 12.9 / 13.6 cm; when a foot was trapped it rose to 22.5 / 18.5 cm.
+- **SubT:** zero failures in four missions; to the authors' knowledge the first use of an RL locomotion controller in a competitive field deployment.
+
+### Ablations
+- **History length:** under a 50 N lateral push, TCN-100 was displaced 35.5% less than TCN-1. Steps need a long history.
+- **No privileged learning:** training a TCN-20 directly with RL failed on slopes and steps.
+- **No adaptive curriculum:** lower teacher reward and success rate.
+- **GRU** (a recurrent network) performed between TCN-20 and TCN-100 and trained more slowly.
+
+## Limitations
+
+- Only a trot gait was shown.
+- Being blind, the controller cannot avoid hazards it cannot feel (a cliff edge, for example), and its gait is conservative.
+- Future work stated by the authors: combine proprioception with exteroception (cameras, LiDAR). That is Miki et al. 2022.
+
+## Reproducing in Isaac Lab
+
+- **Teacher–student structure:** the same pattern as Isaac Lab note 9 (State and camera policies).
+  - Add a `teacher_state` observation group to the locomotion state config: `height_scan` (a RayCaster with a circular pattern around each foot, 9 points per foot), `contact_forces` (ContactSensor on feet, thighs and shanks), the friction coefficient (the value randomized by an event, exposed as an observation term) and the external force (the push-event value).
+  - `policy` group: joint positions and velocities, IMU (gravity direction, angular velocity), command and previous action only.
+  - Train the student with RSL-RL's distillation configuration (see the distillation cfg in the Isaac Lab tutorial's `agents/`).
+- **History input (TCN):** stack 100 steps with the observation term's history setting (`history_length`; the name is from 2.x, check it in 3.0) or plug a TCN/GRU policy module into RSL-RL. 50 Hz × 100 = 2 s.
+- **Curriculum:** Isaac Lab's default `terrain_levels` curriculum (Rudin 2021, which we already use) means "walk well, move up a level". Lee 2020's particle-filter version keeps traversability within 0.5–0.9 and is finer-grained. It can be implemented as a new term in the curriculum manager.
+- **Action space:** Isaac Lab's default locomotion action is a joint-position offset. A foot-trajectory generator + IK as in Lee 2020 needs a new action term with phase state. Keeping joint offsets is also an option.
+- **Vision60 hardware:** a blind policy can be deployed without LiDAR. With only encoders and an IMU, the hardware interface stays simple; base linear velocity, however, needs a state estimator (leg odometry).
+- **SLAM:** the linear-velocity observation depends on state estimation (leg odometry + IMU). Replacing it with the velocity from SLAM's LIO (LiDAR-inertial odometry) could be more accurate, but its noise characteristics then have to be included in training (inferred).
+- **Digital Twin:** converting the point cloud (PCD) of a real site into a terrain mesh and loading it as Isaac Lab terrain allows evaluation on the "real site" instead of procedural terrain. The height scan then comes from that mesh via RayCaster.
+
 ## Self-check
 
 <details class="study-answer" markdown="1">
@@ -136,5 +185,47 @@ The student's and teacher's actions, and their latent vectors.
 <summary>6. In which frame are foot targets given, and how do they become joint targets?</summary>
 
 The horizontal hip frame; analytic IK gives joint targets, which joint PD tracks.
+
+</details>
+
+<details class="study-answer" markdown="1">
+<summary>7. What were the mean speeds of the learned and baseline controllers on moss?</summary>
+
+0.452 m/s vs 0.199 m/s.
+
+</details>
+
+<details class="study-answer" markdown="1">
+<summary>8. What step height was climbed with a 10 kg payload, and was a payload used in training?</summary>
+
+13.4 cm. No payload was used in training.
+
+</details>
+
+<details class="study-answer" markdown="1">
+<summary>9. Which experiment showed the difference between TCN-100 and TCN-1?</summary>
+
+Under a 50 N lateral push, TCN-100 was displaced 35.5% less.
+
+</details>
+
+<details class="study-answer" markdown="1">
+<summary>10. What happens if the student architecture is trained directly with RL, without privileged learning?</summary>
+
+It fails on slopes and steps.
+
+</details>
+
+<details class="study-answer" markdown="1">
+<summary>11. What is the paper's main limitation, and which paper follows it up?</summary>
+
+Being blind, it cannot avoid hazards it cannot feel and its gait is conservative; Miki et al. 2022 adds exteroception.
+
+</details>
+
+<details class="study-answer" markdown="1">
+<summary>12. Which two sensor configs would go into the teacher observation in Isaac Lab?</summary>
+
+RayCaster (height scan) and ContactSensor (contact forces and states).
 
 </details>
