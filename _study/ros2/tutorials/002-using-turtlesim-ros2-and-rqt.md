@@ -237,11 +237,6 @@ turtle1이 이후 움직일 때 두께 5의 빨간 선을 그린다.
 
 </details>
 
-## Related
-
-- [ROS 2 Ch 1. ros2 run과 ros2 launch]({{ '/study/ros2/chapter01-run-and-launch/' | relative_url }}) — `ros2 run`의 두 인자가 어디서 오는지
-- [Edge Computing Ch 6. ROS 2 as a Robotics Middleware]({{ '/study/edge_computing/chapter06-ros2/' | relative_url }}) — node, topic, service, action, DDS
-
 ## References
 
 - [Using turtlesim, ros2, and rqt (Humble)](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html)
