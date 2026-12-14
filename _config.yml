@@ -233,50 +233,16 @@ defaults:
     values:
       layout: page
   - scope:
-      path: "_study/rl"
-      type: study
-    values:
-      category: RL
-  - scope:
-      path: "_study/slam"
-      type: study
-    values:
-      category: SLAM
-  - scope:
       path: "_study/isaacsim_isaaclab"
       type: study
     values:
       category: IsaacSim
-  - scope:
-      path: "_study/edge_computing"
-      type: study
-    values:
-      category: EdgeComputing
-      layout: study-chapter
-  - scope:
-      path: "_study/rust"
-      type: study
-    values:
-      category: RUST
-      layout: study-chapter
   - scope:
       path: "_study/rust/book"
       type: study
     values:
       category: RustBook
       layout: study-note
-  - scope:
-      path: "_study/sensors"
-      type: study
-    values:
-      category: Sensors
-      layout: study-chapter
-  - scope:
-      path: "_study/ros2"
-      type: study
-    values:
-      category: ROS2
-      layout: study-chapter
   - scope:
       path: "_study/ros2/tutorials"
       type: study

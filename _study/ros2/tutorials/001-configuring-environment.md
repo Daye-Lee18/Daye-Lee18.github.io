@@ -150,12 +150,6 @@ setup.bash를 source했는지.
 
 </details>
 
-## Related
-
-- [Edge Computing Ch 8. Networking for Robots]({{ '/study/edge_computing/chapter08-robot-networking/' | relative_url }}) — 여러 PC 사이의 `ROS_DOMAIN_ID`, DDS discovery 문제 해결
-- [Edge Computing Ch 6.2. ROS 2 파일 시스템과 빌드 시스템]({{ '/study/edge_computing/chapter06a-ros2-build-system/' | relative_url }}) — underlay/overlay, colcon
-- [Edge Computing Ch 9.5. Docker 실전]({{ '/study/edge_computing/chapter09b-docker-workspace-workflow/' | relative_url }}) — 컨테이너 안의 ROS 2 환경 변수
-
 ## References
 
 - [Configuring environment (Humble)](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html)

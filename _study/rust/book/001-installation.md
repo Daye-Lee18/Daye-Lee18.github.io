@@ -141,11 +141,6 @@ Rust 버전과 관련 도구(rustc, cargo 등).
 
 </details>
 
-## Related
-
-- [Rust Ch 3. cargo 명령어와 target/]({{ '/study/rust/chapter03-cargo-build/' | relative_url }}) — `cargo build`가 무엇을 어디에 만드는지
-- [Rust Ch 1. Workspace, Package, Crate, Module]({{ '/study/rust/chapter01-workspace-package-crate/' | relative_url }})
-
 ## References
 
 - [1.1 Installation](https://doc.rust-lang.org/stable/book/ch01-01-installation.html)
