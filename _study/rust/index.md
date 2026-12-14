@@ -10,6 +10,8 @@ topic_index: true
 `Cargo.toml`이 왜 두 개인지, `crate`가 `[workspace].members`에 들어가는 건지,
 `cargo build`가 무엇을 어디에 만드는지를 먼저 정리하고 언어로 내려간다.
 
+공식 Rust 책을 절 단위로 정리한 노트는 [Rust Book 노트 목록]({{ '/study/rust/book/' | relative_url }})에 있다.
+
 ```text
 숲 ──────────────────────────────────────────▶ 나무
 

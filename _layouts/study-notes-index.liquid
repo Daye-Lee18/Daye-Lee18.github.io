@@ -48,6 +48,7 @@ layout: default
     {% endfor %}
   </div>
 
+  {% unless page.hide_papers %}
   <div class="sn-section-h">
     <h2>{{ page.papers_heading | default: "Paper Review" }}</h2>
     <span>{{ page.papers_subheading }}</span>
@@ -75,6 +76,8 @@ layout: default
   {% else %}
     <p class="sn-empty">Coming soon.</p>
   {% endif %}
+
+  {% endunless %}
 
   <p class="sn-pager"><a href="{{ '/study/' | relative_url }}">&larr; All study topics</a></p>
 </div>
