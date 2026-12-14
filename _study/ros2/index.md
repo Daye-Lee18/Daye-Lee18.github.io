@@ -10,6 +10,8 @@ topic_index: true
 `ros2 run`이 왜 인자를 두 개 받는지, 그 실행 파일 이름은 누가 정했는지,
 파라미터는 어디에 적고 누가 읽는지 같은 것들.
 
+공식 튜토리얼을 한 페이지씩 정리한 노트는 [ROS 2 Tutorials 노트 목록]({{ '/study/ros2/tutorials/' | relative_url }})에 있다.
+
 ```text
 Ch 1   ros2 run 과 ros2 launch      노드를 실행하는 두 가지 방법
 Ch 2   파라미터                      값을 어디에 적고 누가 읽나

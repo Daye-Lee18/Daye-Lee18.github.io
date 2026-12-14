@@ -260,6 +260,12 @@ defaults:
       category: RUST
       layout: study-chapter
   - scope:
+      path: "_study/rust/book"
+      type: study
+    values:
+      category: RustBook
+      layout: study-note
+  - scope:
       path: "_study/sensors"
       type: study
     values:
@@ -271,6 +277,12 @@ defaults:
     values:
       category: ROS2
       layout: study-chapter
+  - scope:
+      path: "_study/ros2/tutorials"
+      type: study
+    values:
+      category: ROS2Tutorials
+      layout: study-note
 
 sass:
   style: compressed

@@ -13,7 +13,7 @@ layout: default
     {% if page.kind == "paper" %}
       <div class="sn-kicker">Paper Review{% if page.venue %} · {{ page.venue }}{% endif %}</div>
     {% else %}
-      <div class="sn-kicker">Isaac Lab 3.0{% if page.section %} · {{ page.section }}{% endif %}</div>
+      <div class="sn-kicker">{{ topic.note_kicker | default: "Isaac Lab 3.0" }}{% if page.section %} · {{ page.section }}{% endif %}</div>
     {% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="sn-lede">{{ page.description }}</p>{% endif %}
@@ -28,7 +28,7 @@ layout: default
     {% else %}
       <div><b>Page</b>{{ page.page_no }} / {{ total }}</div>
       <div><b>Date</b>{{ page.date | date: "%b %-d, %Y" }}</div>
-      {% if page.source_url %}<div><b>Source</b><a href="{{ page.source_url }}">docs.nvidia.com</a></div>{% endif %}
+      {% if page.source_url %}<div><b>Source</b><a href="{{ page.source_url }}">{{ page.source_label | default: topic.source_label | default: "docs.nvidia.com" }}</a></div>{% endif %}
       {% if page.related %}<div><b>Related</b>{{ page.related | join: " · " }}</div>{% endif %}
     {% endif %}
   </div>
