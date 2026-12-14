@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      Using turtlesim, ros2, and rqt | Daye Lee
+    
+  
+</title>
+<meta name="author" content="Daye Lee">
+<meta name="description" content="turtlesim과 teleop을 띄워 node·topic·service·action을 맛보고, rqt로 service를 호출하고, remapping으로 같은 프로그램이 다른 거북이를 조종하게 한다.">
+
+  <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website">
+
+
+
+
+
+
+
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%92%83%F0%9F%8F%BB&lt;/text&gt;&lt;/svg&gt;">
+
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://daye-lee18.github.io/study/ros2/tutorials/002-using-turtlesim-ros2-and-rqt/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?a81d82887dd692e91686b43de4542f18"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            
+              <span class="font-weight-bold">Daye</span>
+            
+            
+            Lee
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">About
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/cv/">CV
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">Publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/projects/">Projects
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item active">
+                  <a class="nav-link" href="/study/">Study
+                    
+                      <span class="sr-only">(current)</span>
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/shadowing/">Shadowing
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">Blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/teaching/">Teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" title="Search" onclick="openSearchModal()">
+                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" title="Change theme">
+                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
+                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
+                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container-xl mt-5" role="main">
+      
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/study-notes.css">
+
+
+
+
+<div class="sn sn-wide">
+  <header class="sn-title">
+    
+      <div class="sn-kicker">ROS 2 Humble · Beginner CLI Tools</div>
+    
+    <h1>Using turtlesim, ros2, and rqt</h1>
+    <p class="sn-lede">turtlesim과 teleop을 띄워 node·topic·service·action을 맛보고, rqt로 service를 호출하고, remapping으로 같은 프로그램이 다른 거북이를 조종하게 한다.</p>
+  </header>
+
+  <div class="sn-byline">
+    
+      <div>
+<b>Page</b>2 / 53</div>
+      <div>
+<b>Date</b>Dec 14, 2026</div>
+      <div>
+<b>Source</b><a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html" rel="external nofollow noopener" target="_blank">docs.ros.org</a>
+</div>
+      <div>
+<b>Related</b>Locomotion · SLAM · Digital Twin</div>
+    
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
+      <p>난이도 Beginner, 약 15분.</p>
+
+<h2 id="key-ideas">Key ideas</h2>
+
+<ul>
+  <li>
+<strong>turtlesim</strong>(거북이가 움직이는 2D 학습용 시뮬레이터): ROS 2의 가장 기본 동작을 보여 주는 장난감 시뮬레이터. 실제 로봇이나 Gazebo, Isaac Sim에서 하게 될 일을 작게 미리 해 본다.</li>
+  <li>
+<strong><code class="language-plaintext highlighter-rouge">ros2</code> 명령</strong>(ROS 시스템을 관리하고 들여다보는 CLI 도구): node 실행, parameter 설정, topic 엿듣기 같은 일을 모두 이 명령의 하위 명령으로 한다. ROS 2 기본 설치에 들어 있다.</li>
+  <li>
+<strong>rqt</strong>(ROS 2용 GUI 도구 모음): 명령줄로 할 일을 창에서 클릭으로 하게 해 준다. 오늘은 Service Caller plugin으로 service를 호출한다.</li>
+  <li>
+<strong>node, topic, service, action</strong>은 오늘은 맛보기만 하고, 다음 튜토리얼(3~7번)에서 하나씩 자세히 다룬다.
+    <ul>
+      <li>node: 한 가지 일을 맡은 실행 단위</li>
+      <li>topic: 노드끼리 메시지를 흘려보내는 통로</li>
+      <li>service: 요청을 보내면 응답이 한 번 오는 통신</li>
+      <li>action: 오래 걸리는 일을 맡기고 진행 상황을 받는 통신</li>
+    </ul>
+  </li>
+  <li>
+<strong>teleop</strong>(사람이 키보드 등으로 원격 조종): 화살표 키를 한 번 누르면 거북이가 조금 움직이고 멈춘다. 문서는 이것을 안전 설계로 설명한다. 연결이 끊긴 뒤에도 로봇이 마지막 명령을 계속 수행하면 위험하기 때문이다.</li>
+  <li>
+<strong>같은 이름 충돌</strong>: 이미 있는 이름(<code class="language-plaintext highlighter-rouge">turtle1</code>)으로 spawn하면 <code class="language-plaintext highlighter-rouge">A turtle named [turtle1] already exists</code> 에러가 난다.</li>
+  <li>
+<strong>remapping</strong>(실행할 때 topic·action 이름을 바꿔 끼우기): 코드를 고치지 않고 <code class="language-plaintext highlighter-rouge">--ros-args --remap 원래이름:=새이름</code>으로 같은 프로그램이 다른 대상을 조종하게 한다.</li>
+</ul>
+
+<aside class="sn-note">
+  <p><strong>remapping이 왜 중요한가</strong> — <code class="language-plaintext highlighter-rouge">turtle_teleop_key</code>는 코드 안에 <code class="language-plaintext highlighter-rouge">turtle1/cmd_vel</code>로 보내도록 적혀 있어서, 같은 프로그램을 하나 더 띄워도 turtle1만 움직인다. remap은 프로그램이 <code class="language-plaintext highlighter-rouge">turtle1/cmd_vel</code>에 보내려 할 때 실제로는 <code class="language-plaintext highlighter-rouge">turtle2/cmd_vel</code>에 보내도록 이름표만 바꾼다. 실무에서는 예를 들어 드라이버가 <code class="language-plaintext highlighter-rouge">/points</code>로 내보내는 점군을 SLAM 노드가 기대하는 <code class="language-plaintext highlighter-rouge">/velodyne_points</code>로 이어 붙일 때 쓴다.</p>
+</aside>
+
+<figure>
+  <div class="sn-fig"><img src="/assets/img/study/ros2/002-using-turtlesim-ros2-and-rqt/fig1.svg" alt="teleop 노드가 /turtle1/cmd_vel topic과 rotate_absolute action으로 turtlesim 노드를 조종하고, rqt가 /spawn과 /turtle1/set_pen service를 호출한다"></div>
+  <figcaption><strong>Figure 1.</strong> 오늘 띄우는 것들. 두 process가 topic·action으로 이어지고, rqt(또는 <code>ros2 service call</code>)가 service를 부른다.</figcaption>
+</figure>
+
+<h2 id="명령과-인터페이스">명령과 인터페이스</h2>
+
+<h3 id="1-ros2-pkg-executables-turtlesim">1. <code class="language-plaintext highlighter-rouge">ros2 pkg executables turtlesim</code>
+</h3>
+<p>패키지 안의 실행 파일 목록을 보여 준다. 입력은 패키지 이름 <code class="language-plaintext highlighter-rouge">turtlesim</code>.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>turtlesim draw_square
+turtlesim mimic
+turtlesim turtle_teleop_key
+turtlesim turtlesim_node
+</code></pre></div></div>
+
+<h3 id="2-ros2-run-turtlesim-turtlesim_node">2. <code class="language-plaintext highlighter-rouge">ros2 run turtlesim turtlesim_node</code>
+</h3>
+<p>패키지 안의 실행 파일 하나를 process로 띄운다.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[INFO] [turtlesim]: Starting turtlesim with node name /turtlesim
+[INFO] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+</code></pre></div></div>
+
+<ul>
+  <li>해석: <code class="language-plaintext highlighter-rouge">turtle1</code>의 초기 자세는 위치 (5.544, 5.544) m, 방향 0 rad(화면 오른쪽을 향함).</li>
+  <li>기준 프레임: 문서에 명시 없음. turtlesim은 tf2 프레임을 내보내지 않는다. 추론하면 창 왼쪽 아래가 원점, x는 오른쪽, y는 위쪽이고 창 크기는 약 11.09 m × 11.09 m. tf2 형식으로 쓰면 <code class="language-plaintext highlighter-rouge">turtle1 위치 [frame_id=world(창 왼쪽 아래) → child=turtle1] = (5.544, 5.544) m, yaw=0.0 rad</code>.</li>
+  <li>확인 방법: 다음 회차에서 <code class="language-plaintext highlighter-rouge">ros2 topic echo /turtle1/pose</code>로 값을 직접 본다.</li>
+</ul>
+
+<h3 id="3-ros2-run-turtlesim-turtle_teleop_key">3. <code class="language-plaintext highlighter-rouge">ros2 run turtlesim turtle_teleop_key</code>
+</h3>
+<p>키 입력을 속도 명령으로 바꿔 <code class="language-plaintext highlighter-rouge">/turtle1/cmd_vel</code>로 보낸다. 메시지 타입은 <code class="language-plaintext highlighter-rouge">geometry_msgs/msg/Twist</code>.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code># ↑ 키 한 번
+Twist{ linear:  {x: 2.0, y: 0.0, z: 0.0},   # m/s
+       angular: {x: 0.0, y: 0.0, z: 0.0} }  # rad/s
+</code></pre></div></div>
+
+<ul>
+  <li>해석: 거북이 몸 앞쪽으로 2.0 m/s의 속도를 짧게 내라는 뜻. ← 키는 <code class="language-plaintext highlighter-rouge">angular.z = 2.0</code>(반시계 방향 2.0 rad/s 회전).</li>
+  <li>숫자 출처: 문서에는 숫자가 없다. 2.0은 turtlesim 소스 코드의 기본 배율에서 추론한 값이니 <code class="language-plaintext highlighter-rouge">ros2 topic echo /turtle1/cmd_vel</code>로 확인할 것.</li>
+  <li>기준 프레임: 문서에 명시 없음. 추론하면 선속도는 [frame_id=turtle1(거북이 몸) → child=turtle1] 기준이고, x가 거북이 앞, z가 화면 밖이다. 로봇의 <code class="language-plaintext highlighter-rouge">cmd_vel</code>이 보통 <code class="language-plaintext highlighter-rouge">base_link</code> 기준인 것과 같은 관례(REP-103: x 앞, y 왼쪽, z 위).</li>
+</ul>
+
+<h3 id="4-ros2-node-list--ros2-topic-list--ros2-service-list--ros2-action-list">4. <code class="language-plaintext highlighter-rouge">ros2 node list</code> / <code class="language-plaintext highlighter-rouge">ros2 topic list</code> / <code class="language-plaintext highlighter-rouge">ros2 service list</code> / <code class="language-plaintext highlighter-rouge">ros2 action list</code>
+</h3>
+<p>지금 떠 있는 node, topic, service, action 이름을 나열한다. turtlesim과 teleop이 실행 중일 때 <code class="language-plaintext highlighter-rouge">ros2 node list</code>:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/turtlesim
+/teleop_turtle
+</code></pre></div></div>
+
+<h3 id="5-spawn-service">5. <code class="language-plaintext highlighter-rouge">/spawn</code> service</h3>
+<p>| 항목 | 내용 |
+| :— | :— |
+| 타입 | <code class="language-plaintext highlighter-rouge">turtlesim/srv/Spawn</code> |
+| 요청(입력) | <code class="language-plaintext highlighter-rouge">{x: 1.0, y: 1.0, theta: 0.0, name: 'turtle2'}</code> — x, y는 float32 [m], theta는 float32 [rad] |
+| 기준 프레임 | 문서에 명시 없음. 추론하면 [frame_id=world(창 왼쪽 아래) → child=turtle2] |
+| 응답(출력) | <code class="language-plaintext highlighter-rouge">{name: 'turtle2'}</code> |
+| 결과 | 창 왼쪽 아래 근처에 새 거북이가 생기고, 목록에 <code class="language-plaintext highlighter-rouge">/turtle2/...</code> 항목이 생긴다 |</p>
+
+<h3 id="6-turtle1set_pen-service">6. <code class="language-plaintext highlighter-rouge">/turtle1/set_pen</code> service</h3>
+<p>| 항목 | 내용 |
+| :— | :— |
+| 타입 | <code class="language-plaintext highlighter-rouge">turtlesim/srv/SetPen</code> |
+| 요청 예시 | <code class="language-plaintext highlighter-rouge">{r: 255, g: 0, b: 0, width: 5, off: 0}</code> — r, g, b는 0~255 정수 색상값, width는 선 두께(픽셀), off가 1이면 펜을 들어 선을 그리지 않음 |
+| 응답 | 빈 값 |
+| 결과 | turtle1이 두께 5의 빨간 선을 그린다 |</p>
+
+<h3 id="7-turtle1rotate_absolute-action">7. <code class="language-plaintext highlighter-rouge">/turtle1/rotate_absolute</code> action</h3>
+<ul>
+  <li>타입: <code class="language-plaintext highlighter-rouge">turtlesim/action/RotateAbsolute</code>
+</li>
+  <li>목표(goal) 예시: <code class="language-plaintext highlighter-rouge">{theta: 1.57}</code> [rad] — 화면 위쪽(+y)을 향하도록 돌라는 절대 각도. 기준은 추론하면 [frame_id=world → child=turtle1]의 yaw.</li>
+  <li>teleop에서는 G/B/V/C/D/E/R/T 키가 이 action을 보낸다.</li>
+</ul>
+
+<h3 id="8-remap-실행">8. remap 실행</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ros2 run turtlesim turtle_teleop_key <span class="nt">--ros-args</span> <span class="nt">--remap</span> turtle1/cmd_vel:<span class="o">=</span>turtle2/cmd_vel <span class="nt">--remap</span> turtle1/rotate_absolute:<span class="o">=</span>turtle2/rotate_absolute
+</code></pre></div></div>
+
+<p class="sn-opt"><code>--ros-args</code> 여기부터는 ROS 전용 인자라는 표시 · <code>--remap A:=B</code> 이름 A를 B로 바꿔 연결</p>
+
+<h3 id="9-rqt--rqt---force-discover">9. <code class="language-plaintext highlighter-rouge">rqt</code> / <code class="language-plaintext highlighter-rouge">rqt --force-discover</code>
+</h3>
+<p><code class="language-plaintext highlighter-rouge">rqt</code>는 GUI 도구를 연다. <code class="language-plaintext highlighter-rouge">--force-discover</code>는 plugin 목록을 강제로 다시 찾는다. Plugins 메뉴가 비어 있을 때 쓴다.</p>
+
+<h3 id="10-종료">10. 종료</h3>
+<p><code class="language-plaintext highlighter-rouge">turtlesim_node</code> 터미널은 <code class="language-plaintext highlighter-rouge">Ctrl + C</code>(실행 중인 process에 중단 신호 보내기), teleop 터미널은 <code class="language-plaintext highlighter-rouge">q</code>.</p>
+
+<h2 id="업무와의-연결">업무와의 연결</h2>
+
+<h3 id="사족보행-sim-to-real">사족보행 (sim-to-real)</h3>
+<p>teleop이 짧게 움직이고 멈추는 설계는 실기 배포의 command timeout(일정 시간 명령이 없으면 속도를 0으로 바꾸는 안전 장치)과 같은 개념이다. Isaac Lab velocity tracking 정책이 받는 <code class="language-plaintext highlighter-rouge">(vx, vy, ωz)</code> 명령은 실기에서 보통 <code class="language-plaintext highlighter-rouge">/cmd_vel</code>(Twist, <code class="language-plaintext highlighter-rouge">base_link</code> 기준)로 들어오므로, Twist의 <code class="language-plaintext highlighter-rouge">linear.x</code>, <code class="language-plaintext highlighter-rouge">linear.y</code>, <code class="language-plaintext highlighter-rouge">angular.z</code>를 정책의 command 관측 3차원에 대응시킨다.</p>
+
+<h3 id="slam">SLAM</h3>
+<p>rosbag 재생 때 실제 센서 topic 이름과 SLAM 패키지가 기대하는 이름이 다르면 <code class="language-plaintext highlighter-rouge">--remap</code>으로 맞춘다. turtlesim에는 tf2가 없어 위치의 기준 프레임을 문서에서 확인할 수 없었다. 실제 SLAM에서 <code class="language-plaintext highlighter-rouge">map → odom → base_link</code>를 tf2로 명시해야 하는 이유와 같다.</p>
+
+<h3 id="digital-twin">Digital Twin</h3>
+<p>turtlesim은 “시뮬레이터 node + 제어 node를 topic으로 연결”하는 가장 작은 구조다. 실제 자율주행 스택을 시뮬레이터에 붙일 때도 시뮬레이터가 센서 topic을 내보내고 스택이 <code class="language-plaintext highlighter-rouge">/cmd_vel</code>이나 제어 topic으로 답한다. 이름이 안 맞으면 remap으로 해결한다.</p>
+
+<h2 id="try-it">Try it</h2>
+
+<p>Ubuntu 22.04 + ROS 2 Humble 기준.</p>
+
+<p><strong>실습 1. 설치와 실행</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">source</span> /opt/ros/humble/setup.bash
+<span class="nb">sudo </span>apt update
+<span class="nb">sudo </span>apt <span class="nb">install </span>ros-humble-turtlesim ros-humble-rqt ros-humble-rqt-common-plugins
+ros2 run turtlesim turtlesim_node
+</code></pre></div></div>
+
+<p class="sn-opt"><code>source</code> 파일 안의 설정(환경 변수)을 지금 터미널에 적용 · <code>sudo</code> 관리자 권한으로 실행 · <code>apt update</code> 설치 가능한 패키지 목록을 새로 받음 · <code>apt install</code> 패키지 설치. 예상 출력은 위 2번의 <code>[INFO] ... Spawning turtle [turtle1] at x=[5.544445] ...</code>.</p>
+
+<p><strong>실습 2. 같은 일을 CLI로</strong> (다음 회차 예습. 새 터미널에서 source 먼저)</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ros2 service call /spawn turtlesim/srv/Spawn <span class="s2">"{x: 1.0, y: 1.0, theta: 0.0, name: 'turtle2'}"</span>
+ros2 topic list | <span class="nb">grep </span>turtle2
+</code></pre></div></div>
+
+<p class="sn-opt"><code>ros2 service call &lt;이름&gt; &lt;타입&gt; "&lt;요청&gt;"</code> service를 한 번 호출 · <code>|</code> 앞 명령의 출력을 뒤 명령에 넘김 · <code>grep turtle2</code> turtle2가 들어간 줄만 남김</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>response: turtlesim.srv.Spawn_Response(name='turtle2')
+/turtle2/cmd_vel
+/turtle2/color_sensor
+/turtle2/pose
+</code></pre></div></div>
+
+<p>그다음 위 8번의 remap 명령으로 teleop을 하나 더 띄워 turtle2가 움직이는지 확인한다.</p>
+
+<h2 id="basics">Basics</h2>
+
+<div class="sn-callout basics">
+  <p><strong>process와 프로세스 간 통신</strong></p>
+
+  <p><strong>What:</strong> process는 메모리 공간을 따로 받은 실행 중인 프로그램이다. 각자 방이 따로 있는 사람과 같다.</p>
+
+  <p><strong>Why it matters:</strong> process끼리는 서로의 메모리를 직접 볼 수 없어서 데이터를 주고받을 통로가 필요하다. ROS 2에서는 DDS(노드 사이 메시지 배달을 맡는 통신 미들웨어)가 이 통로를 맡는다.</p>
+
+  <p><strong>Here:</strong> <code class="language-plaintext highlighter-rouge">ros2 run</code>을 할 때마다 process가 하나씩 생긴다. <code class="language-plaintext highlighter-rouge">turtlesim_node</code>와 <code class="language-plaintext highlighter-rouge">turtle_teleop_key</code>는 서로 다른 process인데도 <code class="language-plaintext highlighter-rouge">/turtle1/cmd_vel</code> topic으로 속도 명령을 주고받는다. 그래서 터미널을 따로 열어 실행해도 조종이 된다. 52번(intra-process communication)에서는 같은 process 안에서 복사 없이 주고받는 방법을 배운다.</p>
+</div>
+
+<div class="sn-callout basics">
+  <p><strong><code class="language-plaintext highlighter-rouge">apt</code>와 <code class="language-plaintext highlighter-rouge">sudo</code></strong></p>
+
+  <p><strong>What:</strong> <code class="language-plaintext highlighter-rouge">apt</code>는 Ubuntu의 앱스토어 같은 패키지 관리자, <code class="language-plaintext highlighter-rouge">sudo</code>는 “관리자 열쇠로 한 번 실행”하는 명령이다.</p>
+
+  <p><strong>Why it matters:</strong> <code class="language-plaintext highlighter-rouge">apt</code>는 시스템 전체 폴더(<code class="language-plaintext highlighter-rouge">/opt/ros/humble</code>)에 설치하므로 관리자 권한이 필요하다.</p>
+
+  <p><strong>Here:</strong> <code class="language-plaintext highlighter-rouge">ros-humble-turtlesim</code>처럼 <code class="language-plaintext highlighter-rouge">ros-&lt;배포판&gt;-&lt;패키지&gt;</code> 이름으로 ROS 패키지를 설치한다. Isaac Lab에서 쓰던 <code class="language-plaintext highlighter-rouge">uv</code>/<code class="language-plaintext highlighter-rouge">pip</code>은 Python 가상환경 안에만 설치하고 sudo가 필요 없다는 점이 다르다.</p>
+</div>
+
+<h2 id="self-check">Self-check</h2>
+
+<details class="study-answer">
+  <summary>1. 거북이를 하나 더 spawn한 뒤 teleop을 그대로 하나 더 띄우면 왜 turtle1만 움직일까? 해결 방법은?</summary>
+
+  <p>teleop 코드가 <code class="language-plaintext highlighter-rouge">turtle1/cmd_vel</code>로 보내도록 적혀 있기 때문이다. <code class="language-plaintext highlighter-rouge">--ros-args --remap turtle1/cmd_vel:=turtle2/cmd_vel --remap turtle1/rotate_absolute:=turtle2/rotate_absolute</code>로 실행한다.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>2. <code>/spawn</code> service의 요청 필드 4개와 각 단위는?</summary>
+
+  <p>x [m], y [m], theta [rad], name(문자열). 응답은 생성된 이름.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>3. teleop에서 화살표 키를 한 번 누르면 거북이가 멈추는 이유를 문서는 어떻게 설명하나?</summary>
+
+  <p>운영자와 연결이 끊겼을 때 로봇이 마지막 명령을 계속 수행하면 안 되기 때문(안전).</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>4. rqt의 Plugins 메뉴에 Services가 보이지 않으면 어떻게 하나?</summary>
+
+  <p>rqt를 닫고 <code class="language-plaintext highlighter-rouge">rqt --force-discover</code>로 다시 연다.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>5. (기초) 두 노드가 서로 다른 process인데 어떻게 속도 명령을 주고받을 수 있나?</summary>
+
+  <p>메모리는 공유하지 않고, DDS가 topic 메시지를 process 사이로 배달한다.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>6. (기초) <code>sudo apt install ros-humble-turtlesim</code>과 <code>pip install</code>의 차이는?</summary>
+
+  <p>apt는 Ubuntu 시스템 전체(<code class="language-plaintext highlighter-rouge">/opt/ros/humble</code>)에 관리자 권한으로 설치하고, pip은 Python 패키지를 (주로 가상환경 안에) 설치한다.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>7. <code>/turtle1/set_pen</code>에 <code>{r: 255, g: 0, b: 0, width: 5, off: 0}</code>를 보내면 어떤 일이 생기나?</summary>
+
+  <p>turtle1이 이후 움직일 때 두께 5의 빨간 선을 그린다.</p>
+
+</details>
+
+<h2 id="related">Related</h2>
+
+<ul>
+  <li>
+<a href="/study/ros2/chapter01-run-and-launch/">ROS 2 Ch 1. ros2 run과 ros2 launch</a> — <code class="language-plaintext highlighter-rouge">ros2 run</code>의 두 인자가 어디서 오는지</li>
+  <li>
+<a href="/study/edge_computing/chapter06-ros2/">Edge Computing Ch 6. ROS 2 as a Robotics Middleware</a> — node, topic, service, action, DDS</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li><a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html" rel="external nofollow noopener" target="_blank">Using turtlesim, ros2, and rqt (Humble)</a></li>
+</ul>
+
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
+
+  
+  
+  
+  
+  <nav class="sn-pager" aria-label="More notes">
+    <a href="/study/ros2/tutorials/001-configuring-environment/"><small>← Previous</small>Configuring environment</a>
+    <a href="/study/ros2/tutorials/"><small>Index</small>ROS 2 Tutorials</a>
+    
+  </nav>
+</div>
+
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>
+
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Daye
+  
+  Lee. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.
+
+  
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script>
+<script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script>
+<script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+  <!-- MathJax -->
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+  
+    <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script>
+    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+  
+
+
+
+
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script>
+
+
+
+
+
+
+
+  <!-- Back to Top -->
+  <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script>
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  <script type="module" src="/assets/js/search/ninja-keys.min.js?a3446f084dcaecc5f75aa1757d087dcf"></script>
+  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  <script src="/assets/js/search-setup.js?6c304f7b1992d4b60f7a07956e52f04a"></script>
+  <script src="/assets/js/search-data.js"></script>
+  <script src="/assets/js/shortcut-key.js?6f508d74becd347268a7f822bca7309d"></script>
+
+
+
+
+  </body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      Configuring environment | Daye Lee
+    
+  
+</title>
+<meta name="author" content="Daye Lee">
+<meta name="description" content="setup.bash를 source해 underlay 위에 overlay를 쌓고, ROS_DOMAIN_ID와 ROS_LOCALHOST_ONLY로 통신 범위를 정한다.">
+
+  <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website">
+
+
+
+
+
+
+
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%92%83%F0%9F%8F%BB&lt;/text&gt;&lt;/svg&gt;">
+
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://daye-lee18.github.io/study/ros2/tutorials/001-configuring-environment/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?a81d82887dd692e91686b43de4542f18"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            
+              <span class="font-weight-bold">Daye</span>
+            
+            
+            Lee
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">About
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/cv/">CV
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">Publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/projects/">Projects
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item active">
+                  <a class="nav-link" href="/study/">Study
+                    
+                      <span class="sr-only">(current)</span>
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/shadowing/">Shadowing
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">Blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+            
+          
+            
+          
+            
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/teaching/">Teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" title="Search" onclick="openSearchModal()">
+                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" title="Change theme">
+                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
+                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
+                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container-xl mt-5" role="main">
+      
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/study-notes.css">
+
+
+
+
+<div class="sn sn-wide">
+  <header class="sn-title">
+    
+      <div class="sn-kicker">ROS 2 Humble · Beginner CLI Tools</div>
+    
+    <h1>Configuring environment</h1>
+    <p class="sn-lede">setup.bash를 source해 underlay 위에 overlay를 쌓고, ROS_DOMAIN_ID와 ROS_LOCALHOST_ONLY로 통신 범위를 정한다.</p>
+  </header>
+
+  <div class="sn-byline">
+    
+      <div>
+<b>Page</b>1 / 53</div>
+      <div>
+<b>Date</b>Dec 10, 2026</div>
+      <div>
+<b>Source</b><a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html" rel="external nofollow noopener" target="_blank">docs.ros.org</a>
+</div>
+      <div>
+<b>Related</b>Locomotion · Digital Twin</div>
+    
+  </div>
+
+  <div class="sn-body">
+    <nav class="sn-toc" id="sn-toc" aria-label="Contents"><b>Contents</b></nav>
+    <article class="sn-article" id="sn-article">
+      <h2 id="key-ideas">Key ideas</h2>
+
+<ul>
+  <li>ROS 2는 <strong>셸 환경 변수</strong>로 여러 workspace(내가 ROS 2 패키지를 개발하는 폴더)를 합친다.</li>
+  <li>핵심 설치본 <code class="language-plaintext highlighter-rouge">/opt/ros/humble</code>이 <strong>underlay</strong>(바닥층)이고, 그 위에 source한 내 workspace가 <strong>overlay</strong>(위층)다. 어떤 workspace든 그 뒤에 source하는 workspace의 underlay가 될 수 있다.</li>
+  <li>새 터미널을 열 때마다 setup 파일을 source해야 <code class="language-plaintext highlighter-rouge">ros2</code> 명령과 패키지가 보인다. 매번 하기 싫으면 <code class="language-plaintext highlighter-rouge">~/.bashrc</code>(셸이 시작할 때 읽는 파일)에 넣는다.</li>
+  <li>확인: <code class="language-plaintext highlighter-rouge">printenv | grep -i ROS</code>에 <code class="language-plaintext highlighter-rouge">ROS_VERSION=2</code>, <code class="language-plaintext highlighter-rouge">ROS_PYTHON_VERSION=3</code>, <code class="language-plaintext highlighter-rouge">ROS_DISTRO=humble</code>이 보여야 한다.</li>
+  <li>
+<code class="language-plaintext highlighter-rouge">ROS_DOMAIN_ID</code>: 같은 네트워크에서 노드 그룹을 나누는 정수. 그룹마다 고유한 값을 고른다.</li>
+  <li>
+<code class="language-plaintext highlighter-rouge">ROS_LOCALHOST_ONLY=1</code>: 통신을 이 컴퓨터 안으로만 제한한다. 기본은 제한 없음. 교실처럼 여러 로봇이 같은 topic 이름을 쓰면 서로 섞이므로 그때 쓴다.</li>
+</ul>
+
+<aside class="sn-note">
+  <p><strong>source란?</strong> — <code class="language-plaintext highlighter-rouge">source 파일</code>은 그 파일 안의 명령을 <strong>지금 이 셸에서</strong> 실행한다. 그래서 파일이 설정한 환경 변수(<code class="language-plaintext highlighter-rouge">PATH</code>, <code class="language-plaintext highlighter-rouge">AMENT_PREFIX_PATH</code> 등)가 현재 터미널에 남는다. <code class="language-plaintext highlighter-rouge">bash 파일</code>로 실행하면 새 셸에서 돌고 끝나서 현재 터미널에는 아무것도 남지 않는다. 터미널마다 환경이 따로이므로 새 터미널은 다시 source해야 한다.</p>
+</aside>
+
+<figure>
+  <div class="sn-fig"><img src="/assets/img/study/ros2/001-configuring-environment/fig1.svg" alt="underlay /opt/ros/humble 위에 overlay workspace를 source하고, 현재 셸에서 ROS_DOMAIN_ID와 ROS_LOCALHOST_ONLY를 export한다"></div>
+  <figcaption><strong>Figure 1.</strong> 셸 하나의 환경이 쌓이는 순서. 아래층부터 source하고, 통신 범위는 환경 변수로 정한다.</figcaption>
+</figure>
+
+<h2 id="명령과-역할">명령과 역할</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">source</span> /opt/ros/humble/setup.bash
+<span class="nb">echo</span> <span class="s2">"source /opt/ros/humble/setup.bash"</span> <span class="o">&gt;&gt;</span> ~/.bashrc
+<span class="nb">printenv</span> | <span class="nb">grep</span> <span class="nt">-i</span> ROS
+<span class="nb">export </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span>7
+<span class="nb">export </span><span class="nv">ROS_LOCALHOST_ONLY</span><span class="o">=</span>1
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">명령</th>
+      <th style="text-align: left">입력</th>
+      <th style="text-align: left">출력 / 효과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">source /opt/ros/humble/setup.bash</code></td>
+      <td style="text-align: left">setup 파일</td>
+      <td style="text-align: left">현재 셸에 ROS 2 환경 변수 설정</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">echo "…" &gt;&gt; ~/.bashrc</code></td>
+      <td style="text-align: left">문자열</td>
+      <td style="text-align: left">
+<code class="language-plaintext highlighter-rouge">&gt;&gt;</code>(파일 끝에 덧붙이기). 새 터미널마다 자동으로 source</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">printenv</code></td>
+      <td style="text-align: left">없음</td>
+      <td style="text-align: left">모든 환경 변수 출력</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">grep -i ROS</code></td>
+      <td style="text-align: left">앞 명령의 출력</td>
+      <td style="text-align: left">
+<code class="language-plaintext highlighter-rouge">-i</code>(대소문자 무시)로 ROS가 들어간 줄만</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">export ROS_DOMAIN_ID=7</code></td>
+      <td style="text-align: left">정수</td>
+      <td style="text-align: left">이 셸에서 뜬 노드는 domain 7 안에서만 서로 보임</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">export ROS_LOCALHOST_ONLY=1</code></td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">이 셸의 노드는 다른 컴퓨터와 통신하지 않음</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">printenv | grep -i ROS</code>의 예상 출력:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ROS_VERSION=2
+ROS_PYTHON_VERSION=3
+ROS_DISTRO=humble
+ROS_LOCALHOST_ONLY=0
+</code></pre></div></div>
+
+<p class="sn-opt">마지막 줄은 설정 상태에 따라 다르거나 없을 수 있다(추론).</p>
+
+<h2 id="업무와의-연결">업무와의 연결</h2>
+
+<h3 id="사족보행-실기-배포">사족보행 실기 배포</h3>
+<p>Vision60과 조종 PC가 광링크로 같은 네트워크에 있을 때, 두 컴퓨터의 <code class="language-plaintext highlighter-rouge">ROS_DOMAIN_ID</code>가 같아야 topic이 보인다. 반대로 옆 팀 로봇과 섞이지 않으려면 다른 ID를 쓴다. DDS discovery와 여러 PC 설정은 저녁 스터디 15·16번에서 더 깊게 다룬다.</p>
+
+<h3 id="digital-twin">Digital Twin</h3>
+<p>시뮬레이터(Isaac Sim ROS 2 bridge)와 실제 자율주행 스택을 한 PC에서 돌리면서 실차 네트워크로 메시지가 새면 안 될 때 <code class="language-plaintext highlighter-rouge">ROS_LOCALHOST_ONLY=1</code>이 안전장치가 된다.</p>
+
+<h3 id="overlay">overlay</h3>
+<p>회사 패키지 workspace를 <code class="language-plaintext highlighter-rouge">/opt/ros/humble</code> 위에 overlay로 source한다. 같은 이름의 패키지가 있으면 overlay 쪽이 우선한다(추론: 나중에 source한 경로가 앞에 붙기 때문).</p>
+
+<h2 id="try-it">Try it</h2>
+
+<p>두 터미널에서 domain 분리를 확인한다.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 터미널 A</span>
+<span class="nb">export </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span>1 <span class="o">&amp;&amp;</span> ros2 run demo_nodes_cpp talker
+<span class="c"># 터미널 B</span>
+<span class="nb">export </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span>2 <span class="o">&amp;&amp;</span> ros2 run demo_nodes_cpp listener
+</code></pre></div></div>
+
+<p class="sn-opt"><code>&amp;&amp;</code> 앞 명령이 성공하면 뒤 명령 실행. B는 아무것도 받지 못한다. B를 <code>ROS_DOMAIN_ID=1</code>로 바꾸면 <code>I heard: [Hello World: 5]</code>처럼 받기 시작한다.</p>
+
+<p><code class="language-plaintext highlighter-rouge">.bashrc</code>에 제대로 들어갔는지 확인한다.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">tail</span> <span class="nt">-n</span> 3 ~/.bashrc
+</code></pre></div></div>
+
+<p class="sn-opt"><code>tail -n 3</code> 파일 끝 3줄. <code>source /opt/ros/humble/setup.bash</code>가 보여야 한다. 같은 줄이 여러 번 있으면 지운다.</p>
+
+<h2 id="basics">Basics</h2>
+
+<div class="sn-callout basics">
+  <p><strong>환경 변수</strong></p>
+
+  <p><strong>What:</strong> “터미널에 붙어 있는 메모지”. 프로그램은 실행될 때 이 메모지를 읽고 동작을 바꾼다.</p>
+
+  <p><strong>Why it matters:</strong> 같은 <code class="language-plaintext highlighter-rouge">ros2</code> 프로그램이라도 어떤 배포판(humble), 어떤 domain(7), 어디까지 통신할지(localhost)를 코드 수정 없이 바꿀 수 있다.</p>
+
+  <p><strong>Here:</strong> setup.bash가 <code class="language-plaintext highlighter-rouge">ROS_DISTRO</code>, <code class="language-plaintext highlighter-rouge">PATH</code> 같은 메모지를 붙이고, 우리가 <code class="language-plaintext highlighter-rouge">ROS_DOMAIN_ID</code>, <code class="language-plaintext highlighter-rouge">ROS_LOCALHOST_ONLY</code>를 더 붙인다. <code class="language-plaintext highlighter-rouge">export</code>가 없으면 그 셸에서 실행한 프로그램(자식 프로세스)에게 전달되지 않는다.</p>
+</div>
+
+<h2 id="self-check">Self-check</h2>
+
+<details class="study-answer">
+  <summary>1. underlay와 overlay의 차이는?</summary>
+
+  <p>underlay는 바닥(핵심 설치본), overlay는 그 위에 source한 workspace.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>2. 새 터미널에서 <code>ros2</code>가 "command not found"라면 무엇을 먼저 의심하나?</summary>
+
+  <p>setup.bash를 source했는지.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>3. <code>printenv | grep -i ROS</code>에서 <code>|</code>와 <code>-i</code>는 각각 무엇을 하나?</summary>
+
+  <p><code class="language-plaintext highlighter-rouge">|</code>는 앞 명령의 출력을 뒤 명령으로 넘기고, <code class="language-plaintext highlighter-rouge">-i</code>는 대소문자를 무시한다.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>4. 로봇 PC와 조종 PC 사이에서 topic이 안 보일 때 확인할 환경 변수 두 개는?</summary>
+
+  <p><code class="language-plaintext highlighter-rouge">ROS_DOMAIN_ID</code>, <code class="language-plaintext highlighter-rouge">ROS_LOCALHOST_ONLY</code>.</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>5. <code>ROS_LOCALHOST_ONLY=1</code>은 언제 쓰나?</summary>
+
+  <p>다른 컴퓨터와의 통신을 막고 이 컴퓨터 안에서만 쓰고 싶을 때(교실, 여러 로봇이 있는 환경 등).</p>
+
+</details>
+
+<details class="study-answer">
+  <summary>6. (기초) <code>export</code> 없이 <code>ROS_DOMAIN_ID=7</code>만 쓰면 무엇이 달라지나?</summary>
+
+  <p>셸 변수로만 남아 <code class="language-plaintext highlighter-rouge">ros2</code> 같은 자식 프로그램에 전달되지 않는다.</p>
+
+</details>
+
+<h2 id="related">Related</h2>
+
+<ul>
+  <li>
+<a href="/study/edge_computing/chapter08-robot-networking/">Edge Computing Ch 8. Networking for Robots</a> — 여러 PC 사이의 <code class="language-plaintext highlighter-rouge">ROS_DOMAIN_ID</code>, DDS discovery 문제 해결</li>
+  <li>
+<a href="/study/edge_computing/chapter06a-ros2-build-system/">Edge Computing Ch 6.2. ROS 2 파일 시스템과 빌드 시스템</a> — underlay/overlay, colcon</li>
+  <li>
+<a href="/study/edge_computing/chapter09b-docker-workspace-workflow/">Edge Computing Ch 9.5. Docker 실전</a> — 컨테이너 안의 ROS 2 환경 변수</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li><a href="https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html" rel="external nofollow noopener" target="_blank">Configuring environment (Humble)</a></li>
+  <li><a href="https://raw.githubusercontent.com/ros2/ros2_documentation/humble/source/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.rst" rel="external nofollow noopener" target="_blank">원본 .rst</a></li>
+</ul>
+
+    </article>
+    <div class="sn-gutter" aria-hidden="true"></div>
+  </div>
+
+  
+  
+  
+  
+  <nav class="sn-pager" aria-label="More notes">
+    
+    <a href="/study/ros2/tutorials/"><small>Index</small>ROS 2 Tutorials</a>
+    <a class="next" href="/study/ros2/tutorials/002-using-turtlesim-ros2-and-rqt/"><small>Next →</small>Using turtlesim, ros2, and rqt</a>
+  </nav>
+</div>
+
+<script>
+  (function () {
+    var article = document.getElementById("sn-article");
+    var toc = document.getElementById("sn-toc");
+    if (!article || !toc) return;
+    var heads = article.querySelectorAll("h2[id], h3[id]");
+    var links = [];
+    heads.forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      toc.appendChild(a);
+      links.push([a, h]);
+    });
+    if (!links.length) { toc.style.display = "none"; return; }
+    function spy() {
+      var cur = links[0][0];
+      links.forEach(function (p) { if (p[1].getBoundingClientRect().top < 120) cur = p[0]; });
+      links.forEach(function (p) { p[0].classList.toggle("on", p[0] === cur); });
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+</script>
+
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Daye
+  
+  Lee. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.
+
+  
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+<!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script>
+<script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script>
+<script defer src="/assets/js/copy_code.js?c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+  <!-- MathJax -->
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+  
+    <script src="/assets/js/mathjax-setup.js?a5bb4e6a542c546dd929b24b8b236dfd"></script>
+    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script>
+  
+
+
+
+
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script>
+
+
+
+
+
+
+
+  <!-- Back to Top -->
+  <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script>
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  <script type="module" src="/assets/js/search/ninja-keys.min.js?a3446f084dcaecc5f75aa1757d087dcf"></script>
+  <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+  <script src="/assets/js/search-setup.js?6c304f7b1992d4b60f7a07956e52f04a"></script>
+  <script src="/assets/js/search-data.js"></script>
+  <script src="/assets/js/shortcut-key.js?6f508d74becd347268a7f822bca7309d"></script>
+
+
+
+
+  </body>
+</html>

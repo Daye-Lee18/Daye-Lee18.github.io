@@ -413,6 +413,26 @@ ninja.data = [{
           description: "How the tutorial repo separates reusable task logic from robot-specific config, and why isaaclab train works without a launcher script.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/005-tutorial-2-tour-the-project/";
+            },},{id: "study-tutorial-3-understand-the-task-scene-and-control",
+          title: 'Tutorial 3. Understand the task + Scene and control',
+          description: "How the vial-placing task is assembled: one env config, a 4096-copy scene, 120 Hz physics stepped four times per 30 Hz policy action, and relative joint-position control with no scripted grasp.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/006-tutorial-3-understand-the-task-scene-and-control/";
+            },},{id: "study-tutorial-3-mdp-at-a-glance",
+          title: 'Tutorial 3. MDP at a glance',
+          description: "The vial task&#39;s MDP in six boxes: action, state and camera actor observations, critic observations, events, rewards and terminations.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/007-tutorial-3-mdp-at-a-glance/";
+            },},{id: "study-tutorial-3-physical-progress-and-resets",
+          title: 'Tutorial 3. Physical progress and resets',
+          description: "A reset curriculum over eight physically validated phases lets the policy practise every stage of a long-horizon task, while progress flags rise only on physical evidence and play always starts from home.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/008-tutorial-3-physical-progress-and-resets/";
+            },},{id: "study-tutorial-3-state-and-camera-policies",
+          title: 'Tutorial 3. State and camera policies',
+          description: "The camera config inherits the state config, adds a wrist camera and exports the state observations as a teacher_state group, so a state teacher can be distilled into a camera student.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/009-tutorial-3-state-and-camera-policies/";
             },},{id: "study-isaac-sim-amp-isaac-lab",
           title: 'Isaac Sim &amp;amp; Isaac Lab',
           description: "NVIDIA robot simulation and RL training, with notes on legged locomotion papers.",
@@ -423,6 +443,11 @@ ninja.data = [{
           description: "Closing the sim-to-real gap on ANYmal with an actuator network learned from real hardware data, then training command-following, high-speed and fall-recovery policies purely in simulation.",
           section: "Study",handler: () => {
               window.location.href = "/study/isaacsim_isaaclab/papers/hwangbo-2019-agile-dynamic-motor-skills/";
+            },},{id: "study-learning-quadrupedal-locomotion-over-challenging-terrain",
+          title: 'Learning quadrupedal locomotion over challenging terrain',
+          description: "A blind ANYmal controller that walks over mud, snow, rubble and streams: a privileged teacher trained with RL is distilled into a proprioceptive TCN student, with an adaptive terrain curriculum and a foot-trajectory prior.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/isaacsim_isaaclab/papers/lee-2020-learning-quadrupedal-locomotion-over-challenging-terrain/";
             },},{id: "study-reinforcement-learning",
           title: 'Reinforcement Learning',
           description: "Reinforcement learning theory, PPO, and robot policy learning.",
@@ -448,6 +473,31 @@ ninja.data = [{
           description: "노드를 실행하고 설정하고 디버깅하는 법 — run/launch, 파라미터, remapping, 네임스페이스.",
           section: "Study",handler: () => {
               window.location.href = "/study/ros2/";
+            },},{id: "study-configuring-environment",
+          title: 'Configuring environment',
+          description: "setup.bash를 source해 underlay 위에 overlay를 쌓고, ROS_DOMAIN_ID와 ROS_LOCALHOST_ONLY로 통신 범위를 정한다.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/ros2/tutorials/001-configuring-environment/";
+            },},{id: "study-using-turtlesim-ros2-and-rqt",
+          title: 'Using turtlesim, ros2, and rqt',
+          description: "turtlesim과 teleop을 띄워 node·topic·service·action을 맛보고, rqt로 service를 호출하고, remapping으로 같은 프로그램이 다른 거북이를 조종하게 한다.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/ros2/tutorials/002-using-turtlesim-ros2-and-rqt/";
+            },},{id: "study-ros-2-tutorials",
+          title: 'ROS 2 Tutorials',
+          description: "ROS 2 Humble 공식 튜토리얼을 한 페이지씩 따라가며 정리한 노트.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/ros2/tutorials/";
+            },},{id: "study-1-1-installation",
+          title: '1.1 Installation',
+          description: "rustup으로 stable Rust를 설치하고, linker가 왜 필요한지와 설치 확인·업데이트·삭제·오프라인 대비 방법을 정리한다.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/rust/book/001-installation/";
+            },},{id: "study-the-rust-book",
+          title: 'The Rust Book',
+          description: "The Rust Programming Language(공식 Rust 책)를 절 단위로 따라가며 정리한 노트.",
+          section: "Study",handler: () => {
+              window.location.href = "/study/rust/book/";
             },},{id: "study-chapter-1-workspace-package-crate-module",
           title: 'Chapter 1. Workspace, Package, Crate, Module',
           description: "",
